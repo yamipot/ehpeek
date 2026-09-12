@@ -112,7 +112,6 @@ export function createReaderGestures(options: {
   const shouldStartDrag = (event: PointerEvent): boolean =>
     zoomImage() !== null ||
     pagedMode() ||
-    controls().direction !== "ttb" ||
     event.pointerType === "mouse";
   const isPreviewSwipe = (info: PointerDragEnd): boolean => {
     if (!pagedMode()) {

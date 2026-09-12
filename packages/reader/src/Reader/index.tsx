@@ -93,7 +93,7 @@ export function Reader(props: ReaderProps) {
       controls.navigationMode.value(), controls.pageLayout.value(), false);
   });
   const [page, setPage] = createSignal(initial);
-  const [retainScrollWindow, setRetainScrollWindow] = createSignal(false);
+  const [scrollWindowMode, setScrollWindowMode] = createSignal<"horizontal" | "vertical" | null>(null);
   let windowSettleTimer: number | undefined;
   const [seeking, setSeeking] = createSignal(false);
   const [closing, setClosing] = createSignal(false);
@@ -130,6 +130,8 @@ export function Reader(props: ReaderProps) {
     if (!publish) lastReported = target;
     cancelTurn();
     batch(() => {
+      window.clearTimeout(windowSettleTimer);
+      setScrollWindowMode(null);
       cancelSeek();
       setNotifyIntent(publish);
       setPage(target);
@@ -289,11 +291,11 @@ export function Reader(props: ReaderProps) {
           <ReaderToolbar open={toolbarOpen()} fullscreenActive={props.fullscreenActive} onToggleFullscreen={props.onToggleFullscreen} />
         </header>
       </Show>
-      <ReaderViewport initPage={initial} retainScrollWindow={retainScrollWindow()}
-        onScrollActivity={() => {
-          setRetainScrollWindow(true);
+      <ReaderViewport initPage={initial} retainScrollWindow={scrollWindowMode()}
+        onScrollActivity={(axis) => {
+          setScrollWindowMode(axis);
           window.clearTimeout(windowSettleTimer);
-          windowSettleTimer = window.setTimeout(() => setRetainScrollWindow(false), SCROLL_WINDOW_SETTLE_MS);
+          windowSettleTimer = window.setTimeout(() => setScrollWindowMode(null), SCROLL_WINDOW_SETTLE_MS);
         }}
         onScrollPageChange={number => {
           if (seeking() || closing()) return;

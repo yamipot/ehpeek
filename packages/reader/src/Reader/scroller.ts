@@ -37,7 +37,7 @@ export function createPagesScroller(element: HTMLElement) {
       return (clientX - bounds.left) / Math.max(1, bounds.width);
     },
     moveToLeft(scrollLeft: number): void {
-      element.scrollLeft = scrollLeft;
+      if (element.scrollLeft !== scrollLeft) element.scrollLeft = scrollLeft;
     },
     centerHorizontal(): void {
       element.scrollLeft = Math.max(0, (element.scrollWidth - element.clientWidth) / 2);
