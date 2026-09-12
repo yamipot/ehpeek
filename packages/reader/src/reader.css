@@ -745,7 +745,13 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-download-link:hover { text-deco
   flex-direction: column;
   min-height: 100%;
   margin-inline: auto;
-  padding: 56px 0 72px;
+  padding: 56px 0 0;
+}
+.ehpeek-reader-vertical-spacer { display: none; }
+.ehpeek-reader-scroller[data-navigation-mode="scroll"][data-read-direction="ttb"] .ehpeek-reader-vertical-spacer {
+  display: block;
+  flex: 0 0 var(--reader-vertical-spacer-height);
+  width: 1px;
 }
 .ehpeek-reader-scroller[data-navigation-mode="scroll"]:not([data-read-direction="ttb"]) .ehpeek-reader-page-strip {
   min-width: 100%;

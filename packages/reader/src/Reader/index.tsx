@@ -93,16 +93,8 @@ export function Reader(props: ReaderProps) {
       controls.navigationMode.value(), controls.pageLayout.value(), false);
   });
   const [page, setPage] = createSignal(initial);
-  const [windowCenter, setWindowCenter] = createSignal(initial);
-  let scrollDrivenPageChange = false;
+  const [retainScrollWindow, setRetainScrollWindow] = createSignal(false);
   let windowSettleTimer: number | undefined;
-  createEffect(on(page, current => {
-    if (scrollDrivenPageChange) {
-      scrollDrivenPageChange = false;
-      return;
-    }
-    setWindowCenter(current);
-  }));
   const [seeking, setSeeking] = createSignal(false);
   const [closing, setClosing] = createSignal(false);
   const [toolbarOpen, setToolbarOpen] = createSignal(false);
@@ -201,7 +193,7 @@ export function Reader(props: ReaderProps) {
   };
   const loading = untrack(() => createReaderLoading({
     source,
-    requestedPage: windowCenter,
+    requestedPage: page,
     priorityPages: position.contentPages,
     firstVisiblePage: () => refs.viewport()?.firstVisiblePage() ?? null,
     seeking,
@@ -297,15 +289,15 @@ export function Reader(props: ReaderProps) {
           <ReaderToolbar open={toolbarOpen()} fullscreenActive={props.fullscreenActive} onToggleFullscreen={props.onToggleFullscreen} />
         </header>
       </Show>
-      <ReaderViewport initPage={initial}
+      <ReaderViewport initPage={initial} retainScrollWindow={retainScrollWindow()}
         onScrollActivity={() => {
+          setRetainScrollWindow(true);
           window.clearTimeout(windowSettleTimer);
-          windowSettleTimer = window.setTimeout(() => setWindowCenter(untrack(page)), SCROLL_WINDOW_SETTLE_MS);
+          windowSettleTimer = window.setTimeout(() => setRetainScrollWindow(false), SCROLL_WINDOW_SETTLE_MS);
         }}
         onScrollPageChange={number => {
           if (seeking() || closing()) return;
           turnTarget = null;
-          scrollDrivenPageChange = true;
           batch(() => { setNotifyIntent(true); setPage(number); });
         }}
         onToggleToolbar={() => setToolbarOpen(value => !value)}

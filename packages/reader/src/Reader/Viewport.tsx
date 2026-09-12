@@ -33,12 +33,14 @@ export interface ReaderViewportRef {
 export interface ReaderViewportProps {
   /** Initial normalized reading page, including the separate-cover and double-page rules. */
   initPage: number;
+  /** Keep visited vertical-scroll frames mounted until native momentum settles. */
+  retainScrollWindow: boolean;
   /**
    * Report the reading page observed during user scrolling, not programmatic alignment.
    * Reader accepts this position without writing the same scroll offset back to the DOM.
    */
   onScrollPageChange(pageNum: number): void;
-  /** Report user-driven scroll activity so Reader can hold its render window still during momentum. */
+  /** Report user-driven scroll activity so Reader can retain and extend its render window during momentum. */
   onScrollActivity(): void;
   /** Center taps toggle tools; opening image zoom hides them. */
   onToggleToolbar(): void;
@@ -109,8 +111,12 @@ export function ReaderViewport(props: ReaderViewportProps) {
     }
     return null;
   };
-  const verticalAnchorOffset = (pageSlots: PageSlot[], anchor: ViewportCenterAnchor): number | null => {
-    let offset = 0;
+  const verticalAnchorOffset = (
+    pageSlots: PageSlot[],
+    anchor: ViewportCenterAnchor,
+    topSpacerHeight: number,
+  ): number | null => {
+    let offset = topSpacerHeight;
     for (const slot of pageSlots) {
       const extent = slot.frameHeight + PAGE_SLOT_SPACING;
       if (slot.pageNum === anchor.pageNum) {
@@ -120,11 +126,11 @@ export function ReaderViewport(props: ReaderViewportProps) {
     }
     return null;
   };
-  const applySlotSize = (slot: PageSlot) => {
+  const frameSize = (slot: PageSlot, pageAspectRatio = aspectRatio(slot.pageNum)) => {
     const scrolling = controls().navigationMode === "scroll";
     const reference = scrolling ? ctx.scrollScale.referenceImageSize() : null;
-    const frame = pageFrameSize({
-      aspectRatio: aspectRatio(slot.pageNum),
+    return pageFrameSize({
+      aspectRatio: pageAspectRatio,
       contentPage: slot.kind === "page",
       viewportWidth: viewportWidth(),
       viewportHeight: viewportHeight(),
@@ -139,8 +145,26 @@ export function ReaderViewport(props: ReaderViewportProps) {
           : FALLBACK_ASPECT_RATIO,
       horizontal: scrolling && horizontalAxis(),
     });
+  };
+  const applySlotSize = (slot: PageSlot, pageAspectRatio?: number) => {
+    const frame = frameSize(slot, pageAspectRatio);
     slot.frameWidth = frame.width;
     slot.frameHeight = frame.height;
+  };
+  const verticalDefaultExtent = () => frameSize({
+    pageNum: 0,
+    index: 0,
+    kind: "page",
+    frameWidth: 1,
+    frameHeight: 1,
+    elements: null,
+  }, FALLBACK_ASPECT_RATIO).height + PAGE_SLOT_SPACING;
+  let verticalSpacerExtent = 1;
+  const verticalTopSpacerHeight = (pageSlots = pages.items, extent = verticalSpacerExtent) =>
+    Math.max(0, (pageSlots[0]?.pageNum ?? 1) - 1) * extent;
+  const renderedVerticalTopSpacerHeight = () => {
+    revision();
+    return verticalTopSpacerHeight();
   };
   const pageOffset = (pageNum: number) => {
     const elements = slotFor(pageNum)?.elements;
@@ -422,7 +446,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
     setScrollOffset(horizontalAxis() ? scrollerApi.scrollLeft() : scrollTop());
     if (programmatic) return;
     initialSeekActive = false;
-    if (!pagedMode()) props.onScrollActivity();
+    if (!pagedMode() && !horizontalAxis()) props.onScrollActivity();
     if (gestureDragging() || scrollFrame !== undefined) return;
     scrollFrame = window.requestAnimationFrame(() => untrack(() => {
       scrollFrame = undefined;
@@ -436,36 +460,64 @@ export function ReaderViewport(props: ReaderViewportProps) {
   let previousPageLayout = "";
   let previousViewportSize: ReaderViewportSize | null = null;
   createEffect(() => {
-    const numbers = ctx.loading.windowPages();
+    const windowNumbers = ctx.loading.windowPages();
     const mode = controls().navigationMode;
     const direction = controls().direction;
     const layout = pageLayout();
     const viewportSize = size();
+    const verticalScrolling = mode === "scroll" && direction === "ttb";
+    const oldTopSpacerHeight = verticalScrolling ? verticalTopSpacerHeight() : 0;
+    const nextVerticalSpacerExtent = verticalScrolling && (!props.retainScrollWindow || verticalSpacerExtent === 1)
+      ? verticalDefaultExtent()
+      : verticalSpacerExtent;
+    const verticalWindowNumbers = mode === "scroll" && direction === "ttb"
+      ? windowNumbers.filter(pageNum => pageNum >= 1 && (!ctx.source.totalPages || pageNum <= ctx.source.totalPages + 1))
+      : windowNumbers;
+    const numbers = mode === "scroll" && direction === "ttb" && props.retainScrollWindow
+      ? [...new Set([...pages.items.map(slot => slot.pageNum), ...verticalWindowNumbers])].sort((left, right) => left - right)
+      : verticalWindowNumbers;
     const anchorMoveRevision = moveRevision;
     const windowChanged = pages.items.length !== numbers.length ||
       pages.items.some((slot, index) => slot.pageNum !== numbers[index]);
-    const nativeVerticalWindowTrim = mode === "scroll" && direction === "ttb" && windowChanged &&
+    const nativeVerticalWindowChange = mode === "scroll" && direction === "ttb" && windowChanged &&
       previousMode === mode && previousDirection === direction && previousPageLayout === layout &&
       previousViewportSize?.width === viewportSize?.width && previousViewportSize?.height === viewportSize?.height;
     const anchor = settleMove ? null : scrollerApi.centerAnchor();
     const oldOffset = anchor && horizontalAxis() ? horizontalAnchorOffset(pages.items, anchor) : null;
     const oldLeft = scrollerApi.scrollLeft();
-    const oldVerticalOffset = anchor && nativeVerticalWindowTrim ? verticalAnchorOffset(pages.items, anchor) : null;
+    const oldVerticalOffset = anchor && nativeVerticalWindowChange
+      ? verticalAnchorOffset(pages.items, anchor, oldTopSpacerHeight)
+      : null;
     const oldTop = scrollTop();
     const previous = new Map(pages.items.map(slot => [slot.pageNum, slot]));
     const previousSizes = pages.items.map(slot => ({ page: slot.pageNum, width: slot.frameWidth, height: slot.frameHeight }));
     pages.items = numbers.map((pageNum, index) => {
-      const slot = previous.get(pageNum) ?? {
+      const previousSlot = previous.get(pageNum);
+      const slot = previousSlot ?? {
         pageNum, index, kind: pageNum < 1 || (ctx.source.totalPages && pageNum > ctx.source.totalPages + 1) ? "blank"
           : ctx.source.totalPages && pageNum === ctx.source.totalPages + 1 ? "end" : "page",
         frameWidth: 1, frameHeight: 1, elements: null,
       };
       slot.index = index;
+      // Prepending must consume exactly the same height from the top spacer. Real
+      // image geometry is applied after momentum settles, outside native scrolling.
+      if (!previousSlot && props.retainScrollWindow && direction === "ttb" && pageNum < (previousSizes[0]?.page ?? pageNum)) {
+        const fallbackFrame = frameSize(slot, FALLBACK_ASPECT_RATIO);
+        slot.frameWidth = fallbackFrame.width;
+        slot.frameHeight = Math.max(1, nextVerticalSpacerExtent - PAGE_SLOT_SPACING);
+      }
       return slot;
     });
-    for (const slot of pages.items) applySlotSize(slot);
+    for (const slot of pages.items) {
+      if (!props.retainScrollWindow || direction !== "ttb") applySlotSize(slot);
+      else if (slot.frameWidth === 1 && slot.frameHeight === 1) applySlotSize(slot);
+    }
+    const nextTopSpacerHeight = verticalScrolling
+      ? verticalTopSpacerHeight(pages.items, nextVerticalSpacerExtent)
+      : 0;
     const changed = previousMode !== mode || previousDirection !== direction || previousPageLayout !== layout ||
       previousViewportSize?.width !== viewportSize?.width || previousViewportSize?.height !== viewportSize?.height ||
+      oldTopSpacerHeight !== nextTopSpacerHeight ||
       previousSizes.length !== pages.items.length || pages.items.some((slot, index) => {
         const old = previousSizes[index];
         return !old || old.page !== slot.pageNum || old.width !== slot.frameWidth || old.height !== slot.frameHeight;
@@ -476,10 +528,13 @@ export function ReaderViewport(props: ReaderViewportProps) {
     previousDirection = direction;
     previousPageLayout = layout;
     previousViewportSize = viewportSize;
+    verticalSpacerExtent = nextVerticalSpacerExtent;
     setSlots(pages.items.slice());
     refresh();
     const nextOffset = anchor && horizontalAxis() ? horizontalAnchorOffset(pages.items, anchor) : null;
-    const nextVerticalOffset = anchor && nativeVerticalWindowTrim ? verticalAnchorOffset(pages.items, anchor) : null;
+    const nextVerticalOffset = anchor && nativeVerticalWindowChange
+      ? verticalAnchorOffset(pages.items, anchor, nextTopSpacerHeight)
+      : null;
     const token = ++syncingRevision;
     // Offset deltas compensate for frames removed before the same image-relative anchor.
     if (oldOffset !== null && nextOffset !== null) {
@@ -488,10 +543,13 @@ export function ReaderViewport(props: ReaderViewportProps) {
     }
     const verticallyReanchored = oldVerticalOffset !== null && nextVerticalOffset !== null;
     if (verticallyReanchored) {
-      // Use the slot model in the same update that trims the settled window. Waiting
-      // to remeasure the DOM exposes the temporary page removal to iOS compositing.
-      suppressScrollObservation();
-      moveToTop(oldTop + nextVerticalOffset - oldVerticalOffset);
+      // During momentum the spacer makes this delta zero; after settling, use the
+      // slot model synchronously so iOS never paints an uncompensated window trim.
+      const nextTop = oldTop + nextVerticalOffset - oldVerticalOffset;
+      if (Math.abs(nextTop - oldTop) >= 0.5) {
+        suppressScrollObservation();
+        moveToTop(nextTop);
+      }
     }
     queueMicrotask(() => {
       if (disposed || token !== syncingRevision) return;
@@ -562,6 +620,8 @@ export function ReaderViewport(props: ReaderViewportProps) {
         data-page-layout={pageLayout()} data-zoom-active={zoomImage() !== null} tabIndex={-1}
         onScroll={onScroll} onWheel={event => gestures.wheel(event)}>
         <main class="ehpeek-reader-page-strip" style={stripStyle()}>
+          <div class="ehpeek-reader-vertical-spacer" aria-hidden="true"
+            style={{ "--reader-vertical-spacer-height": `${renderedVerticalTopSpacerHeight()}px` }} />
           <For each={slots()}>{slot => <PageFrame slot={slot} revision={revision()}
             visualIndex={controls().direction === "rtl" ? slots().length - 1 - slot.index : slot.index}
             side={!pagedMode() || pageLayout() !== "double" ? null
