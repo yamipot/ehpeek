@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         EhPeek
-// @version      260912.0210
+// @version      260912.1746
 // @description  A full-featured, touch-optimized E-H/ExH viewer. Adapted for desktop, Android, iOS. Features: a built-in reader, zoomable gallery previews, mobile UI adaptation, gesture navigation, reading history, and more.
 // @description:ja  タッチ操作向けの多機能 E-H/ExH ビューア。 デスクトップ、Android、iOS に対応。 内蔵リーダー、ズーム対応のギャラリープレビュー、モバイル向け UI、ジェスチャー操作、閲覧履歴など。
 // @description:zh-CN  针对触屏优化的 E-H/ExH 阅读器。 适配桌面端、安卓、iOS。 功能： 内置阅读器、可缩放画廊预览、移动端 UI 适配、手势导航、阅读历史等。
@@ -6868,9 +6868,9 @@ Next page`,
     }
   });
 
-  // ../reader/dist/chunk-7EUWUEUH.js
-  var theme_default, reader_default, init_chunk_7EUWUEUH = __esm({
-    "../reader/dist/chunk-7EUWUEUH.js"() {
+  // ../reader/dist/chunk-VWKAYSAY.js
+  var theme_default, reader_default, init_chunk_VWKAYSAY = __esm({
+    "../reader/dist/chunk-VWKAYSAY.js"() {
       "use strict";
       init_chunk_E6UKP7HT();
       theme_default = `.ehpeek-ui-root,
@@ -7682,6 +7682,9 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-download-link:hover { text-deco
   touch-action: none;
 }
 .ehpeek-reader-scroller::-webkit-scrollbar { display: none; }
+.ehpeek-reader-scroller[data-navigation-mode="scroll"] { overflow-anchor: none; }
+.ehpeek-reader-scroller[data-navigation-mode="scroll"][data-read-direction="ttb"][data-zoom-active="false"] { touch-action: pan-x pan-y; }
+.ehpeek-reader-scroller[data-navigation-mode="scroll"]:not([data-read-direction="ttb"])[data-zoom-active="false"] { touch-action: pan-x; }
 .ehpeek-reader-scroller[data-dragging="true"] { cursor: grabbing; user-select: none; }
 .ehpeek-reader-scroller[data-navigation-mode="paged"] { overflow: hidden; touch-action: none; user-select: none; }
 .ehpeek-reader-page-strip { display: flex; }
@@ -7702,7 +7705,21 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-download-link:hover { text-deco
   flex-direction: column;
   min-height: 100%;
   margin-inline: auto;
-  padding: 56px 0 72px;
+  padding: 56px 0 0;
+}
+.ehpeek-reader-horizontal-spacer { display: none; }
+.ehpeek-reader-scroller[data-navigation-mode="scroll"]:not([data-read-direction="ttb"]) .ehpeek-reader-horizontal-spacer {
+  display: block;
+  width: var(--reader-horizontal-spacer-width);
+  height: 1px;
+  flex: 0 0 var(--reader-horizontal-spacer-width);
+  order: -1;
+}
+.ehpeek-reader-vertical-spacer { display: none; }
+.ehpeek-reader-scroller[data-navigation-mode="scroll"][data-read-direction="ttb"] .ehpeek-reader-vertical-spacer {
+  display: block;
+  flex: 0 0 var(--reader-vertical-spacer-height);
+  width: 1px;
 }
 .ehpeek-reader-scroller[data-navigation-mode="scroll"]:not([data-read-direction="ttb"]) .ehpeek-reader-page-strip {
   min-width: 100%;
@@ -7835,7 +7852,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
 .ehpeek-reader-page-error-detail { opacity: 0.8; font-size: var(--ui-font-size-sm); font-weight: 500; line-height: 1.4; }
 
 /* Embedded and overlay previews share the same tile and toolbar styles. */
-.ehpeek-preview-host[data-embedded="false"] { position: fixed; inset: 0; z-index: 2300; touch-action: none; }
+.ehpeek-preview-host[data-embedded="false"] { position: fixed; inset: 0; z-index: 2300; touch-action: pan-x pan-y; }
 .ehpeek-preview-host[data-embedded="true"] { display: contents; }
 .ehpeek-preview-panel {
   box-sizing: border-box;
@@ -8055,7 +8072,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_chunk_UPVG5Y6S();
       init_chunk_W6BYXZGJ();
       init_chunk_JXES5MWD();
-      init_chunk_7EUWUEUH();
+      init_chunk_VWKAYSAY();
       init_chunk_E6UKP7HT();
       init_chunk_PKBMQBKP();
     }
@@ -8122,7 +8139,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-ZG6TYGPK.js
+  // ../reader/dist/chunk-V7QAVQKV.js
   function createPointerGestureElement(target, callbacks) {
     let gesture = null;
     return createEffect(() => {
@@ -8132,8 +8149,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }));
     }), () => gesture?.isDragging() ?? !1;
   }
-  var DEFAULT_TAP_MOVE_THRESHOLD_PX, DEFAULT_DRAG_START_THRESHOLD_PX, DEFAULT_DRAG_INTENT_RATIO, VELOCITY_SAMPLE_WINDOW_MS, MOUSE_POINTER_ID, PointerGesture, init_chunk_ZG6TYGPK = __esm({
-    "../reader/dist/chunk-ZG6TYGPK.js"() {
+  var DEFAULT_TAP_MOVE_THRESHOLD_PX, DEFAULT_DRAG_START_THRESHOLD_PX, DEFAULT_DRAG_INTENT_RATIO, VELOCITY_SAMPLE_WINDOW_MS, MOUSE_POINTER_ID, PointerGesture, init_chunk_V7QAVQKV = __esm({
+    "../reader/dist/chunk-V7QAVQKV.js"() {
       "use strict";
       init_chunk_PKBMQBKP();
       init_solid();
@@ -8151,9 +8168,9 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
             if (event.pointerType === "mouse" && event.button !== 0 || this.trackPinchPointerDown(event) || this.pinch || this.drag)
               return;
             let callbacks2 = this.callbacks(), canDrag = callbacks2.shouldCaptureDrag?.(event) ?? !0;
-            (canDrag || (callbacks2.shouldObserveTap?.(event) ?? !1)) && (this.start(event.pointerId, event.pointerType, event.clientX, event.clientY, event, canDrag), event.pointerType === "mouse" && this.addMouseListeners());
+            (canDrag || (callbacks2.shouldObserveTap?.(event) ?? !1)) && (this.start(event.pointerId, event.pointerType, event.clientX, event.clientY, event, canDrag), event.pointerType === "mouse" ? (callbacks2.onMouseDown?.(event) && this.consumePress(), this.addMouseListeners()) : callbacks2.onNonMouseDown?.(event) && this.consumePress());
           }), __publicField(this, "onMouseDown", (event) => {
-            event.button !== 0 || typeof PointerEvent < "u" || this.drag || !(this.callbacks().shouldCaptureDrag?.(event) ?? !0) || (this.start(MOUSE_POINTER_ID, "mouse", event.clientX, event.clientY, event, !0), this.addMouseListeners());
+            event.button !== 0 || typeof PointerEvent < "u" || this.drag || !(this.callbacks().shouldCaptureDrag?.(event) ?? !0) || (this.start(MOUSE_POINTER_ID, "mouse", event.clientX, event.clientY, event, !0), this.callbacks().onMouseDown?.(event) && this.consumePress(), this.addMouseListeners());
           }), __publicField(this, "onPointerMove", (event) => {
             if (!(!this.drag || event.pointerId !== this.drag.pointerId || this.drag.pointerType === "mouse")) {
               if (this.drag.canDrag && typeof event.getCoalescedEvents == "function") {
@@ -8200,6 +8217,9 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           let drag = this.drag;
           drag && (this.releaseCapture(drag), preservePinchPointers || this.pinchPointers.delete(drag.pointerId), this.drag = null, this.clearHold(), this.setDragging(!1), this.removePointerListeners(), this.removeMouseListeners());
         }
+        consumePress() {
+          this.clearHold(), this.drag && (this.drag.pressConsumed = !0, this.drag.tapCancelled = !0);
+        }
         start(pointerId, pointerType, clientX, clientY, event, canDrag) {
           this.drag = {
             active: !1,
@@ -8207,6 +8227,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
             captureTarget: null,
             pointerId,
             pointerType,
+            pressConsumed: !1,
             startClientX: clientX,
             startClientY: clientY,
             holdConsumed: !1,
@@ -8269,7 +8290,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
             velocityX: drag.velocityX,
             velocityY: drag.velocityY
           };
-          if (drag.holdConsumed) {
+          if (drag.holdConsumed || drag.pressConsumed && !drag.active) {
             this.suppressNextClick();
             return;
           }
@@ -8414,7 +8435,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
   var init_PointerGesture = __esm({
     "../reader/dist/kit/PointerGesture.js"() {
       "use strict";
-      init_chunk_ZG6TYGPK();
+      init_chunk_V7QAVQKV();
       init_chunk_PKBMQBKP();
     }
   });
@@ -9841,7 +9862,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-6MQF4MFC.js
+  // ../reader/dist/chunk-FUW3K55A.js
   function createPagesScroller(element) {
     let clampedTop = (scrollTop, bounds) => bounds ? clamp(scrollTop, bounds.min ?? Number.NEGATIVE_INFINITY, bounds.max ?? Number.POSITIVE_INFINITY) : scrollTop;
     return {
@@ -9866,7 +9887,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         return (clientX - bounds.left) / Math.max(1, bounds.width);
       },
       moveToLeft(scrollLeft) {
-        element.scrollLeft = scrollLeft;
+        element.scrollLeft !== scrollLeft && (element.scrollLeft = scrollLeft);
       },
       centerHorizontal() {
         element.scrollLeft = Math.max(0, (element.scrollWidth - element.clientWidth) / 2);
@@ -9893,8 +9914,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         let node = element.querySelector(`.ehpeek-page[data-ehpeek-page-num="${anchor2.pageNum}"]`);
         if (!node)
           return;
-        let viewportRect = element.getBoundingClientRect(), pageRect = node.getBoundingClientRect(), centerX = viewportRect.left + viewportRect.width / 2, centerY = viewportRect.top + viewportRect.height / 2;
-        element.scrollLeft += pageRect.left + pageRect.width * anchor2.xRatio - centerX, element.scrollTop += pageRect.top + pageRect.height * anchor2.yRatio - centerY;
+        let viewportRect = element.getBoundingClientRect(), pageRect = node.getBoundingClientRect(), centerX = viewportRect.left + viewportRect.width / 2, centerY = viewportRect.top + viewportRect.height / 2, leftDelta = pageRect.left + pageRect.width * anchor2.xRatio - centerX, topDelta = pageRect.top + pageRect.height * anchor2.yRatio - centerY;
+        Math.abs(leftDelta) >= 0.5 && (element.scrollLeft += leftDelta), Math.abs(topDelta) >= 0.5 && (element.scrollTop += topDelta);
       },
       moveToTop(scrollTop, bounds) {
         let nextScrollTop = clampedTop(scrollTop, bounds);
@@ -9927,16 +9948,16 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     };
   }
-  var init_chunk_6MQF4MFC = __esm({
-    "../reader/dist/chunk-6MQF4MFC.js"() {
+  var init_chunk_FUW3K55A = __esm({
+    "../reader/dist/chunk-FUW3K55A.js"() {
       "use strict";
       init_chunk_E6UKP7HT();
     }
   });
 
-  // ../reader/dist/chunk-37NQQWFX.js
-  var SCROLL_ANIMATION_MS, SCROLL_EASING_POWER, ANIMATION_FRAME_MIN_DELTA_MS, ANIMATION_FRAME_MAX_DELTA_MS, SCROLL_FLING_MIN_VELOCITY, SCROLL_FLING_STOP_VELOCITY, SCROLL_FLING_DECAY, VERTICAL_SCROLL_FLING_INITIAL_VELOCITY_FACTOR, ScrollAnimator, ScrollFlingAnimator, init_chunk_37NQQWFX = __esm({
-    "../reader/dist/chunk-37NQQWFX.js"() {
+  // ../reader/dist/chunk-NP6I7EK4.js
+  var SCROLL_ANIMATION_MS, SCROLL_EASING_POWER, ANIMATION_FRAME_MIN_DELTA_MS, ANIMATION_FRAME_MAX_DELTA_MS, SCROLL_FLING_MIN_VELOCITY, SCROLL_FLING_STOP_VELOCITY, SCROLL_FLING_DECAY, VERTICAL_SCROLL_FLING_INITIAL_VELOCITY_FACTOR, ScrollAnimator, ScrollFlingAnimator, init_chunk_NP6I7EK4 = __esm({
+    "../reader/dist/chunk-NP6I7EK4.js"() {
       "use strict";
       init_chunk_E6UKP7HT();
       SCROLL_ANIMATION_MS = 180, SCROLL_EASING_POWER = 3, ANIMATION_FRAME_MIN_DELTA_MS = 1, ANIMATION_FRAME_MAX_DELTA_MS = 32, SCROLL_FLING_MIN_VELOCITY = 0.35, SCROLL_FLING_STOP_VELOCITY = 0.02, SCROLL_FLING_DECAY = 45e-4, VERTICAL_SCROLL_FLING_INITIAL_VELOCITY_FACTOR = 1.2, ScrollAnimator = class {
@@ -9976,6 +9997,9 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         constructor() {
           this.frame = null, this.velocity = 0, this.lastFrameTime = 0;
         }
+        running() {
+          return this.frame !== null;
+        }
         start(options) {
           this.cancel();
           let scaledInitialVelocity = options.initialVelocity * (options.axis === "y" ? VERTICAL_SCROLL_FLING_INITIAL_VELOCITY_FACTOR : 1), initialVelocity = options.maxVelocity ? clamp(scaledInitialVelocity, -options.maxVelocity, options.maxVelocity) : scaledInitialVelocity;
@@ -10007,7 +10031,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           this.frame = window.requestAnimationFrame(step);
         }
         cancel() {
-          this.frame !== null && (window.cancelAnimationFrame(this.frame), this.frame = null), this.velocity = 0;
+          let running = this.frame !== null;
+          return this.frame !== null && (window.cancelAnimationFrame(this.frame), this.frame = null), this.velocity = 0, running;
         }
       };
     }
@@ -10247,7 +10272,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-UPMSF6PX.js
+  // ../reader/dist/chunk-WH3QJFUT.js
   function suppressTrailingClick() {
     let swallow = (event) => {
       event.stopPropagation(), event.preventDefault(), window.removeEventListener("click", swallow, !0);
@@ -10279,7 +10304,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         info.clientY - lastZoomTap.clientY
       ) <= ZOOM_DOUBLE_TAP_DISTANCE;
       return lastZoomTap = doubleTap ? null : { clientX: info.clientX, clientY: info.clientY, time: now }, doubleTap;
-    }, isPageReloadButtonTarget = (event) => event.target instanceof Element && event.target.closest(".ehpeek-reader-page-reload") !== null, isPreviewSwipe = (info) => pagedMode() ? controls().direction === "ttb" ? Math.abs(info.dx) >= PAGED_PREVIEW_SWIPE_THRESHOLD && Math.abs(info.dy) <= PAGED_PREVIEW_SWIPE_AXIS_LIMIT : info.dy >= PAGED_PREVIEW_SWIPE_THRESHOLD && Math.abs(info.dx) <= PAGED_PREVIEW_SWIPE_AXIS_LIMIT : !1, runSingleTap = (info, event) => {
+    }, isPageReloadButtonTarget = (event) => event.target instanceof Element && event.target.closest(".ehpeek-reader-page-reload") !== null, shouldStartDrag = (event) => zoomImage() !== null || pagedMode() || event.pointerType === "mouse", isPreviewSwipe = (info) => pagedMode() ? controls().direction === "ttb" ? Math.abs(info.dx) >= PAGED_PREVIEW_SWIPE_THRESHOLD && Math.abs(info.dy) <= PAGED_PREVIEW_SWIPE_AXIS_LIMIT : info.dy >= PAGED_PREVIEW_SWIPE_THRESHOLD && Math.abs(info.dx) <= PAGED_PREVIEW_SWIPE_AXIS_LIMIT : !1, runSingleTap = (info, event) => {
       if (zoomImage() !== null)
         event.preventDefault();
       else if (viewport.isHitEndPage(info))
@@ -10290,6 +10315,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     }, pointer = {
       dragAxis: "any",
+      onMouseDown: () => viewport.cancelSimulatedScroll(),
+      onNonMouseDown: () => !pagedMode() && zoomImage() === null && viewport.hasRecentNativeScroll(),
       onTap: (info, event) => {
         if (viewport.cancelDrag(), zoomImage() !== null) {
           isZoomDoubleTap(info, event) && setZoomImage(null), event.preventDefault();
@@ -10369,7 +10396,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         }
         zoom.endPinch();
       },
-      shouldCaptureDrag: (event) => !(isPageReloadButtonTarget(event) || !(event instanceof PointerEvent) || event.pointerType === "mouse" && event.button !== 0),
+      shouldCaptureDrag: (event) => isPageReloadButtonTarget(event) || !(event instanceof PointerEvent) || event.pointerType === "mouse" && event.button !== 0 ? !1 : shouldStartDrag(event),
+      shouldObserveTap: (event) => event instanceof PointerEvent && !isPageReloadButtonTarget(event) && event.pointerType !== "mouse" && !shouldStartDrag(event),
       dragStartThreshold: TAP_CANCEL_DISTANCE,
       tapMoveThreshold: TAP_CANCEL_DISTANCE
     }, wheel = (event) => {
@@ -10392,25 +10420,25 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       });
     }), { pointer, wheel };
   }
-  var PAGED_SWIPE_THRESHOLD, PAGED_PREVIEW_SWIPE_THRESHOLD, PAGED_PREVIEW_SWIPE_AXIS_LIMIT, MOUSE_HOLD_ZOOM_MS, ZOOM_DOUBLE_TAP_MS, ZOOM_DOUBLE_TAP_DISTANCE, ZOOM_DOUBLE_TAP_SCALE, TAP_CANCEL_DISTANCE, GHOST_CLICK_WINDOW_MS, init_chunk_UPMSF6PX = __esm({
-    "../reader/dist/chunk-UPMSF6PX.js"() {
+  var PAGED_SWIPE_THRESHOLD, PAGED_PREVIEW_SWIPE_THRESHOLD, PAGED_PREVIEW_SWIPE_AXIS_LIMIT, MOUSE_HOLD_ZOOM_MS, ZOOM_DOUBLE_TAP_MS, ZOOM_DOUBLE_TAP_DISTANCE, ZOOM_DOUBLE_TAP_SCALE, TAP_CANCEL_DISTANCE, GHOST_CLICK_WINDOW_MS, init_chunk_WH3QJFUT = __esm({
+    "../reader/dist/chunk-WH3QJFUT.js"() {
       "use strict";
       init_chunk_TRAUK5J2();
       init_chunk_E6UKP7HT();
       init_solid();
-      PAGED_SWIPE_THRESHOLD = 24, PAGED_PREVIEW_SWIPE_THRESHOLD = 48, PAGED_PREVIEW_SWIPE_AXIS_LIMIT = 32, MOUSE_HOLD_ZOOM_MS = 350, ZOOM_DOUBLE_TAP_MS = 300, ZOOM_DOUBLE_TAP_DISTANCE = 36, ZOOM_DOUBLE_TAP_SCALE = 1.2, TAP_CANCEL_DISTANCE = 8, GHOST_CLICK_WINDOW_MS = 500;
+      PAGED_SWIPE_THRESHOLD = 24, PAGED_PREVIEW_SWIPE_THRESHOLD = 48, PAGED_PREVIEW_SWIPE_AXIS_LIMIT = 32, MOUSE_HOLD_ZOOM_MS = 400, ZOOM_DOUBLE_TAP_MS = 300, ZOOM_DOUBLE_TAP_DISTANCE = 36, ZOOM_DOUBLE_TAP_SCALE = 1.2, TAP_CANCEL_DISTANCE = 8, GHOST_CLICK_WINDOW_MS = 500;
     }
   });
 
-  // ../reader/dist/chunk-55Q7FKT4.js
+  // ../reader/dist/chunk-IFEJ2BNL.js
   function ReaderViewport(props) {
-    let ctx = useReaderContext(), controls = () => getReaderControls(ctx), pageLayout = () => controls().pageLayout === "double" && controls().firstPageSeparate && ctx.position.page() === 1 ? "single" : controls().pageLayout, pagedMode = () => controls().navigationMode === "paged", initPageNum = untrack(() => props.initPage), horizontalAxis = () => controls().direction !== "ttb", [slots, setSlots] = createSignal([]), [revision, setRevision] = createSignal(0), [size, setSize] = createSignal(null), [firstVisiblePage, setFirstVisiblePage] = createSignal(null), [scrollOffset, setScrollOffset] = createSignal(0), [zoomImage, setZoomImage] = createSignal(null), scroller, scrollerApi, gestures, disposed = !1, resizeFrame, scrollFrame, programmaticFrame, programmatic = !1, syncingRevision = 0, pages = {
+    let ctx = useReaderContext(), controls = () => getReaderControls(ctx), pageLayout = () => controls().pageLayout === "double" && controls().firstPageSeparate && ctx.position.page() === 1 ? "single" : controls().pageLayout, pagedMode = () => controls().navigationMode === "paged", initPageNum = untrack(() => props.initPage), horizontalAxis = () => controls().direction !== "ttb", [slots, setSlots] = createSignal([]), [revision, setRevision] = createSignal(0), [size, setSize] = createSignal(null), [firstVisiblePage, setFirstVisiblePage] = createSignal(null), [scrollOffset, setScrollOffset] = createSignal(0), [zoomImage, setZoomImage] = createSignal(null), scroller, scrollerApi, gestures, disposed = !1, resizeFrame, scrollFrame, programmaticFrame, programmatic = !1, lastNativeScrollAt = Number.NEGATIVE_INFINITY, syncingRevision = 0, pages = {
       items: []
     }, slotFor = (pageNum) => pages.items.find((slot) => slot.pageNum === pageNum), refresh = () => setRevision((value) => value + 1), viewportWidth = () => size()?.width ?? 1, viewportHeight = () => size()?.height ?? 1, scrollTop = () => scrollerApi.scrollTop(), aspectRatio = (pageNum) => {
       let resource = ctx.loading.page(pageNum), width = resource?.element?.naturalWidth || resource?.image?.width, height = resource?.element?.naturalHeight || resource?.image?.height;
       return width && height ? height / width : normalizedAspectRatio(resource?.page?.aspectRatio, FALLBACK_ASPECT_RATIO);
-    }, horizontalAnchorOffset = (pageSlots2, anchor2) => {
-      let orderedSlots = controls().direction === "rtl" ? pageSlots2.slice().reverse() : pageSlots2, offset = 0;
+    }, horizontalAnchorOffset = (pageSlots2, anchor2, leadingSpacerWidth) => {
+      let orderedSlots = controls().direction === "rtl" ? pageSlots2.slice().reverse() : pageSlots2, offset = leadingSpacerWidth;
       for (let slot of orderedSlots) {
         let extent = slot.frameWidth + PAGE_SLOT_SPACING;
         if (slot.pageNum === anchor2.pageNum)
@@ -10418,9 +10446,19 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         offset += extent;
       }
       return null;
-    }, applySlotSize = (slot) => {
-      let scrolling = controls().navigationMode === "scroll", reference = scrolling ? ctx.scrollScale.referenceImageSize() : null, frame = pageFrameSize({
-        aspectRatio: aspectRatio(slot.pageNum),
+    }, verticalAnchorOffset = (pageSlots2, anchor2, topSpacerHeight) => {
+      let offset = topSpacerHeight;
+      for (let slot of pageSlots2) {
+        let extent = slot.frameHeight + PAGE_SLOT_SPACING;
+        if (slot.pageNum === anchor2.pageNum)
+          return offset + extent * anchor2.yRatio;
+        offset += extent;
+      }
+      return null;
+    }, frameSize = (slot, pageAspectRatio = aspectRatio(slot.pageNum)) => {
+      let scrolling = controls().navigationMode === "scroll", reference = scrolling ? ctx.scrollScale.referenceImageSize() : null;
+      return pageFrameSize({
+        aspectRatio: pageAspectRatio,
         contentPage: slot.kind === "page",
         viewportWidth: viewportWidth(),
         viewportHeight: viewportHeight(),
@@ -10431,8 +10469,24 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         referenceAspectRatio: reference ? reference.height / reference.width : scrolling ? ctx.loading.page(props.initPage)?.page?.aspectRatio ?? FALLBACK_ASPECT_RATIO : FALLBACK_ASPECT_RATIO,
         horizontal: scrolling && horizontalAxis()
       });
+    }, applySlotSize = (slot, pageAspectRatio) => {
+      let frame = frameSize(slot, pageAspectRatio);
       slot.frameWidth = frame.width, slot.frameHeight = frame.height;
-    }, pageOffset = (pageNum) => {
+    }, verticalDefaultExtent = () => frameSize({
+      pageNum: 0,
+      index: 0,
+      kind: "page",
+      frameWidth: 1,
+      frameHeight: 1,
+      elements: null
+    }, FALLBACK_ASPECT_RATIO).height + PAGE_SLOT_SPACING, verticalSpacerExtent = 1, verticalTopSpacerHeight = (pageSlots2 = pages.items, extent = verticalSpacerExtent) => Math.max(0, (pageSlots2[0]?.pageNum ?? 1) - 1) * extent, renderedVerticalTopSpacerHeight = () => (revision(), verticalTopSpacerHeight()), horizontalDefaultExtent = () => frameSize({
+      pageNum: 0,
+      index: 0,
+      kind: "page",
+      frameWidth: 1,
+      frameHeight: 1,
+      elements: null
+    }, FALLBACK_ASPECT_RATIO).width + PAGE_SLOT_SPACING, horizontalSpacerExtent = 1, horizontalLeadingSpacerWidth = (pageSlots2 = pages.items, extent = horizontalSpacerExtent) => pageSlots2.length === 0 ? 0 : controls().direction === "rtl" ? ctx.source.totalPages ? Math.max(0, ctx.source.totalPages + 1 - pageSlots2[pageSlots2.length - 1].pageNum) * extent : 0 : Math.max(0, pageSlots2[0].pageNum - 1) * extent, renderedHorizontalLeadingSpacerWidth = () => (revision(), horizontalLeadingSpacerWidth()), pageOffset = (pageNum) => {
       let elements = slotFor(pageNum)?.elements;
       return elements ? scrollerApi.slotOffset(elements, controls().navigationMode, controls().direction, pageLayout()) : null;
     }, verticalScrollBoundsForElements = (firstElements, lastElements) => {
@@ -10518,6 +10572,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       moveToTop,
       moveToPage,
       stopMotion,
+      cancelSimulatedScroll: () => flingAnimator.cancel(),
+      hasRecentNativeScroll: () => performance.now() - lastNativeScrollAt <= NATIVE_SCROLL_TAP_GUARD_MS,
       startVerticalFlingFromDragVelocity(dragVelocityY, onStop) {
         flingAnimator.start({
           axis: "y",
@@ -10563,18 +10619,18 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       let page2 = centerPageNum();
       page2 !== null && page2 !== ctx.position.page() && props.onScrollPageChange(page2);
     }, onScroll = () => {
-      !pagedMode() && !ctx.scrollScale.adjusting() && !zoomImage() && (horizontalAxis() ? moveToLeft(scrollerApi.scrollLeft()) : moveToTop(scrollTop())), setScrollOffset(horizontalAxis() ? scrollerApi.scrollLeft() : scrollTop()), !(programmatic || gestureDragging() || scrollFrame !== void 0) && (scrollFrame = window.requestAnimationFrame(() => untrack(() => {
+      !pagedMode() && !ctx.scrollScale.adjusting() && !zoomImage() && (horizontalAxis() ? moveToLeft(scrollerApi.scrollLeft()) : moveToTop(scrollTop())), setScrollOffset(horizontalAxis() ? scrollerApi.scrollLeft() : scrollTop()), !programmatic && (!gestureDragging() && !flingAnimator.running() && (lastNativeScrollAt = performance.now()), initialSeekActive = !1, pagedMode() || props.onScrollActivity(horizontalAxis() ? "horizontal" : "vertical"), !(gestureDragging() || scrollFrame !== void 0) && (scrollFrame = window.requestAnimationFrame(() => untrack(() => {
         scrollFrame = void 0, followScroll();
-      })));
+      }))));
     }, previousMode = "", previousDirection = "", previousPageLayout = "", previousViewportSize = null;
     createEffect(() => {
-      let numbers = ctx.loading.windowPages(), mode = controls().navigationMode, direction = controls().direction, layout = pageLayout(), viewportSize = size(), anchorMoveRevision = moveRevision, anchor2 = settleMove ? null : scrollerApi.centerAnchor(), oldOffset = anchor2 && horizontalAxis() ? horizontalAnchorOffset(pages.items, anchor2) : null, oldLeft = scrollerApi.scrollLeft(), previous = new Map(pages.items.map((slot) => [slot.pageNum, slot])), previousSizes = pages.items.map((slot) => ({
+      let windowNumbers = ctx.loading.windowPages(), mode = controls().navigationMode, direction = controls().direction, layout = pageLayout(), viewportSize = size(), verticalScrolling = mode === "scroll" && direction === "ttb", horizontalScrolling = mode === "scroll" && direction !== "ttb", scrollAxis = verticalScrolling ? "vertical" : horizontalScrolling ? "horizontal" : null, retainWindow = scrollAxis !== null && props.retainScrollWindow === scrollAxis, oldTopSpacerHeight = verticalScrolling ? verticalTopSpacerHeight() : 0, oldLeadingSpacerWidth = horizontalScrolling ? horizontalLeadingSpacerWidth() : 0, nextVerticalSpacerExtent = verticalScrolling && (!retainWindow || verticalSpacerExtent === 1) ? verticalDefaultExtent() : verticalSpacerExtent, nextHorizontalSpacerExtent = horizontalScrolling && (!retainWindow || horizontalSpacerExtent === 1) ? horizontalDefaultExtent() : horizontalSpacerExtent, scrollWindowNumbers = mode === "scroll" ? windowNumbers.filter((pageNum) => pageNum >= 1 && (!ctx.source.totalPages || pageNum <= ctx.source.totalPages + 1)) : windowNumbers, numbers = retainWindow ? [.../* @__PURE__ */ new Set([...pages.items.map((slot) => slot.pageNum), ...scrollWindowNumbers])].sort((left, right) => left - right) : scrollWindowNumbers, anchorMoveRevision = moveRevision, windowChanged = pages.items.length !== numbers.length || pages.items.some((slot, index) => slot.pageNum !== numbers[index]), nativeScrollWindowChange = scrollAxis !== null && windowChanged && previousMode === mode && previousDirection === direction && previousPageLayout === layout && previousViewportSize?.width === viewportSize?.width && previousViewportSize?.height === viewportSize?.height, anchor2 = settleMove ? null : scrollerApi.centerAnchor(), oldOffset = anchor2 && nativeScrollWindowChange && horizontalAxis() ? horizontalAnchorOffset(pages.items, anchor2, oldLeadingSpacerWidth) : null, oldLeft = scrollerApi.scrollLeft(), oldVerticalOffset = anchor2 && nativeScrollWindowChange && verticalScrolling ? verticalAnchorOffset(pages.items, anchor2, oldTopSpacerHeight) : null, oldTop = scrollTop(), previous = new Map(pages.items.map((slot) => [slot.pageNum, slot])), previousSizes = pages.items.map((slot) => ({
         page: slot.pageNum,
         width: slot.frameWidth,
         height: slot.frameHeight
-      }));
+      })), previousFirstPage = previousSizes[0]?.page, previousLastPage = previousSizes[previousSizes.length - 1]?.page;
       pages.items = numbers.map((pageNum, index) => {
-        let slot = previous.get(pageNum) ?? {
+        let previousSlot = previous.get(pageNum), slot = previousSlot ?? {
           pageNum,
           index,
           kind: pageNum < 1 || ctx.source.totalPages && pageNum > ctx.source.totalPages + 1 ? "blank" : ctx.source.totalPages && pageNum === ctx.source.totalPages + 1 ? "end" : "page",
@@ -10582,17 +10638,36 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           frameHeight: 1,
           elements: null
         };
-        return slot.index = index, slot;
+        if (slot.index = index, !previousSlot && retainWindow && horizontalScrolling && (direction === "rtl" ? pageNum > (previousLastPage ?? pageNum) : pageNum < (previousFirstPage ?? pageNum))) {
+          let fallbackFrame = frameSize(slot, FALLBACK_ASPECT_RATIO);
+          slot.frameWidth = Math.max(1, nextHorizontalSpacerExtent - PAGE_SLOT_SPACING), slot.frameHeight = fallbackFrame.height;
+        }
+        if (!previousSlot && retainWindow && verticalScrolling && pageNum < (previousFirstPage ?? pageNum)) {
+          let fallbackFrame = frameSize(slot, FALLBACK_ASPECT_RATIO);
+          slot.frameWidth = fallbackFrame.width, slot.frameHeight = Math.max(1, nextVerticalSpacerExtent - PAGE_SLOT_SPACING);
+        }
+        return slot;
       });
-      for (let slot of pages.items) applySlotSize(slot);
-      if (!(previousMode !== mode || previousDirection !== direction || previousPageLayout !== layout || previousViewportSize?.width !== viewportSize?.width || previousViewportSize?.height !== viewportSize?.height || previousSizes.length !== pages.items.length || pages.items.some((slot, index) => {
+      for (let slot of pages.items)
+        retainWindow ? slot.frameWidth === 1 && slot.frameHeight === 1 && applySlotSize(slot) : applySlotSize(slot);
+      let nextTopSpacerHeight = verticalScrolling ? verticalTopSpacerHeight(pages.items, nextVerticalSpacerExtent) : 0, nextLeadingSpacerWidth = horizontalScrolling ? horizontalLeadingSpacerWidth(pages.items, nextHorizontalSpacerExtent) : 0;
+      if (!(previousMode !== mode || previousDirection !== direction || previousPageLayout !== layout || previousViewportSize?.width !== viewportSize?.width || previousViewportSize?.height !== viewportSize?.height || oldTopSpacerHeight !== nextTopSpacerHeight || oldLeadingSpacerWidth !== nextLeadingSpacerWidth || previousSizes.length !== pages.items.length || pages.items.some((slot, index) => {
         let old = previousSizes[index];
         return !old || old.page !== slot.pageNum || old.width !== slot.frameWidth || old.height !== slot.frameHeight;
       }))) return;
-      previousMode = mode, previousDirection = direction, previousPageLayout = layout, previousViewportSize = viewportSize, setSlots(pages.items.slice()), refresh();
-      let nextOffset = anchor2 && horizontalAxis() ? horizontalAnchorOffset(pages.items, anchor2) : null, token = ++syncingRevision;
-      oldOffset !== null && nextOffset !== null && (suppressScrollObservation(), moveToLeft(oldLeft + nextOffset - oldOffset)), queueMicrotask(() => {
-        disposed || token !== syncingRevision || (initialSeekActive && !settleMove ? moveToPage(initPageNum) : anchor2 && !settleMove && anchorMoveRevision === moveRevision && (suppressScrollObservation(), scrollerApi.restoreCenterAnchor(anchor2)), setFirstVisiblePage(measureFirstVisiblePage()));
+      previousMode = mode, previousDirection = direction, previousPageLayout = layout, previousViewportSize = viewportSize, verticalSpacerExtent = nextVerticalSpacerExtent, horizontalSpacerExtent = nextHorizontalSpacerExtent, setSlots(pages.items.slice()), refresh();
+      let nextOffset = anchor2 && nativeScrollWindowChange && horizontalAxis() ? horizontalAnchorOffset(pages.items, anchor2, nextLeadingSpacerWidth) : null, nextVerticalOffset = anchor2 && nativeScrollWindowChange && verticalScrolling ? verticalAnchorOffset(pages.items, anchor2, nextTopSpacerHeight) : null, token = ++syncingRevision, horizontallyReanchored = oldOffset !== null && nextOffset !== null;
+      if (horizontallyReanchored) {
+        let nextLeft = oldLeft + nextOffset - oldOffset;
+        Math.abs(nextLeft - oldLeft) >= 0.5 && (suppressScrollObservation(), moveToLeft(nextLeft));
+      }
+      let verticallyReanchored = oldVerticalOffset !== null && nextVerticalOffset !== null;
+      if (verticallyReanchored) {
+        let nextTop = oldTop + nextVerticalOffset - oldVerticalOffset;
+        Math.abs(nextTop - oldTop) >= 0.5 && (suppressScrollObservation(), moveToTop(nextTop));
+      }
+      queueMicrotask(() => {
+        disposed || token !== syncingRevision || (initialSeekActive && !settleMove ? moveToPage(initPageNum) : anchor2 && !horizontallyReanchored && !verticallyReanchored && !settleMove && anchorMoveRevision === moveRevision && (suppressScrollObservation(), scrollerApi.restoreCenterAnchor(anchor2)), setFirstVisiblePage(measureFirstVisiblePage()));
       });
     }), createEffect(() => {
       zoomImage() && (initialSeekActive = !1);
@@ -10645,7 +10720,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         });
       }
     }), (() => {
-      var _el$ = _tmpl$17(), _el$2 = _el$.firstChild, _el$3 = _el$2.firstChild;
+      var _el$ = _tmpl$17(), _el$2 = _el$.firstChild, _el$3 = _el$2.firstChild, _el$4 = _el$3.firstChild, _el$5 = _el$4.nextSibling;
       return _el$2.addEventListener("wheel", (event) => gestures.wheel(event)), _el$2.addEventListener("scroll", onScroll), use((element) => {
         scroller = element, scrollerApi = createPagesScroller(element);
       }, _el$2), insert(_el$3, createComponent(For, {
@@ -10664,15 +10739,17 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
             return memo(() => !pagedMode() || pageLayout() !== "double")() ? null : Math.abs(slot.pageNum - ctx.position.page()) % 2 === 0 == (controls().direction === "rtl") ? "right" : "left";
           }
         })
-      })), createRenderEffect((_p$) => {
-        var _v$ = controls().navigationMode, _v$2 = controls().direction, _v$3 = pageLayout(), _v$4 = zoomImage() !== null, _v$5 = stripStyle();
-        return _v$ !== _p$.e && setAttribute(_el$2, "data-navigation-mode", _p$.e = _v$), _v$2 !== _p$.t && setAttribute(_el$2, "data-read-direction", _p$.t = _v$2), _v$3 !== _p$.a && setAttribute(_el$2, "data-page-layout", _p$.a = _v$3), _v$4 !== _p$.o && setAttribute(_el$2, "data-zoom-active", _p$.o = _v$4), _p$.i = style(_el$3, _v$5, _p$.i), _p$;
+      }), null), createRenderEffect((_p$) => {
+        var _v$ = controls().navigationMode, _v$2 = controls().direction, _v$3 = pageLayout(), _v$4 = zoomImage() !== null, _v$5 = stripStyle(), _v$6 = `${renderedHorizontalLeadingSpacerWidth()}px`, _v$7 = `${renderedVerticalTopSpacerHeight()}px`;
+        return _v$ !== _p$.e && setAttribute(_el$2, "data-navigation-mode", _p$.e = _v$), _v$2 !== _p$.t && setAttribute(_el$2, "data-read-direction", _p$.t = _v$2), _v$3 !== _p$.a && setAttribute(_el$2, "data-page-layout", _p$.a = _v$3), _v$4 !== _p$.o && setAttribute(_el$2, "data-zoom-active", _p$.o = _v$4), _p$.i = style(_el$3, _v$5, _p$.i), _v$6 !== _p$.n && setStyleProperty(_el$4, "--reader-horizontal-spacer-width", _p$.n = _v$6), _v$7 !== _p$.s && setStyleProperty(_el$5, "--reader-vertical-spacer-height", _p$.s = _v$7), _p$;
       }, {
         e: void 0,
         t: void 0,
         a: void 0,
         o: void 0,
-        i: void 0
+        i: void 0,
+        n: void 0,
+        s: void 0
       }), _el$;
     })(), createComponent(Show, {
       get when() {
@@ -10710,37 +10787,37 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     return onCleanup(() => {
       props.slot.elements = null;
     }), (() => {
-      var _el$4 = _tmpl$29(), _el$5 = _el$4.firstChild, _ref$ = node;
-      return typeof _ref$ == "function" ? use(_ref$, _el$4) : node = _el$4, use((frame) => {
+      var _el$6 = _tmpl$29(), _el$7 = _el$6.firstChild, _ref$ = node;
+      return typeof _ref$ == "function" ? use(_ref$, _el$6) : node = _el$6, use((frame) => {
         props.slot.elements = {
           node,
           frame
         };
-      }, _el$5), insert(_el$5, createComponent(ReaderPageView, {
+      }, _el$7), insert(_el$7, createComponent(ReaderPageView, {
         get pageNum() {
           return props.slot.pageNum;
         }
       })), createRenderEffect((_p$) => {
-        var _v$6 = props.side, _v$7 = String(props.slot.pageNum), _v$8 = style2();
-        return _v$6 !== _p$.e && setAttribute(_el$4, "data-pair-side", _p$.e = _v$6), _v$7 !== _p$.t && setAttribute(_el$4, "data-ehpeek-page-num", _p$.t = _v$7), _p$.a = style(_el$4, _v$8, _p$.a), _p$;
+        var _v$8 = props.side, _v$9 = String(props.slot.pageNum), _v$0 = style2();
+        return _v$8 !== _p$.e && setAttribute(_el$6, "data-pair-side", _p$.e = _v$8), _v$9 !== _p$.t && setAttribute(_el$6, "data-ehpeek-page-num", _p$.t = _v$9), _p$.a = style(_el$6, _v$0, _p$.a), _p$;
       }, {
         e: void 0,
         t: void 0,
         a: void 0
-      }), _el$4;
+      }), _el$6;
     })();
   }
-  var _tmpl$17, _tmpl$29, PAGE_SLOT_SPACING, FALLBACK_ASPECT_RATIO, HORIZONTAL_FLING_VELOCITY_MULTIPLIER, HORIZONTAL_FLING_MAX_VELOCITY, VERTICAL_FLING_VELOCITY_MULTIPLIER, VERTICAL_FLING_MAX_VELOCITY, VERTICAL_FLING_DECAY, VERTICAL_FLING_MAX_FRAME_DELTA_MS, init_chunk_55Q7FKT4 = __esm({
-    "../reader/dist/chunk-55Q7FKT4.js"() {
+  var _tmpl$17, _tmpl$29, PAGE_SLOT_SPACING, FALLBACK_ASPECT_RATIO, HORIZONTAL_FLING_VELOCITY_MULTIPLIER, HORIZONTAL_FLING_MAX_VELOCITY, VERTICAL_FLING_VELOCITY_MULTIPLIER, VERTICAL_FLING_MAX_VELOCITY, VERTICAL_FLING_DECAY, VERTICAL_FLING_MAX_FRAME_DELTA_MS, NATIVE_SCROLL_TAP_GUARD_MS, init_chunk_IFEJ2BNL = __esm({
+    "../reader/dist/chunk-IFEJ2BNL.js"() {
       "use strict";
-      init_chunk_6MQF4MFC();
-      init_chunk_37NQQWFX();
-      init_chunk_ZG6TYGPK();
+      init_chunk_FUW3K55A();
+      init_chunk_NP6I7EK4();
+      init_chunk_V7QAVQKV();
       init_chunk_MLGDT3ZG();
       init_chunk_F33WVP3N();
       init_chunk_GUZXW3OF();
       init_chunk_W6Q6Q5LD();
-      init_chunk_UPMSF6PX();
+      init_chunk_WH3QJFUT();
       init_chunk_TRAUK5J2();
       init_chunk_E6UKP7HT();
       init_web();
@@ -10751,17 +10828,18 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_web();
       init_web();
       init_web();
+      init_web();
       init_solid();
-      _tmpl$17 = /* @__PURE__ */ template("<div class=ehpeek-reader-canvas><div class=ehpeek-reader-scroller tabindex=-1><main class=ehpeek-reader-page-strip>"), _tmpl$29 = /* @__PURE__ */ template("<section class=ehpeek-page><div class=ehpeek-reader-page-frame>"), PAGE_SLOT_SPACING = 8, FALLBACK_ASPECT_RATIO = 1.42, HORIZONTAL_FLING_VELOCITY_MULTIPLIER = 1.4, HORIZONTAL_FLING_MAX_VELOCITY = 1.8, VERTICAL_FLING_VELOCITY_MULTIPLIER = 1.35, VERTICAL_FLING_MAX_VELOCITY = 2.4, VERTICAL_FLING_DECAY = 1e-3, VERTICAL_FLING_MAX_FRAME_DELTA_MS = 96;
+      _tmpl$17 = /* @__PURE__ */ template("<div class=ehpeek-reader-canvas><div class=ehpeek-reader-scroller tabindex=-1><main class=ehpeek-reader-page-strip><div class=ehpeek-reader-horizontal-spacer aria-hidden=true></div><div class=ehpeek-reader-vertical-spacer aria-hidden=true>"), _tmpl$29 = /* @__PURE__ */ template("<section class=ehpeek-page><div class=ehpeek-reader-page-frame>"), PAGE_SLOT_SPACING = 8, FALLBACK_ASPECT_RATIO = 1.42, HORIZONTAL_FLING_VELOCITY_MULTIPLIER = 1.4, HORIZONTAL_FLING_MAX_VELOCITY = 1.8, VERTICAL_FLING_VELOCITY_MULTIPLIER = 1.35, VERTICAL_FLING_MAX_VELOCITY = 2.4, VERTICAL_FLING_DECAY = 1e-3, VERTICAL_FLING_MAX_FRAME_DELTA_MS = 96, NATIVE_SCROLL_TAP_GUARD_MS = 120;
     }
   });
 
-  // ../reader/dist/chunk-Z3FCOX44.js
+  // ../reader/dist/chunk-CFKOVVT2.js
   function Reader(props) {
     let source = untrack(() => props.source), settings2 = untrack(() => props.settings), [orientation, setOrientation] = createSignal(currentReaderOrientation()), [firstPageSeparate, setFirstPageSeparate] = createSignal(!1), initial = untrack(() => {
       let controls2 = settings2[`${orientation()}Controls`];
       return normalizeReadingPage(props.initPage ?? source.initialPageNum, source.totalPages, controls2.navigationMode.value(), controls2.pageLayout.value(), !1);
-    }), [page2, setPage] = createSignal(initial), [seeking, setSeeking] = createSignal(!1), [closing, setClosing] = createSignal(!1), [toolbarOpen, setToolbarOpen] = createSignal(!1), [viewport, setViewport] = createSignal(null), refs = {
+    }), [page2, setPage] = createSignal(initial), [scrollWindowMode, setScrollWindowMode] = createSignal(null), windowSettleTimer, [seeking, setSeeking] = createSignal(!1), [closing, setClosing] = createSignal(!1), [toolbarOpen, setToolbarOpen] = createSignal(!1), [viewport, setViewport] = createSignal(null), refs = {
       viewport,
       bindViewport: setViewport
     }, [notifyIntent, setNotifyIntent] = createSignal(!0), publisher = createReadProgressPublisher(), element, disposed = !1, turnTarget = null, turnRevision = 0, seekTimer, lastReported = null, disabled = () => (props.disabled ?? !1) || closing(), controls = () => getReaderControls(ctx), normalize = (pageNum) => normalizeReadingPage(pageNum, source.totalPages, controls().navigationMode, controls().pageLayout, firstPageSeparate()), cancelTurn = () => {
@@ -10773,7 +10851,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       if (disposed || closing() || !Number.isFinite(pageNum)) return;
       let target = normalize(pageNum);
       publish || (lastReported = target), cancelTurn(), batch(() => {
-        cancelSeek(), setNotifyIntent(publish), setPage(target);
+        window.clearTimeout(windowSettleTimer), setScrollWindowMode(null), cancelSeek(), setNotifyIntent(publish), setPage(target);
       }), refs.viewport()?.moveToPage(page2());
     }
     let position = {
@@ -10887,7 +10965,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         }
       });
     }), onCleanup(() => {
-      disposed = !0, cancelTurn(), cancelSeek(), props.ref?.(null);
+      disposed = !0, window.clearTimeout(windowSettleTimer), cancelTurn(), cancelSeek(), props.ref?.(null);
     }), createComponent(ReaderContextKey.Provider, {
       value: ctx,
       get children() {
@@ -10912,6 +10990,12 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           }
         }), null), insert(_el$, createComponent(ReaderViewport, {
           initPage: initial,
+          get retainScrollWindow() {
+            return scrollWindowMode();
+          },
+          onScrollActivity: (axis) => {
+            setScrollWindowMode(axis), window.clearTimeout(windowSettleTimer), windowSettleTimer = window.setTimeout(() => setScrollWindowMode(null), SCROLL_WINDOW_SETTLE_MS);
+          },
           onScrollPageChange: (number) => {
             seeking() || closing() || (turnTarget = null, batch(() => {
               setNotifyIntent(!0), setPage(number);
@@ -10930,8 +11014,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     });
   }
-  var _tmpl$18, _tmpl$210, init_chunk_Z3FCOX44 = __esm({
-    "../reader/dist/chunk-Z3FCOX44.js"() {
+  var _tmpl$18, _tmpl$210, SCROLL_WINDOW_SETTLE_MS, init_chunk_CFKOVVT2 = __esm({
+    "../reader/dist/chunk-CFKOVVT2.js"() {
       "use strict";
       init_chunk_I4HV7TJW();
       init_chunk_PBZTMYEM();
@@ -10939,7 +11023,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_chunk_CK6USHZG();
       init_chunk_WWFOV7YA();
       init_chunk_7DN2G2IN();
-      init_chunk_55Q7FKT4();
+      init_chunk_IFEJ2BNL();
       init_chunk_GUZXW3OF();
       init_chunk_TRAUK5J2();
       init_web();
@@ -10949,7 +11033,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_web();
       init_web();
       init_solid();
-      _tmpl$18 = /* @__PURE__ */ template("<header class=ehpeek-reader-header>"), _tmpl$210 = /* @__PURE__ */ template("<div id=ehpeek-reader class=ehpeek-reader>");
+      _tmpl$18 = /* @__PURE__ */ template("<header class=ehpeek-reader-header>"), _tmpl$210 = /* @__PURE__ */ template("<div id=ehpeek-reader class=ehpeek-reader>"), SCROLL_WINDOW_SETTLE_MS = 250;
     }
   });
 
@@ -11613,9 +11697,11 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-LYIE6LUG.js
+  // ../reader/dist/chunk-XNXFHHML.js
   function createPreviewGestures(options) {
-    let { preview } = options, horizontal = () => preview.settings[0].direction !== "ttb", enabled = () => preview.visible() && !preview.disabled(), [active, setActive] = createSignal(!1), [resizeAnchor, setResizeAnchor] = createSignal(null), fling = new ScrollFlingAnimator(), dragDirection = null, dragStartPosition = 0, cancelMotion = () => fling.cancel(), dismissOffset = 0, dismissAnimation = null, resetDismiss = () => {
+    let { preview } = options, horizontal = () => preview.settings[0].direction !== "ttb", enabled = () => preview.visible() && !preview.disabled(), [active, setActive] = createSignal(!1), [resizeAnchor, setResizeAnchor] = createSignal(null), fling = new ScrollFlingAnimator(), dragDirection = null, dragStartPosition = 0, pointerType = "mouse", lastNativeScrollAt = Number.NEGATIVE_INFINITY, cancelMotion = () => {
+      fling.cancel();
+    }, dismissOffset = 0, dismissAnimation = null, resetDismiss = () => {
       dismissAnimation?.cancel(), dismissAnimation = null, dismissOffset = 0;
       let panel = options.panel();
       panel.style.removeProperty("opacity"), panel.style.removeProperty("transform");
@@ -11639,12 +11725,14 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       });
     }, pinchStartCrossCount = 1, pinchMinimumCrossCount = 1, pointer = {
       get dragAxis() {
-        return preview.close ? "any" : horizontal() ? "x" : "y";
+        return pointerType === "mouse" ? preview.close ? "any" : horizontal() ? "x" : "y" : preview.close ? horizontal() ? "y" : "x" : horizontal() ? "x" : "y";
       },
       shouldCaptureDrag(event) {
-        return !!preview.close || !("pointerType" in event) || event.pointerType === "mouse";
+        return pointerType = "pointerType" in event ? event.pointerType : "mouse", !!preview.close || pointerType === "mouse";
       },
       shouldObserveTap: () => !0,
+      onMouseDown: () => fling.cancel(),
+      onNonMouseDown: () => performance.now() - lastNativeScrollAt <= NATIVE_SCROLL_TAP_GUARD_MS2,
       onStart() {
         cancelMotion(), resetDismiss(), setActive(!0), dragDirection = null;
         let scroller = options.scroller();
@@ -11725,21 +11813,28 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           setActive(!1), setResizeAnchor(null);
         });
       });
-    }), { active, resizeAnchor, cancelMotion };
+    }), {
+      active,
+      resizeAnchor,
+      cancelMotion,
+      reportScroll() {
+        !active() && !fling.running() && (lastNativeScrollAt = performance.now());
+      }
+    };
   }
-  var HORIZONTAL_FLING_VELOCITY_FACTOR, init_chunk_LYIE6LUG = __esm({
-    "../reader/dist/chunk-LYIE6LUG.js"() {
+  var HORIZONTAL_FLING_VELOCITY_FACTOR, NATIVE_SCROLL_TAP_GUARD_MS2, init_chunk_XNXFHHML = __esm({
+    "../reader/dist/chunk-XNXFHHML.js"() {
       "use strict";
       init_chunk_O4OUM2TM();
-      init_chunk_37NQQWFX();
-      init_chunk_ZG6TYGPK();
+      init_chunk_NP6I7EK4();
+      init_chunk_V7QAVQKV();
       init_chunk_E6UKP7HT();
       init_solid();
-      HORIZONTAL_FLING_VELOCITY_FACTOR = 1.6;
+      HORIZONTAL_FLING_VELOCITY_FACTOR = 1.6, NATIVE_SCROLL_TAP_GUARD_MS2 = 120;
     }
   });
 
-  // ../reader/dist/chunk-2N7YTWHY.js
+  // ../reader/dist/chunk-SEW7F2R2.js
   function PreviewViewport(props) {
     let ctx = useScrollPreviewContext();
     return createComponent(Show, {
@@ -11754,7 +11849,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     let ctx = useScrollPreviewContext(), source = ctx.previewCache.source, direction = untrack(() => ctx.settings[0].direction), horizontal = direction !== "ttb", rightToLeft = direction === "rtl", initPage = untrack(ctx.currentPage), panel = ctx.refs.panel, pixelScale = useUiPixelScale(), estimatedAspectRatio = layoutAspectRatio(source.aspectRatio), referenceThumbnailCrossSize = medianSize(source.initialPreviewItems.map((item) => {
       let size = layoutThumbnailSize(item);
       return horizontal ? size.height : size.width;
-    }), horizontal ? MAX_TILE_WIDTH * estimatedAspectRatio : MAX_TILE_WIDTH), scroller, [layout, setLayout] = createSignal(null), [scrollOffset, setScrollOffset] = createSignal(0), [ready, setReady] = createSignal(!1), [positionBarActive, setPositionBarActive] = createSignal(!1), gestures = createPreviewGestures({
+    }), horizontal ? MAX_TILE_WIDTH * estimatedAspectRatio : MAX_TILE_WIDTH), scroller, [layout, setLayout] = createSignal(null), [scrollOffset, setScrollOffset] = createSignal(0), [ready, setReady] = createSignal(!1), [positionBarActive, setPositionBarActive] = createSignal(!1), [nativeScrolling, setNativeScrolling] = createSignal(!1), gestures = createPreviewGestures({
       scroller: () => scroller ?? null,
       panel: () => panel,
       preview: ctx,
@@ -11773,10 +11868,10 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }, scrollToPage = (pageNum) => {
       let current = layout();
       current && (gestures.cancelMotion(), setScrollOffset(clamp(previewPageScrollOffset(current, pageNum, source.totalPages), 0, maximumOffset(current))));
-    }, scrollFrame = null, reportScroll = () => {
-      layoutFrame !== null || scrollFrame !== null || (scrollFrame = window.requestAnimationFrame(() => {
+    }, scrollFrame = null, scrollSettleTimer, reportScroll = () => {
+      layoutFrame === null && (gestures.reportScroll(), setNativeScrolling(!0), window.clearTimeout(scrollSettleTimer), scrollSettleTimer = window.setTimeout(() => setNativeScrolling(!1), NATIVE_SCROLL_SETTLE_MS), scrollFrame === null && (scrollFrame = window.requestAnimationFrame(() => {
         scrollFrame = null, layoutFrame === null && setScrollOffset(untrack(readScrollOffset));
-      }));
+      })));
     }, metadataDirty = !1, layoutFrame = null, updateLayout = (preserveScreenPosition) => {
       if (!ctx.visible()) return;
       let previous = layout(), anchor2 = previous ? preserveScreenPosition ? previewPageAtCenter(previous, scrollOffset(), source.totalPages) : gestures.resizeAnchor() ?? previewZoomAnchor(previous, scrollOffset(), source.totalPages, ctx.progress.current()) : initPage, screenRatio = 0.5;
@@ -11817,7 +11912,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           return;
         }
         updateLayout(previous !== void 0 && !previous[0]);
-      })), createEffect(on([ctx.previewCache.version, () => gestures.active() || positionBarActive(), ctx.visible], ([version, interacting, visible], previous) => {
+      })), createEffect(on([ctx.previewCache.version, () => gestures.active() || positionBarActive() || nativeScrolling(), ctx.visible], ([version, interacting, visible], previous) => {
         previous && version !== previous[0] && (metadataDirty = !0), metadataDirty && !interacting && visible && updateLayout(!0);
       })), createEffect(on(scrollOffset, (offset) => {
         layoutFrame === null && ctx.visible() && readScrollOffset() !== offset && restoreScrollOffset();
@@ -11827,7 +11922,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         current && Math.abs(scroller.clientWidth - current.viewportWidth) <= 1 && Math.abs(scroller.clientHeight - current.viewportHeight) <= 1 || updateLayout(!1);
       });
       observer.observe(scroller), onCleanup(() => {
-        observer.disconnect(), layoutFrame !== null && window.cancelAnimationFrame(layoutFrame), scrollFrame !== null && window.cancelAnimationFrame(scrollFrame), ctx.refs.bindViewport(null);
+        observer.disconnect(), window.clearTimeout(scrollSettleTimer), layoutFrame !== null && window.cancelAnimationFrame(layoutFrame), scrollFrame !== null && window.cancelAnimationFrame(scrollFrame), ctx.refs.bindViewport(null);
       });
     });
     let tiles = createMemo(() => {
@@ -11888,7 +11983,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           setInteracting: setPositionBarActive
         })
       }), null), createRenderEffect((_p$) => {
-        var _v$ = `ehpeek-preview-viewport${props.class ? ` ${props.class}` : ""}`, _v$2 = props.style, _v$3 = ctx.close ? "none" : "pan-x pan-y", _v$4 = ctx.close ? "contain" : "auto";
+        var _v$ = `ehpeek-preview-viewport${props.class ? ` ${props.class}` : ""}`, _v$2 = props.style, _v$3 = ctx.close ? horizontal ? "pan-x" : "pan-y" : "pan-x pan-y", _v$4 = ctx.close ? "contain" : "auto";
         return _v$ !== _p$.e && className(_el$, _p$.e = _v$), _p$.t = style(_el$, _v$2, _p$.t), _v$3 !== _p$.a && setStyleProperty(_el$2, "touch-action", _p$.a = _v$3), _v$4 !== _p$.o && setStyleProperty(_el$2, "overscroll-behavior", _p$.o = _v$4), _p$;
       }, {
         e: void 0,
@@ -11898,12 +11993,12 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }), _el$;
     })();
   }
-  var _tmpl$21, GRID_GAP, MAX_TILE_WIDTH, OVERSCAN_GROUPS, init_chunk_2N7YTWHY = __esm({
-    "../reader/dist/chunk-2N7YTWHY.js"() {
+  var _tmpl$21, GRID_GAP, MAX_TILE_WIDTH, OVERSCAN_GROUPS, NATIVE_SCROLL_SETTLE_MS, init_chunk_SEW7F2R2 = __esm({
+    "../reader/dist/chunk-SEW7F2R2.js"() {
       "use strict";
       init_chunk_WGECFBEU();
       init_chunk_YD563ASB();
-      init_chunk_LYIE6LUG();
+      init_chunk_XNXFHHML();
       init_chunk_O4OUM2TM();
       init_chunk_ABQJ4E5U();
       init_chunk_W6BYXZGJ();
@@ -11917,11 +12012,11 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_web();
       init_web();
       init_solid();
-      _tmpl$21 = /* @__PURE__ */ template("<div><div class=ehpeek-preview-scroller>"), GRID_GAP = 8, MAX_TILE_WIDTH = 220, OVERSCAN_GROUPS = 4;
+      _tmpl$21 = /* @__PURE__ */ template("<div><div class=ehpeek-preview-scroller>"), GRID_GAP = 8, MAX_TILE_WIDTH = 220, OVERSCAN_GROUPS = 4, NATIVE_SCROLL_SETTLE_MS = 250;
     }
   });
 
-  // ../reader/dist/chunk-MXRD3IEY.js
+  // ../reader/dist/chunk-DIPUDBVX.js
   function DefaultScrollPreview(props) {
     return createComponent(ScrollPreview.Root, mergeProps(props, {
       get children() {
@@ -12008,12 +12103,12 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
   function normalizeOptionalPage(pageNum, totalPages) {
     return pageNum == null ? null : normalizePage(pageNum, totalPages);
   }
-  var _tmpl$30, ScrollPreview, init_chunk_MXRD3IEY = __esm({
-    "../reader/dist/chunk-MXRD3IEY.js"() {
+  var _tmpl$30, ScrollPreview, init_chunk_DIPUDBVX = __esm({
+    "../reader/dist/chunk-DIPUDBVX.js"() {
       "use strict";
       init_chunk_R253JGHC();
       init_chunk_IECOMI6N();
-      init_chunk_2N7YTWHY();
+      init_chunk_SEW7F2R2();
       init_chunk_PBZTMYEM();
       init_chunk_FRCEUGG2();
       init_chunk_ABQJ4E5U();
@@ -12285,7 +12380,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-PQWKCP7X.js
+  // ../reader/dist/chunk-DDSH64V2.js
   function ReadingPreview(props) {
     let texts = useReaderTexts(), cache = untrack(() => props.previewCache), embeddedDisabled = () => props.disabled || props.embeddedDisabled, decodeCache = new PreviewDecodeCache(64 * 1024 * 1024, 160);
     onCleanup(() => decodeCache.dispose());
@@ -12429,11 +12524,11 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     })];
   }
-  var _tmpl$31, _tmpl$213, _tmpl$38, init_chunk_PQWKCP7X = __esm({
-    "../reader/dist/chunk-PQWKCP7X.js"() {
+  var _tmpl$31, _tmpl$213, _tmpl$38, init_chunk_DDSH64V2 = __esm({
+    "../reader/dist/chunk-DDSH64V2.js"() {
       "use strict";
       init_chunk_M65F42KE();
-      init_chunk_MXRD3IEY();
+      init_chunk_DIPUDBVX();
       init_chunk_5OWZ2GGT();
       init_chunk_PBZTMYEM();
       init_chunk_FRCEUGG2();
@@ -12776,19 +12871,19 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     "../reader/dist/ReadingView.js"() {
       "use strict";
       init_chunk_JM34DFW3();
-      init_chunk_Z3FCOX44();
+      init_chunk_CFKOVVT2();
       init_chunk_I4HV7TJW();
-      init_chunk_PQWKCP7X();
+      init_chunk_DDSH64V2();
       init_chunk_M65F42KE();
-      init_chunk_MXRD3IEY();
+      init_chunk_DIPUDBVX();
       init_chunk_R253JGHC();
       init_chunk_25OOXIQ6();
       init_chunk_5OWZ2GGT();
       init_chunk_IECOMI6N();
-      init_chunk_2N7YTWHY();
+      init_chunk_SEW7F2R2();
       init_chunk_WGECFBEU();
       init_chunk_YD563ASB();
-      init_chunk_LYIE6LUG();
+      init_chunk_XNXFHHML();
       init_chunk_O4OUM2TM();
       init_chunk_PBZTMYEM();
       init_chunk_FRCEUGG2();
@@ -12805,10 +12900,10 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_chunk_6JKLIWFA();
       init_chunk_UVKXFJHK();
       init_chunk_4Y6MOAXB();
-      init_chunk_55Q7FKT4();
-      init_chunk_6MQF4MFC();
-      init_chunk_37NQQWFX();
-      init_chunk_ZG6TYGPK();
+      init_chunk_IFEJ2BNL();
+      init_chunk_FUW3K55A();
+      init_chunk_NP6I7EK4();
+      init_chunk_V7QAVQKV();
       init_chunk_MLGDT3ZG();
       init_chunk_F33WVP3N();
       init_chunk_NU4SG75H();
@@ -12816,9 +12911,9 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_chunk_UPVG5Y6S();
       init_chunk_W6BYXZGJ();
       init_chunk_JXES5MWD();
-      init_chunk_7EUWUEUH();
+      init_chunk_VWKAYSAY();
       init_chunk_W6Q6Q5LD();
-      init_chunk_UPMSF6PX();
+      init_chunk_WH3QJFUT();
       init_chunk_TRAUK5J2();
       init_chunk_E6UKP7HT();
       init_chunk_PKBMQBKP();
@@ -13978,7 +14073,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     let [helpOpen, setHelpOpen] = createSignal(!1), [licensesOpen, setLicensesOpen] = createSignal(!1);
     return [(() => {
       var _el$27 = _tmpl$112(), _el$28 = _el$27.firstChild, _el$29 = _el$28.nextSibling, _el$30 = _el$29.firstChild, _el$31 = _el$29.nextSibling, _el$32 = _el$31.firstChild, _el$33 = _el$31.nextSibling, _el$34 = _el$33.firstChild, _el$35 = _el$34.nextSibling;
-      return insert(_el$28, "EhPeek"), insert(_el$29, "260912.0210", null), _el$31.$$click = () => setHelpOpen(!0), insert(_el$32, () => activeTexts.help.title), _el$33.$$click = () => setLicensesOpen(!0), insert(_el$34, () => activeTexts.settings.licenses), insert(_el$35, createComponent(Icon2, {
+      return insert(_el$28, "EhPeek"), insert(_el$29, "260912.1746", null), _el$31.$$click = () => setHelpOpen(!0), insert(_el$32, () => activeTexts.help.title), _el$33.$$click = () => setLicensesOpen(!0), insert(_el$34, () => activeTexts.settings.licenses), insert(_el$35, createComponent(Icon2, {
         name: "chevron-right",
         size: "var(--ui-icon-size-sm)"
       })), createRenderEffect(() => _el$27.hidden = !props.active), _el$27;
