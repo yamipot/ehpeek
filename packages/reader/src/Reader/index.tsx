@@ -76,6 +76,8 @@ export interface ReaderPosition {
   commitSeek(): void;
 }
 
+const SCROLL_WINDOW_SETTLE_MS = 250;
+
 /**
  * Owns reading position, pending turns, seek commitment, progress publication and toolbar visibility.
  * Toolbar and Viewport are siblings under this instance's Context; neither owns the other.
@@ -91,6 +93,16 @@ export function Reader(props: ReaderProps) {
       controls.navigationMode.value(), controls.pageLayout.value(), false);
   });
   const [page, setPage] = createSignal(initial);
+  const [windowCenter, setWindowCenter] = createSignal(initial);
+  let scrollDrivenPageChange = false;
+  let windowSettleTimer: number | undefined;
+  createEffect(on(page, current => {
+    if (scrollDrivenPageChange) {
+      scrollDrivenPageChange = false;
+      return;
+    }
+    setWindowCenter(current);
+  }));
   const [seeking, setSeeking] = createSignal(false);
   const [closing, setClosing] = createSignal(false);
   const [toolbarOpen, setToolbarOpen] = createSignal(false);
@@ -189,7 +201,7 @@ export function Reader(props: ReaderProps) {
   };
   const loading = untrack(() => createReaderLoading({
     source,
-    requestedPage: page,
+    requestedPage: windowCenter,
     priorityPages: position.contentPages,
     firstVisiblePage: () => refs.viewport()?.firstVisiblePage() ?? null,
     seeking,
@@ -269,6 +281,7 @@ export function Reader(props: ReaderProps) {
   });
   onCleanup(() => {
     disposed = true;
+    window.clearTimeout(windowSettleTimer);
     cancelTurn();
     cancelSeek();
     props.ref?.(null);
@@ -285,9 +298,14 @@ export function Reader(props: ReaderProps) {
         </header>
       </Show>
       <ReaderViewport initPage={initial}
+        onScrollActivity={() => {
+          window.clearTimeout(windowSettleTimer);
+          windowSettleTimer = window.setTimeout(() => setWindowCenter(untrack(page)), SCROLL_WINDOW_SETTLE_MS);
+        }}
         onScrollPageChange={number => {
           if (seeking() || closing()) return;
           turnTarget = null;
+          scrollDrivenPageChange = true;
           batch(() => { setNotifyIntent(true); setPage(number); });
         }}
         onToggleToolbar={() => setToolbarOpen(value => !value)}

@@ -82,8 +82,10 @@ export function createPagesScroller(element: HTMLElement) {
       const pageRect = node.getBoundingClientRect();
       const centerX = viewportRect.left + viewportRect.width / 2;
       const centerY = viewportRect.top + viewportRect.height / 2;
-      element.scrollLeft += pageRect.left + pageRect.width * anchor.xRatio - centerX;
-      element.scrollTop += pageRect.top + pageRect.height * anchor.yRatio - centerY;
+      const leftDelta = pageRect.left + pageRect.width * anchor.xRatio - centerX;
+      const topDelta = pageRect.top + pageRect.height * anchor.yRatio - centerY;
+      if (Math.abs(leftDelta) >= 0.5) element.scrollLeft += leftDelta;
+      if (Math.abs(topDelta) >= 0.5) element.scrollTop += topDelta;
     },
     moveToTop(scrollTop: number, bounds?: ScrollBounds | null): void {
       const nextScrollTop = clampedTop(scrollTop, bounds);

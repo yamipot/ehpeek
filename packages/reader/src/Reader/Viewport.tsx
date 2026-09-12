@@ -38,6 +38,8 @@ export interface ReaderViewportProps {
    * Reader accepts this position without writing the same scroll offset back to the DOM.
    */
   onScrollPageChange(pageNum: number): void;
+  /** Report user-driven scroll activity so Reader can hold its render window still during momentum. */
+  onScrollActivity(): void;
   /** Center taps toggle tools; opening image zoom hides them. */
   onToggleToolbar(): void;
   onHideToolbar(): void;
@@ -102,6 +104,17 @@ export function ReaderViewport(props: ReaderViewportProps) {
       const extent = slot.frameWidth + PAGE_SLOT_SPACING;
       if (slot.pageNum === anchor.pageNum) {
         return offset + extent * anchor.xRatio;
+      }
+      offset += extent;
+    }
+    return null;
+  };
+  const verticalAnchorOffset = (pageSlots: PageSlot[], anchor: ViewportCenterAnchor): number | null => {
+    let offset = 0;
+    for (const slot of pageSlots) {
+      const extent = slot.frameHeight + PAGE_SLOT_SPACING;
+      if (slot.pageNum === anchor.pageNum) {
+        return offset + extent * anchor.yRatio;
       }
       offset += extent;
     }
@@ -407,7 +420,10 @@ export function ReaderViewport(props: ReaderViewportProps) {
       else moveToTop(scrollTop());
     }
     setScrollOffset(horizontalAxis() ? scrollerApi.scrollLeft() : scrollTop());
-    if (programmatic || gestureDragging() || scrollFrame !== undefined) return;
+    if (programmatic) return;
+    initialSeekActive = false;
+    if (!pagedMode()) props.onScrollActivity();
+    if (gestureDragging() || scrollFrame !== undefined) return;
     scrollFrame = window.requestAnimationFrame(() => untrack(() => {
       scrollFrame = undefined;
       followScroll();
@@ -426,9 +442,16 @@ export function ReaderViewport(props: ReaderViewportProps) {
     const layout = pageLayout();
     const viewportSize = size();
     const anchorMoveRevision = moveRevision;
+    const windowChanged = pages.items.length !== numbers.length ||
+      pages.items.some((slot, index) => slot.pageNum !== numbers[index]);
+    const nativeVerticalWindowTrim = mode === "scroll" && direction === "ttb" && windowChanged &&
+      previousMode === mode && previousDirection === direction && previousPageLayout === layout &&
+      previousViewportSize?.width === viewportSize?.width && previousViewportSize?.height === viewportSize?.height;
     const anchor = settleMove ? null : scrollerApi.centerAnchor();
     const oldOffset = anchor && horizontalAxis() ? horizontalAnchorOffset(pages.items, anchor) : null;
     const oldLeft = scrollerApi.scrollLeft();
+    const oldVerticalOffset = anchor && nativeVerticalWindowTrim ? verticalAnchorOffset(pages.items, anchor) : null;
+    const oldTop = scrollTop();
     const previous = new Map(pages.items.map(slot => [slot.pageNum, slot]));
     const previousSizes = pages.items.map(slot => ({ page: slot.pageNum, width: slot.frameWidth, height: slot.frameHeight }));
     pages.items = numbers.map((pageNum, index) => {
@@ -456,11 +479,19 @@ export function ReaderViewport(props: ReaderViewportProps) {
     setSlots(pages.items.slice());
     refresh();
     const nextOffset = anchor && horizontalAxis() ? horizontalAnchorOffset(pages.items, anchor) : null;
+    const nextVerticalOffset = anchor && nativeVerticalWindowTrim ? verticalAnchorOffset(pages.items, anchor) : null;
     const token = ++syncingRevision;
     // Offset deltas compensate for frames removed before the same image-relative anchor.
     if (oldOffset !== null && nextOffset !== null) {
       suppressScrollObservation();
       moveToLeft(oldLeft + nextOffset - oldOffset);
+    }
+    const verticallyReanchored = oldVerticalOffset !== null && nextVerticalOffset !== null;
+    if (verticallyReanchored) {
+      // Use the slot model in the same update that trims the settled window. Waiting
+      // to remeasure the DOM exposes the temporary page removal to iOS compositing.
+      suppressScrollObservation();
+      moveToTop(oldTop + nextVerticalOffset - oldVerticalOffset);
     }
     queueMicrotask(() => {
       if (disposed || token !== syncingRevision) return;
@@ -468,7 +499,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
         // Still settling the initial open: realign exactly to the requested page
         // so a pre-settle size error isn't frozen in place by the anchor below.
         void moveToPage(initPageNum);
-      } else if (anchor && !settleMove && anchorMoveRevision === moveRevision) {
+      } else if (anchor && !verticallyReanchored && !settleMove && anchorMoveRevision === moveRevision) {
         // A newer seek/turn takes precedence over the anchor captured for this reflow.
         suppressScrollObservation();
         scrollerApi.restoreCenterAnchor(anchor);
