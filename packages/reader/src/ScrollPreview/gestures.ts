@@ -36,7 +36,7 @@ export function createPreviewGestures(options: {
   const fling = new ScrollFlingAnimator();
   let dragDirection: "dismiss" | "scroll" | null = null;
   let dragStartPosition = 0;
-  const cancelMotion = (): boolean => fling.cancel();
+  const cancelMotion = (): void => fling.cancel();
 
   // Dismissal owns both the drag feedback and the animation that accepts or rejects it.
   let dismissOffset = 0;
@@ -92,12 +92,6 @@ export function createPreviewGestures(options: {
       return Boolean(preview.close) || !("pointerType" in event) || event.pointerType === "mouse";
     },
     shouldObserveTap: () => true,
-    // Pressing during a flick catches it: stop momentum on pointer-down and
-    // report the catch so the press is consumed (no tap) instead of the flick
-    // continuing. The ensuing drag resumes from where the finger landed.
-    onDown() {
-      return cancelMotion();
-    },
     onStart() {
       cancelMotion();
       resetDismiss();
@@ -185,7 +179,7 @@ export function createPreviewGestures(options: {
     // A direction change replaces the scroller; no motion may outlive its target.
     const scroller = options.scroller();
     if (!scroller || !enabled()) return;
-    const stopOnWheel = (): void => { cancelMotion(); };
+    const stopOnWheel = (): void => cancelMotion();
     scroller.addEventListener("wheel", stopOnWheel, { passive: true });
     onCleanup(() => {
       scroller.removeEventListener("wheel", stopOnWheel);

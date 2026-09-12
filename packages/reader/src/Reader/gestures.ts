@@ -39,8 +39,7 @@ export interface ReaderGestureViewport {
   pageNumAtPoint(point: { clientX: number; clientY: number }): number | null;
   pageZoomScale(pageNum: number): number;
   moveToPage(pageNum: number, motion?: ScrollMotion): Promise<boolean>;
-  /** Cancels any in-progress motion; returns whether something was actually running. */
-  stopMotion(): boolean;
+  stopMotion(): void;
   moveToTop(value: number): void;
   moveToLeft(value: number): void;
   scrollTop(): number;
@@ -143,9 +142,6 @@ export function createReaderGestures(options: {
 
   const pointer: PointerGestureCallbacks = {
     dragAxis: "any",
-    // Catch an in-flight fling the instant the finger lands, so a press during
-    // momentum stops it and the following drag stays under the finger.
-    onDown: (): boolean => viewport.stopMotion(),
     onTap: (info: PointerDragEnd, event: PointerEvent | MouseEvent): void => {
       viewport.cancelDrag();
       if (zoomImage() !== null) {
