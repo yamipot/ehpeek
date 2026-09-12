@@ -8,7 +8,7 @@ import { clamp } from "../kit/helpers";
 const PAGED_SWIPE_THRESHOLD = 24;
 const PAGED_PREVIEW_SWIPE_THRESHOLD = 48;
 const PAGED_PREVIEW_SWIPE_AXIS_LIMIT = 32;
-const MOUSE_HOLD_ZOOM_MS = 350;
+const MOUSE_HOLD_ZOOM_MS = 400;
 const ZOOM_DOUBLE_TAP_MS = 300;
 const ZOOM_DOUBLE_TAP_DISTANCE = 36;
 const ZOOM_DOUBLE_TAP_SCALE = 1.2;
@@ -39,7 +39,8 @@ export interface ReaderGestureViewport {
   pageNumAtPoint(point: { clientX: number; clientY: number }): number | null;
   pageZoomScale(pageNum: number): number;
   moveToPage(pageNum: number, motion?: ScrollMotion): Promise<boolean>;
-  stopMotion(): void;
+  /** Cancels any in-progress motion; returns whether something was actually running. */
+  stopMotion(): boolean;
   moveToTop(value: number): void;
   moveToLeft(value: number): void;
   scrollTop(): number;
@@ -137,6 +138,9 @@ export function createReaderGestures(options: {
 
   const pointer: PointerGestureCallbacks = {
     dragAxis: "any",
+    // Catch an in-flight fling the instant the finger lands, so a press during
+    // momentum stops it and the following drag stays under the finger.
+    onDown: (): boolean => viewport.stopMotion(),
     onTap: (info: PointerDragEnd, event: PointerEvent | MouseEvent): void => {
       viewport.cancelDrag();
       if (zoomImage() !== null) {

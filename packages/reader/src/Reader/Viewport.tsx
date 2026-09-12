@@ -238,14 +238,16 @@ export function ReaderViewport(props: ReaderViewportProps) {
       programmaticFrame = window.requestAnimationFrame(() => { programmatic = false; });
     });
   };
-  const stopMotion = () => {
+  const stopMotion = (): boolean => {
     moveRevision++;
     dragStartPosition = null;
-    flingAnimator.cancel();
-    horizontalAnimator.cancel();
-    verticalAnimator.cancel();
+    // Cancel every animator (not short-circuited) and report if any was running.
+    const flinging = flingAnimator.cancel();
+    const scrollingX = horizontalAnimator.cancel();
+    const scrollingY = verticalAnimator.cancel();
     settleMove?.(false);
     settleMove = null;
+    return flinging || scrollingX || scrollingY;
   };
   const moveToPage = (pageNum: number, motion: ScrollMotion = "instant"): Promise<boolean> => {
     if (pageNum !== initPageNum) initialSeekActive = false;

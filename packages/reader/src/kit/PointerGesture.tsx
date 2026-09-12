@@ -46,6 +46,10 @@ export type PointerGestureCallbacks = {
   holdDelay?: number;
   shouldCaptureDrag?: (event: PointerEvent | MouseEvent) => boolean;
   shouldObserveTap?: (event: PointerEvent | MouseEvent) => boolean;
+  /** Fires on pointer-down as tracking begins, before the drag-start threshold
+   *  that gates onStart. Return true to consume the press (suppresses the tap
+   *  and hold), e.g. when it catches in-flight momentum. */
+  onDown?: (event: PointerEvent | MouseEvent) => boolean | void;
   onStart?: (info: PointerDragStart, event: PointerEvent | MouseEvent) => void;
   onMove?: (info: PointerDragMove, event: PointerEvent | MouseEvent) => void;
   onEnd?: (info: PointerDragEnd, event: PointerEvent | MouseEvent) => void;
@@ -173,6 +177,9 @@ class PointerGesture {
     }
 
     this.start(event.pointerId, event.pointerType, event.clientX, event.clientY, event, canDrag);
+    if (callbacks.onDown?.(event)) {
+      this.consumePress();
+    }
 
     if (event.pointerType === "mouse") {
       this.addMouseListeners();
@@ -191,8 +198,20 @@ class PointerGesture {
     }
 
     this.start(MOUSE_POINTER_ID, "mouse", event.clientX, event.clientY, event, true);
+    if (this.callbacks().onDown?.(event)) {
+      this.consumePress();
+    }
     this.addMouseListeners();
   };
+
+  /** The press is consumed for something other than a tap (e.g. catching a
+   *  fling): cancel the pending hold and stop it from resolving into a tap. */
+  private consumePress(): void {
+    this.clearHold();
+    if (this.drag) {
+      this.drag.tapCancelled = true;
+    }
+  }
 
   private start(
     pointerId: number,

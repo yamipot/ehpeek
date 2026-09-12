@@ -29,11 +29,13 @@ export class ScrollAnimator {
     this.scrollWithRaf(scroller, target, onComplete);
   }
 
-  cancel(): void {
+  cancel(): boolean {
     if (this.frame !== null) {
       window.cancelAnimationFrame(this.frame);
       this.frame = null;
+      return true;
     }
+    return false;
   }
 
   private scrollWithRaf(scroller: HTMLElement, target: number, onComplete?: () => void): void {
@@ -147,12 +149,14 @@ export class ScrollFlingAnimator {
     this.frame = window.requestAnimationFrame(step);
   }
 
-  cancel(): void {
+  cancel(): boolean {
+    const running = this.frame !== null;
     if (this.frame !== null) {
       window.cancelAnimationFrame(this.frame);
       this.frame = null;
     }
 
     this.velocity = 0;
+    return running;
   }
 }
