@@ -41,6 +41,7 @@ export interface ReaderGestureViewport {
   moveToPage(pageNum: number, motion?: ScrollMotion): Promise<boolean>;
   stopMotion(): void;
   cancelSimulatedScroll(): boolean;
+  hasRecentNativeScroll(): boolean;
   moveToTop(value: number): void;
   moveToLeft(value: number): void;
   scrollTop(): number;
@@ -143,6 +144,7 @@ export function createReaderGestures(options: {
   const pointer: PointerGestureCallbacks = {
     dragAxis: "any",
     onMouseDown: () => viewport.cancelSimulatedScroll(),
+    onNonMouseDown: () => !pagedMode() && zoomImage() === null && viewport.hasRecentNativeScroll(),
     onTap: (info: PointerDragEnd, event: PointerEvent | MouseEvent): void => {
       viewport.cancelDrag();
       if (zoomImage() !== null) {

@@ -6,6 +6,7 @@ import type { ScrollPreviewContext } from "./Context";
 import { MAX_PREVIEW_CROSS_COUNT, previewCrossCountLimits, previewZoomAnchor, type PreviewLayout } from "./layout";
 
 const HORIZONTAL_FLING_VELOCITY_FACTOR = 1.6;
+const NATIVE_SCROLL_TAP_GUARD_MS = 120;
 
 export interface PreviewGestures {
   /** Metadata reflow waits until the user's drag or pinch finishes. */
@@ -14,6 +15,8 @@ export interface PreviewGestures {
   resizeAnchor: Accessor<number | null>;
   /** Stop an earlier flick before another control changes the viewport. */
   cancelMotion(): void;
+  /** Record a scroll event unless it came from the mouse-driven JS gesture. */
+  reportScroll(): void;
 }
 
 /** Owns pointer gestures and their motion for one Preview, including drag-to-close. */
@@ -37,6 +40,7 @@ export function createPreviewGestures(options: {
   let dragDirection: "dismiss" | "scroll" | null = null;
   let dragStartPosition = 0;
   let pointerType = "mouse";
+  let lastNativeScrollAt = Number.NEGATIVE_INFINITY;
   const cancelMotion = (): void => { fling.cancel(); };
 
   // Dismissal owns both the drag feedback and the animation that accepts or rejects it.
@@ -100,6 +104,7 @@ export function createPreviewGestures(options: {
     },
     shouldObserveTap: () => true,
     onMouseDown: () => fling.cancel(),
+    onNonMouseDown: () => performance.now() - lastNativeScrollAt <= NATIVE_SCROLL_TAP_GUARD_MS,
     onStart() {
       cancelMotion();
       resetDismiss();
@@ -197,5 +202,12 @@ export function createPreviewGestures(options: {
     });
   });
 
-  return { active, resizeAnchor, cancelMotion };
+  return {
+    active,
+    resizeAnchor,
+    cancelMotion,
+    reportScroll() {
+      if (!active() && !fling.running()) lastNativeScrollAt = performance.now();
+    },
+  };
 }

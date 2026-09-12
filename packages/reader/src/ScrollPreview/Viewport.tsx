@@ -107,6 +107,7 @@ function Viewport(props: PreviewViewportProps) {
   let scrollSettleTimer: number | undefined;
   const reportScroll = (): void => {
     if (layoutFrame !== null) return;
+    gestures.reportScroll();
     setNativeScrolling(true);
     window.clearTimeout(scrollSettleTimer);
     scrollSettleTimer = window.setTimeout(() => setNativeScrolling(false), NATIVE_SCROLL_SETTLE_MS);

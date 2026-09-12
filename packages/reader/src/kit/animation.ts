@@ -81,6 +81,10 @@ export class ScrollFlingAnimator {
   private velocity = 0;
   private lastFrameTime = 0;
 
+  running(): boolean {
+    return this.frame !== null;
+  }
+
   start(options: {
     axis: ScrollAxis;
     scroller: HTMLElement;

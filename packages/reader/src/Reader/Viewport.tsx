@@ -56,6 +56,7 @@ const VERTICAL_FLING_VELOCITY_MULTIPLIER = 1.35;
 const VERTICAL_FLING_MAX_VELOCITY = 2.4;
 const VERTICAL_FLING_DECAY = 0.001;
 const VERTICAL_FLING_MAX_FRAME_DELTA_MS = 96;
+const NATIVE_SCROLL_TAP_GUARD_MS = 120;
 type PageSlot = {
   pageNum: number;
   index: number;
@@ -86,6 +87,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
   let scrollFrame: number | undefined;
   let programmaticFrame: number | undefined;
   let programmatic = false;
+  let lastNativeScrollAt = Number.NEGATIVE_INFINITY;
   let syncingRevision = 0;
   const pages = { items: [] as PageSlot[] };
   const slotFor = (pageNum: number) => pages.items.find(slot => slot.pageNum === pageNum);
@@ -401,6 +403,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
     moveToPage,
     stopMotion,
     cancelSimulatedScroll: () => flingAnimator.cancel(),
+    hasRecentNativeScroll: () => performance.now() - lastNativeScrollAt <= NATIVE_SCROLL_TAP_GUARD_MS,
     startVerticalFlingFromDragVelocity(dragVelocityY, onStop): void {
       flingAnimator.start({
         axis: "y",
@@ -470,6 +473,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
     }
     setScrollOffset(horizontalAxis() ? scrollerApi.scrollLeft() : scrollTop());
     if (programmatic) return;
+    if (!gestureDragging() && !flingAnimator.running()) lastNativeScrollAt = performance.now();
     initialSeekActive = false;
     if (!pagedMode()) props.onScrollActivity(horizontalAxis() ? "horizontal" : "vertical");
     if (gestureDragging() || scrollFrame !== undefined) return;

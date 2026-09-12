@@ -48,6 +48,8 @@ export type PointerGestureCallbacks = {
   shouldObserveTap?: (event: PointerEvent | MouseEvent) => boolean;
   /** Return true when a mouse press consumes an in-flight interaction. */
   onMouseDown?: (event: PointerEvent | MouseEvent) => boolean | void;
+  /** Return true when a touch or pen press consumes recent native scrolling. */
+  onNonMouseDown?: (event: PointerEvent) => boolean | void;
   onStart?: (info: PointerDragStart, event: PointerEvent | MouseEvent) => void;
   onMove?: (info: PointerDragMove, event: PointerEvent | MouseEvent) => void;
   onEnd?: (info: PointerDragEnd, event: PointerEvent | MouseEvent) => void;
@@ -181,6 +183,8 @@ class PointerGesture {
         this.consumePress();
       }
       this.addMouseListeners();
+    } else if (callbacks.onNonMouseDown?.(event)) {
+      this.consumePress();
     }
   };
 
@@ -205,6 +209,7 @@ class PointerGesture {
   private consumePress(): void {
     this.clearHold();
     if (this.drag) {
+      this.drag.pressConsumed = true;
       this.drag.tapCancelled = true;
     }
   }
@@ -223,6 +228,7 @@ class PointerGesture {
       captureTarget: null,
       pointerId,
       pointerType,
+      pressConsumed: false,
       startClientX: clientX,
       startClientY: clientY,
       holdConsumed: false,
@@ -394,7 +400,7 @@ class PointerGesture {
       velocityY: drag.velocityY,
     };
 
-    if (drag.holdConsumed) {
+    if (drag.holdConsumed || (drag.pressConsumed && !drag.active)) {
       this.suppressNextClick();
       return;
     }
@@ -717,6 +723,7 @@ type GesturePointer = {
   holdConsumed: boolean;
   pointerId: number;
   pointerType: string;
+  pressConsumed: boolean;
   startClientX: number;
   startClientY: number;
   startTarget: EventTarget | null;
