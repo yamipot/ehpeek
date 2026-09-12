@@ -884,7 +884,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
 .ehpeek-reader-page-error-detail { opacity: 0.8; font-size: var(--ui-font-size-sm); font-weight: 500; line-height: 1.4; }
 
 /* Embedded and overlay previews share the same tile and toolbar styles. */
-.ehpeek-preview-host[data-embedded="false"] { position: fixed; inset: 0; z-index: 2300; touch-action: none; }
+.ehpeek-preview-host[data-embedded="false"] { position: fixed; inset: 0; z-index: 2300; touch-action: pan-x pan-y; }
 .ehpeek-preview-host[data-embedded="true"] { display: contents; }
 .ehpeek-preview-panel {
   box-sizing: border-box;

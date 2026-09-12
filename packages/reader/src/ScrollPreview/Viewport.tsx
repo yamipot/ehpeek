@@ -16,6 +16,7 @@ import {
 const GRID_GAP = 8;
 const MAX_TILE_WIDTH = 220;
 const OVERSCAN_GROUPS = 4;
+const NATIVE_SCROLL_SETTLE_MS = 250;
 
 export interface PreviewViewportRef {
   /** Browsing page retained when changing presentation; independent of the reading highlight. */
@@ -64,6 +65,7 @@ function Viewport(props: PreviewViewportProps) {
   const [scrollOffset, setScrollOffset] = createSignal(0);
   const [ready, setReady] = createSignal(false);
   const [positionBarActive, setPositionBarActive] = createSignal(false);
+  const [nativeScrolling, setNativeScrolling] = createSignal(false);
   const gestures = createPreviewGestures({
     scroller: () => scroller ?? null,
     panel: () => panel,
@@ -102,8 +104,13 @@ function Viewport(props: PreviewViewportProps) {
     ));
   };
   let scrollFrame: number | null = null;
+  let scrollSettleTimer: number | undefined;
   const reportScroll = (): void => {
-    if (layoutFrame !== null || scrollFrame !== null) return;
+    if (layoutFrame !== null) return;
+    setNativeScrolling(true);
+    window.clearTimeout(scrollSettleTimer);
+    scrollSettleTimer = window.setTimeout(() => setNativeScrolling(false), NATIVE_SCROLL_SETTLE_MS);
+    if (scrollFrame !== null) return;
     scrollFrame = window.requestAnimationFrame(() => {
       scrollFrame = null;
       if (layoutFrame === null) setScrollOffset(untrack(readScrollOffset));
@@ -188,7 +195,7 @@ function Viewport(props: PreviewViewportProps) {
       },
     ));
     createEffect(on(
-      [ctx.previewCache.version, () => gestures.active() || positionBarActive(), ctx.visible],
+      [ctx.previewCache.version, () => gestures.active() || positionBarActive() || nativeScrolling(), ctx.visible],
       ([version, interacting, visible], previous) => {
         if (previous && version !== previous[0]) metadataDirty = true;
         if (metadataDirty && !interacting && visible) updateLayout(true);
@@ -209,6 +216,7 @@ function Viewport(props: PreviewViewportProps) {
     observer.observe(scroller);
     onCleanup(() => {
       observer.disconnect();
+      window.clearTimeout(scrollSettleTimer);
       if (layoutFrame !== null) window.cancelAnimationFrame(layoutFrame);
       if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
       ctx.refs.bindViewport(null);
@@ -250,7 +258,9 @@ function Viewport(props: PreviewViewportProps) {
         class="ehpeek-preview-scroller"
         classList={{ "ehpeek-preview-scroller--horizontal": horizontal }}
         style={{
-          "touch-action": ctx.close ? "none" : "pan-x pan-y",
+          "touch-action": ctx.close
+            ? (horizontal ? "pan-x" : "pan-y")
+            : "pan-x pan-y",
           "overscroll-behavior": ctx.close ? "contain" : "auto",
         }}
         onScroll={reportScroll}

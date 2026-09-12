@@ -36,6 +36,7 @@ export function createPreviewGestures(options: {
   const fling = new ScrollFlingAnimator();
   let dragDirection: "dismiss" | "scroll" | null = null;
   let dragStartPosition = 0;
+  let pointerType = "mouse";
   const cancelMotion = (): void => fling.cancel();
 
   // Dismissal owns both the drag feedback and the animation that accepts or rejects it.
@@ -87,9 +88,15 @@ export function createPreviewGestures(options: {
   let pinchStartCrossCount = 1;
   let pinchMinimumCrossCount = 1;
   const pointer: PointerGestureCallbacks = {
-    get dragAxis() { return preview.close ? "any" : horizontal() ? "x" : "y"; },
+    get dragAxis() {
+      if (pointerType === "mouse") return preview.close ? "any" : horizontal() ? "x" : "y";
+      // Touch keeps the main axis native. An overlay captures only the cross axis
+      // needed for dismissal; embedded Preview observes taps without capturing.
+      return preview.close ? horizontal() ? "y" : "x" : horizontal() ? "x" : "y";
+    },
     shouldCaptureDrag(event) {
-      return Boolean(preview.close) || !("pointerType" in event) || event.pointerType === "mouse";
+      pointerType = "pointerType" in event ? event.pointerType : "mouse";
+      return Boolean(preview.close) || pointerType === "mouse";
     },
     shouldObserveTap: () => true,
     onStart() {
