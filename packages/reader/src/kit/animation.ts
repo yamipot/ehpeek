@@ -147,12 +147,14 @@ export class ScrollFlingAnimator {
     this.frame = window.requestAnimationFrame(step);
   }
 
-  cancel(): void {
+  cancel(): boolean {
+    const running = this.frame !== null;
     if (this.frame !== null) {
       window.cancelAnimationFrame(this.frame);
       this.frame = null;
     }
 
     this.velocity = 0;
+    return running;
   }
 }

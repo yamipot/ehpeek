@@ -40,6 +40,7 @@ export interface ReaderGestureViewport {
   pageZoomScale(pageNum: number): number;
   moveToPage(pageNum: number, motion?: ScrollMotion): Promise<boolean>;
   stopMotion(): void;
+  cancelSimulatedScroll(): boolean;
   moveToTop(value: number): void;
   moveToLeft(value: number): void;
   scrollTop(): number;
@@ -141,6 +142,7 @@ export function createReaderGestures(options: {
 
   const pointer: PointerGestureCallbacks = {
     dragAxis: "any",
+    onMouseDown: () => viewport.cancelSimulatedScroll(),
     onTap: (info: PointerDragEnd, event: PointerEvent | MouseEvent): void => {
       viewport.cancelDrag();
       if (zoomImage() !== null) {

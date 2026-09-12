@@ -400,6 +400,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
     moveToTop,
     moveToPage,
     stopMotion,
+    cancelSimulatedScroll: () => flingAnimator.cancel(),
     startVerticalFlingFromDragVelocity(dragVelocityY, onStop): void {
       flingAnimator.start({
         axis: "y",

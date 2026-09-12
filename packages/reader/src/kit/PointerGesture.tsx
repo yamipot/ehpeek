@@ -46,6 +46,8 @@ export type PointerGestureCallbacks = {
   holdDelay?: number;
   shouldCaptureDrag?: (event: PointerEvent | MouseEvent) => boolean;
   shouldObserveTap?: (event: PointerEvent | MouseEvent) => boolean;
+  /** Return true when a mouse press consumes an in-flight interaction. */
+  onMouseDown?: (event: PointerEvent | MouseEvent) => boolean | void;
   onStart?: (info: PointerDragStart, event: PointerEvent | MouseEvent) => void;
   onMove?: (info: PointerDragMove, event: PointerEvent | MouseEvent) => void;
   onEnd?: (info: PointerDragEnd, event: PointerEvent | MouseEvent) => void;
@@ -175,6 +177,9 @@ class PointerGesture {
     this.start(event.pointerId, event.pointerType, event.clientX, event.clientY, event, canDrag);
 
     if (event.pointerType === "mouse") {
+      if (callbacks.onMouseDown?.(event)) {
+        this.consumePress();
+      }
       this.addMouseListeners();
     }
   };
@@ -191,8 +196,18 @@ class PointerGesture {
     }
 
     this.start(MOUSE_POINTER_ID, "mouse", event.clientX, event.clientY, event, true);
+    if (this.callbacks().onMouseDown?.(event)) {
+      this.consumePress();
+    }
     this.addMouseListeners();
   };
+
+  private consumePress(): void {
+    this.clearHold();
+    if (this.drag) {
+      this.drag.tapCancelled = true;
+    }
+  }
 
   private start(
     pointerId: number,

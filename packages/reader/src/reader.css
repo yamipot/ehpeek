@@ -724,6 +724,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-download-link:hover { text-deco
   touch-action: none;
 }
 .ehpeek-reader-scroller::-webkit-scrollbar { display: none; }
+.ehpeek-reader-scroller[data-navigation-mode="scroll"] { overflow-anchor: none; }
 .ehpeek-reader-scroller[data-navigation-mode="scroll"][data-read-direction="ttb"][data-zoom-active="false"] { touch-action: pan-x pan-y; }
 .ehpeek-reader-scroller[data-navigation-mode="scroll"]:not([data-read-direction="ttb"])[data-zoom-active="false"] { touch-action: pan-x; }
 .ehpeek-reader-scroller[data-dragging="true"] { cursor: grabbing; user-select: none; }

@@ -37,7 +37,7 @@ export function createPreviewGestures(options: {
   let dragDirection: "dismiss" | "scroll" | null = null;
   let dragStartPosition = 0;
   let pointerType = "mouse";
-  const cancelMotion = (): void => fling.cancel();
+  const cancelMotion = (): void => { fling.cancel(); };
 
   // Dismissal owns both the drag feedback and the animation that accepts or rejects it.
   let dismissOffset = 0;
@@ -99,6 +99,7 @@ export function createPreviewGestures(options: {
       return Boolean(preview.close) || pointerType === "mouse";
     },
     shouldObserveTap: () => true,
+    onMouseDown: () => fling.cancel(),
     onStart() {
       cancelMotion();
       resetDismiss();
