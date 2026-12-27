@@ -1,5 +1,6 @@
 import { createContext, useContext, type Accessor, type Setter } from "solid-js";
 import type {
+  ChapterInfo,
   ContentSource,
   ReaderOrientation,
   ReaderCustomization,
@@ -10,9 +11,17 @@ import type { ReaderLoading } from "./loading";
 import type { ReaderScrollScale } from "./ScrollScale";
 import type { ReaderViewportRef } from "./Viewport";
 
+export interface ReaderChapterControl {
+  info: Accessor<ChapterInfo>;
+  loading: Accessor<"prev" | "next" | null>;
+  goPrev(): void;
+  goNext(): void;
+}
+
 /** One Reader subtree; viewport geometry and gesture snapshots stay with their owners. */
 export interface ReaderContext {
   source: ContentSource;
+  chapter?: ReaderChapterControl;
   settings: ReaderSettingsState;
   /** Selects portrait or landscape preferences as the screen rotates. */
   orientation: Accessor<ReaderOrientation>;

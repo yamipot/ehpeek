@@ -48,7 +48,11 @@
     "continueReading": "Continue",
     "endPage": "End",
     "end": "End of gallery. Tap to exit.",
-    "reloadPage": "Reload page"
+    "reloadPage": "Reload page",
+    "prevChapter": "Prev",
+    "nextChapter": "Next",
+    "nextChapterPrompt": "Tap to read next chapter",
+    "loadingChapter": "Loading chapter..."
   },
   "help": {
     "title": "Help",

@@ -15,8 +15,16 @@ export function ReaderPageView(props: ReaderPageViewProps) {
   const kind = () => props.pageNum < 1 ? "blank"
     : ctx.source.totalPages && props.pageNum === ctx.source.totalPages + 1 ? "end"
     : ctx.source.totalPages && props.pageNum > ctx.source.totalPages ? "blank" : "page";
-  const state = () => kind() === "page" ? resource()?.status ?? "idle" : "ready";
-  const text = () => kind() === "end" ? texts.reader.end : kind() === "blank" ? "" : String(props.pageNum);
+  const chapterLoadingNext = () => kind() === "end" && ctx.chapter?.loading() === "next";
+  const hasNextChapter = () => kind() === "end" && Boolean(ctx.chapter?.info().hasNext);
+  const nextChapterTitle = () => ctx.chapter?.info().nextTitle?.trim() || null;
+  const state = () => kind() === "page" ? resource()?.status ?? "idle"
+    : chapterLoadingNext() ? "loading" : "ready";
+  const text = () => kind() === "end"
+    ? (chapterLoadingNext() ? texts.reader.loadingChapter
+      : hasNextChapter() ? texts.reader.nextChapterPrompt
+      : texts.reader.end)
+    : kind() === "blank" ? "" : String(props.pageNum);
   const image = () => resource()?.element;
   const stop = (event: Event) => { event.preventDefault(); event.stopPropagation(); };
   return <>
@@ -25,7 +33,14 @@ export function ReaderPageView(props: ReaderPageViewProps) {
         role={state() === "loading" ? "status" : undefined}
         aria-label={state() === "loading" ? `${texts.common.status.loading} ${text()}` : undefined}>
         <Show when={state() === "error"} fallback={
-          <Show when={state() === "loading"} fallback={text()}>
+          <Show when={state() === "loading"} fallback={
+            <Show when={hasNextChapter() && nextChapterTitle()} fallback={text()}>
+              <span class="ehpeek-reader-end-chapter">
+                <span>{text()}</span>
+                <span class="ehpeek-reader-end-chapter-title">{nextChapterTitle()}</span>
+              </span>
+            </Show>
+          }>
             <span class="ehpeek-reader-placeholder-loading" aria-hidden="true">
               <span class="ehpeek-reader-placeholder-number">{text()}</span>
               <span class="ehpeek-reader-placeholder-spinner" />

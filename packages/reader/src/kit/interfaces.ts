@@ -132,12 +132,38 @@ export type ReaderSettingsState = {
   embeddedPreviewDirection: SettingItem<ReadDirection>;
 };
 
+export type ChapterInfo = {
+  title?: string | null;
+  hasPrev: boolean;
+  hasNext: boolean;
+  prevTitle?: string | null;
+  nextTitle?: string | null;
+};
+
+export type ChapterSwitchResult = {
+  source: ContentSource;
+  chapter: ChapterInfo;
+  initialPageNum?: number;
+};
+
+/** Optional chapter navigation; omitting it keeps single-gallery behavior. */
+export type ChapterNavigation = {
+  initial: ChapterInfo;
+  loadChapter: (
+    direction: "prev" | "next",
+    signal?: AbortSignal,
+  ) => Promise<ChapterSwitchResult | null>;
+  onChapterChanged?: (chapter: ChapterInfo) => void;
+};
+
 export type ReadingViewOptions = {
   source: ContentSource;
   /** Enable Scroll Preview UI and gestures; defaults to true. */
   preview?: boolean;
   /** Open the reader immediately after mount without waiting for an external ref effect. */
   autoOpen?: boolean;
+  /** Optional chapter switching; enables chapter controls and end-of-chapter continuation. */
+  chapters?: ChapterNavigation;
   /** Initial preferences; use instance.settings for later changes. */
   settings?: Partial<ReaderSettings>;
   /** Reports changed values per key, including programmatic and prop-driven updates. */
@@ -168,10 +194,12 @@ export type ReadingViewOptions = {
 export type ReaderInstance = {
   settings: ReaderSettingsState;
   progress: Accessor<number | null>;
+  chapter: Accessor<ChapterInfo | null>;
   /** Snapshot for lifecycle callbacks, not reactive view state. */
   readonly activeView: ReadingSurface | null;
   open: (pageNum?: number, fullscreen?: boolean) => Promise<void>;
   openPreview: (pageNum?: number) => void;
+  switchChapter: (direction: "prev" | "next") => Promise<boolean>;
 };
 
 export type ReadingViewProps = {

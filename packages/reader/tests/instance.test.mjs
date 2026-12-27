@@ -1052,6 +1052,107 @@ test("closing and reopening reader reconnects progress without remounting previe
   assert.equal(fixture.mounts, 2);
 });
 
+test("chapter switching swaps source and preview without dropping fullscreen or locks", async t => {
+  const env = setup(t);
+  const changed = [];
+  const nextSource = { ...env.source, totalPages: 12, initialPageNum: 1 };
+  let loadCalls = 0;
+  let resolveLoad;
+  const { instance } = env.start({
+    fullscreenOnOpen: true,
+    chapters: {
+      initial: { title: "Ch 1", hasPrev: false, hasNext: true, nextTitle: "Ch 2" },
+      loadChapter: (direction) => {
+        loadCalls++;
+        if (direction === "prev") {
+          return Promise.resolve({
+            source: env.source,
+            chapter: { title: "Ch 1", hasPrev: false, hasNext: true, nextTitle: "Ch 2" },
+          });
+        }
+        assert.equal(direction, "next");
+        return new Promise(resolve => {
+          resolveLoad = () => resolve({
+            source: nextSource,
+            chapter: { title: "Ch 2", hasPrev: true, hasNext: false, prevTitle: "Ch 1" },
+          });
+        });
+      },
+      onChapterChanged: info => changed.push(info.title),
+    },
+  });
+  await instance.open(4, true);
+  assert.equal(fixture.fullscreen, true);
+  assert.equal(fixture.scrollLocks, 1);
+  assert.equal(fixture.readerProps.chapter.info().title, "Ch 1");
+  // Duplicate triggers while loading must be ignored.
+  const first = instance.switchChapter("next");
+  const duplicate = instance.switchChapter("next");
+  assert.equal(await duplicate, false);
+  assert.equal(loadCalls, 1);
+  assert.equal(fixture.readerProps.chapter.loading(), "next");
+  resolveLoad();
+  assert.equal(await first, true);
+  await settle();
+  assert.equal(fixture.fullscreen, true);
+  assert.equal(fixture.scrollLocks, 1);
+  assert.equal(fixture.themeLocks, 1);
+  assert.equal(fixture.readerProps.source, nextSource);
+  assert.equal(fixture.readerProps.initPage, 1);
+  assert.equal(instance.chapter()?.title, "Ch 2");
+  // Switching back to the previous chapter defaults to its last page.
+  assert.equal(await instance.switchChapter("prev"), true);
+  await settle();
+  assert.equal(fixture.readerProps.source, env.source);
+  assert.equal(fixture.readerProps.initPage, env.source.totalPages);
+  assert.equal(instance.chapter()?.title, "Ch 1");
+  assert.deepEqual(changed, ["Ch 2", "Ch 1"]);
+  assert.equal(fixture.mounts, 3);
+  assert.equal(fixture.previewMounts, 3);
+});
+
+test("failed or aborted chapter loads preserve current chapter and report non-abort errors", async t => {
+  const env = setup(t);
+  const errors = [];
+  let capturedSignal;
+  let rejectNext;
+  let shouldFail = true;
+  const { instance } = env.start({
+    onError: error => errors.push(error),
+    chapters: {
+      initial: { title: "Ch 1", hasPrev: false, hasNext: true },
+      loadChapter: (_direction, signal) => {
+        capturedSignal = signal;
+        if (shouldFail) return Promise.reject(new Error("chapter fetch failed"));
+        return new Promise((_resolve, reject) => { rejectNext = reject; });
+      },
+    },
+  });
+  await instance.open(3);
+  assert.equal(await instance.switchChapter("next"), false);
+  assert.equal(errors.length, 1);
+  assert.equal(instance.chapter()?.title, "Ch 1");
+  assert.equal(fixture.readerProps.source, env.source);
+  assert.equal(fixture.mounts, 1);
+  shouldFail = false;
+  const pending = instance.switchChapter("next");
+  fixture.readerProps.onClose();
+  await settle();
+  assert.equal(capturedSignal.aborted, true);
+  rejectNext(new Error("aborted"));
+  assert.equal(await pending, false);
+  assert.equal(errors.length, 1);
+});
+
+test("single-gallery ReadingView disables chapter controls and ignores switchChapter", async t => {
+  const env = setup(t);
+  const { instance } = env.start();
+  await instance.open(2);
+  assert.equal(fixture.readerProps.chapter, undefined);
+  assert.equal(instance.chapter(), null);
+  assert.equal(await instance.switchChapter("next"), false);
+});
+
 test("preview toggle disables ReadingPreview mounting, openPreview and Reader preview action", async t => {
   const env = setup(t);
   const { instance } = env.start({ preview: false });

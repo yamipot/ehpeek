@@ -48,7 +48,11 @@
     "continueReading": "继续",
     "endPage": "结束",
     "end": "已到画廊末尾。点击退出。",
-    "reloadPage": "重新加载页面"
+    "reloadPage": "重新加载页面",
+    "prevChapter": "上一章",
+    "nextChapter": "下一章",
+    "nextChapterPrompt": "点击进入下一章",
+    "loadingChapter": "正在加载章节..."
   },
   "help": {
     "title": "帮助",

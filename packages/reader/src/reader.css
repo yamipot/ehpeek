@@ -533,9 +533,12 @@ html[data-reader-pointer="mouse"] .ehpeek-launcher-button:hover {
   bottom: calc(var(--ui-control-size-lg) * 2 + var(--ui-font-size-lg) * 2.4 + env(safe-area-inset-bottom, 0px));
   z-index: 2;
   display: flex;
+  align-items: flex-end;
   justify-content: flex-end;
+  gap: var(--ui-space-sm);
   transition: opacity 160ms ease-in-out, transform 160ms ease-in-out, visibility 160ms;
 }
+.ehpeek-reader-floating-chapters,
 .ehpeek-reader-floating-actions { display: flex; flex-direction: column; gap: var(--ui-space-sm); }
 .ehpeek-reader-floating-button {
   width: calc(var(--ui-control-size-lg) * 2) !important;
@@ -584,7 +587,21 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-floating-button:enabled:hover {
   white-space: nowrap;
   pointer-events: none;
 }
-.ehpeek-reader-page-number { right: auto; min-width: 0; max-width: calc(100vw - 20px); text-align: left; }
+.ehpeek-reader-page-number {
+  right: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-xs);
+  min-width: 0;
+  max-width: calc(100vw - 20px);
+  text-align: left;
+}
+.ehpeek-reader-chapter-title {
+  overflow: hidden;
+  max-width: min(44vw, 260px);
+  text-overflow: ellipsis;
+}
+.ehpeek-reader-chapter-sep { opacity: 0.65; }
 .ehpeek-reader-fullscreen-status { display: flex; align-items: center; gap: var(--ui-space-sm); }
 .ehpeek-reader-tools[data-left-handed="true"] .ehpeek-reader-toolbar {
   left: max(8px, env(safe-area-inset-left, 0px));
@@ -593,6 +610,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-floating-button:enabled:hover {
 .ehpeek-reader-tools[data-left-handed="true"] .ehpeek-reader-floating-toolbar {
   left: max(12px, env(safe-area-inset-left, 0px));
   right: auto;
+  flex-direction: row-reverse;
 }
 .ehpeek-reader-tools[data-left-handed="true"] .ehpeek-reader-toolbar-controls { align-items: flex-start; }
 .ehpeek-reader-tools[data-left-handed="true"] .ehpeek-reader-toolbar-row,
@@ -839,6 +857,17 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-download-link:hover { text-deco
   font-weight: 700;
   line-height: 1.3;
   unicode-bidi: plaintext;
+}
+.ehpeek-reader-end-chapter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ui-space-sm);
+}
+.ehpeek-reader-end-chapter-title {
+  font-size: 0.72em;
+  font-weight: 500;
+  opacity: 0.8;
 }
 .ehpeek-reader-placeholder[data-state="error"] {
   flex-direction: column;

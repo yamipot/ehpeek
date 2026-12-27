@@ -1,29 +1,53 @@
 import { createEffect, createSignal, ErrorBoundary, onCleanup, onMount, Show, untrack } from "solid-js";
 import { Reader, type ReaderRef } from "./Reader/index";
+import type { ReaderChapterControl } from "./Reader/Context";
 import { ReadingPreview, type ScrollPreviewOpenState } from "./ReadingPreview";
 import { createReaderSettings } from "./features/ReaderSettings";
-import { createPreviewCache } from "./features/PreviewCache";
+import { createPreviewCache, type PreviewCache } from "./features/PreviewCache";
 import { ReadProgressSyncer, type ReadProgressPort } from "./features/ReadProgressSyncer";
 import { ReaderPreviewNavi } from "./features/ReaderPreviewNavi";
 import { createOverlayHost, OverlayHostProvider, OverlayPortal } from "./kit/Widgets/OverlayHost";
 import { lockPageScroll, lockPageThemeColor } from "./features/Viewport";
-import type { ReaderInstance, ReaderPage, ReaderPlacement, ReadingViewProps } from "./kit/interfaces";
+import type {
+  ChapterInfo,
+  ContentSource,
+  ReaderInstance,
+  ReaderPage,
+  ReaderPlacement,
+  ReadingViewProps,
+} from "./kit/interfaces";
 import { applyUiScale } from "./kit/ui";
 import "./styles";
 
-export function ReadingView(props: ReadingViewProps) {
-  const options = untrack(() => props.options);
-  if (!Number.isSafeInteger(options.source.totalPages) || options.source.totalPages < 1) {
+function assertValidSource(source: ContentSource): void {
+  if (!Number.isSafeInteger(source.totalPages) || source.totalPages < 1) {
     throw new RangeError("A reader needs a positive, finite number of pages.");
   }
+}
+
+export function ReadingView(props: ReadingViewProps) {
+  const options = untrack(() => props.options);
+  assertValidSource(options.source);
   const previewEnabled = options.preview !== false;
+  type ChapterState = {
+    id: number;
+    source: ContentSource;
+    cache: PreviewCache | null;
+    info: ChapterInfo | null;
+  };
   const host = options.host ?? createOverlayHost(document.body, options.uiScale, options.texts);
   const settings = createReaderSettings(
     options.settings,
     options.onSettingChange,
     options.onSettingsChange,
   );
-  const cache = previewEnabled ? createPreviewCache(options.source) : null;
+  const [activeChapter, setActiveChapter] = createSignal<ChapterState>({
+    id: 0,
+    source: options.source,
+    cache: previewEnabled ? createPreviewCache(options.source) : null,
+    info: options.chapters?.initial ?? null,
+  });
+  const [chapterLoading, setChapterLoading] = createSignal<"prev" | "next" | null>(null);
   const [progress, setProgress] = createSignal(options.initialProgress ?? null);
   const [readerActions, setReaderActions] = createSignal<ReaderRef | null>(null);
   const [previewProgress, setPreviewProgress] = createSignal<ReadProgressPort | null>(null);
@@ -35,6 +59,8 @@ export function ReadingView(props: ReadingViewProps) {
   const [readerView, setReaderView] = createSignal<ReaderOpenState | null>(null);
   const [preview, setPreview] = createSignal<ScrollPreviewOpenState | null>(null);
   let disposed = false;
+  let chapterLoadController: AbortController | null = null;
+  let chapterMountPage: number | null = null;
 
   // Browser history waits for navigation before removing the corresponding views.
   let closing: Promise<void> = Promise.resolve();
@@ -59,6 +85,9 @@ export function ReadingView(props: ReadingViewProps) {
         options.onPreviewClosed?.(previewReturnPage);
     }
     if (closeReader && readerView()) {
+      chapterLoadController?.abort();
+      chapterLoadController = null;
+      setChapterLoading(null);
       setReaderView(null);
       options.onReaderMount?.(false);
       await exitFullscreen();
@@ -214,6 +243,53 @@ export function ReadingView(props: ReadingViewProps) {
     void (host.fullscreen.active() ? exitFullscreen() : host.fullscreen.enter()).catch(onError);
   }
 
+  async function switchChapter(direction: "prev" | "next"): Promise<boolean> {
+    const chapters = options.chapters;
+    if (disposed || !chapters || chapterLoading() !== null) return false;
+    const current = untrack(activeChapter);
+    if (direction === "prev" ? !current.info?.hasPrev : !current.info?.hasNext) return false;
+    const controller = new AbortController();
+    chapterLoadController = controller;
+    setChapterLoading(direction);
+    try {
+      const next = await chapters.loadChapter(direction, controller.signal);
+      if (disposed || controller.signal.aborted || !next) return false;
+      assertValidSource(next.source);
+      const nextPage = next.initialPageNum ??
+        (direction === "prev" ? next.source.totalPages : next.source.initialPageNum);
+      const nextCache = previewEnabled ? createPreviewCache(next.source) : null;
+      current.cache?.dispose();
+      chapterMountPage = nextPage;
+      previewReturnPage = nextPage;
+      setProgress(nextPage);
+      setActiveChapter({
+        id: current.id + 1,
+        source: next.source,
+        cache: nextCache,
+        info: next.chapter,
+      });
+      chapters.onChapterChanged?.(next.chapter);
+      return true;
+    } catch (error) {
+      if (!disposed && !controller.signal.aborted) onError(error);
+      return false;
+    } finally {
+      if (chapterLoadController === controller) {
+        chapterLoadController = null;
+        setChapterLoading(null);
+      }
+    }
+  }
+
+  const chapterControl: ReaderChapterControl | undefined = options.chapters
+    ? {
+        info: () => activeChapter().info!,
+        loading: chapterLoading,
+        goPrev: () => { void switchChapter("prev"); },
+        goNext: () => { void switchChapter("next"); },
+      }
+    : undefined;
+
   function ReaderOverlay(view: { pageNum: number; placement: ReaderPlacement | null }) {
     const container = untrack(() => view.placement?.container);
     const [bounds, setBounds] = createSignal<ReturnType<NonNullable<typeof container>["bounds"]>>(null);
@@ -239,27 +315,34 @@ export function ReadingView(props: ReadingViewProps) {
           visibility: preview()?.mode === "embedded" ? "hidden" : undefined,
         }}
       >
-        <Reader
-          disabled={props.disabled || preview() !== null}
-          ref={setReaderActions}
-          onClose={() => navi.back()}
-          onProgress={publishProgress}
-          onEnd={() => options.onEnd?.()}
-          onOpenPreview={previewEnabled ? (pageNum => navi.openPreview(pageNum, true)) : undefined}
-          onToggleFullscreen={toggleFullscreen}
-          settings={settings}
-          customization={{
-            ...options.customization,
-            onOpenOriginalPage: options.customization?.onOpenOriginalPage
-              ? (url, page) => {
-                  void exitFullscreen().then(() => options.customization?.onOpenOriginalPage?.(url, page)).catch(onError);
-                }
-              : undefined,
-          }}
-          fullscreenActive={fullscreenActive()}
-          initPage={view.pageNum}
-          source={options.source}
-        />
+        <Show when={activeChapter()} keyed>{(chapter) => {
+          const initPage = chapterMountPage ?? view.pageNum;
+          chapterMountPage = null;
+          return (
+            <Reader
+              disabled={props.disabled || preview() !== null}
+              ref={setReaderActions}
+              onClose={() => navi.back()}
+              onProgress={publishProgress}
+              onEnd={() => options.onEnd?.()}
+              onOpenPreview={previewEnabled ? (pageNum => navi.openPreview(pageNum, true)) : undefined}
+              onToggleFullscreen={toggleFullscreen}
+              settings={settings}
+              customization={{
+                ...options.customization,
+                onOpenOriginalPage: options.customization?.onOpenOriginalPage
+                  ? (url, page) => {
+                      void exitFullscreen().then(() => options.customization?.onOpenOriginalPage?.(url, page)).catch(onError);
+                    }
+                  : undefined,
+              }}
+              fullscreenActive={fullscreenActive()}
+              initPage={initPage}
+              source={chapter.source}
+              chapter={chapterControl}
+            />
+          );
+        }}</Show>
       </div>
     );
     onMount(() => {
@@ -272,6 +355,8 @@ export function ReadingView(props: ReadingViewProps) {
   // Teardown follows instance ownership; injected hosts outlive this ReadingView.
   onCleanup(() => {
     disposed = true;
+    chapterLoadController?.abort();
+    chapterLoadController = null;
     stopFullscreen();
     stopHistory();
     pendingBack?.resolve();
@@ -279,7 +364,7 @@ export function ReadingView(props: ReadingViewProps) {
     pendingMount?.resolve();
     pendingMount = null;
     options.onReaderMount?.(false);
-    cache?.dispose();
+    untrack(activeChapter).cache?.dispose();
     props.instanceRef?.(null);
     void (async () => {
       await opening?.catch(onError);
@@ -292,20 +377,22 @@ export function ReadingView(props: ReadingViewProps) {
   const instance: ReaderInstance = {
     settings,
     progress,
+    chapter: () => activeChapter().info,
     get activeView() {
       const top = topPanel();
       return top === "overlay-preview" || top === "embedded-preview" ? "preview" : top;
     },
-    open: (pageNum = options.source.initialPageNum, fullscreen = false) => openReader(pageNum, fullscreen),
-    openPreview: (pageNum = progress() ?? options.source.initialPageNum) => {
+    open: (pageNum = untrack(activeChapter).source.initialPageNum, fullscreen = false) => openReader(pageNum, fullscreen),
+    openPreview: (pageNum = progress() ?? untrack(activeChapter).source.initialPageNum) => {
       if (previewEnabled) navi.openPreview(pageNum);
     },
+    switchChapter,
   };
   onMount(() => {
     props.instanceRef?.(instance);
     if (options.autoOpen) {
       void openReader(
-        options.initialProgress ?? options.source.initialPageNum,
+        options.initialProgress ?? untrack(activeChapter).source.initialPageNum,
         options.fullscreenOnOpen ?? false,
       ).catch(onError);
     }
@@ -315,33 +402,35 @@ export function ReadingView(props: ReadingViewProps) {
     <OverlayHostProvider host={host}>
       <Show when={previewEnabled}>
         <div ref={previewRoot} class="ehpeek-ui-root ehpeek-reading-view">
-          <ReadingPreview
-            disabled={props.disabled ?? false}
-            embeddedDisabled={embeddedPreviewDisabled()}
-            openState={preview()}
-            progressRef={(port) => {
-              setPreviewProgress(port);
-              const page = progress();
-              if (page !== null) port?.setProgress(page);
-            }}
-            initialProgress={options.initialProgress}
-            embeddedDirection={settings.embeddedPreviewDirection.value()}
-            fillEmbeddedContainer={props.fillPreviewContainer ?? (() => false)}
-            leftHandedControls={settings.leftHandedControls.value}
-            onReturnPageChange={(pageNum) => { previewReturnPage = pageNum; }}
-            onClose={(pageNum) => {
-              previewReturnPage = pageNum;
-              navi.back();
-            }}
-            onOpenOverlay={pageNum => navi.openPreview(pageNum)}
-            onSelectPage={page => { void openReader(page, true).catch(onError); }}
-            onLoadError={onError}
-            onEmbeddedDirectionChange={settings.embeddedPreviewDirection.set}
-            onReadDirectionChange={settings.previewDirection.set}
-            previewCache={cache!}
-            readDirection={settings.previewDirection.value()}
-            replaceOriginalPreview={props.embeddedPreview ?? false}
-          />
+          <Show when={activeChapter()} keyed>{(chapter) => (
+            <ReadingPreview
+              disabled={props.disabled ?? false}
+              embeddedDisabled={embeddedPreviewDisabled()}
+              openState={preview()}
+              progressRef={(port) => {
+                setPreviewProgress(port);
+                const page = progress();
+                if (page !== null) port?.setProgress(page);
+              }}
+              initialProgress={options.initialProgress}
+              embeddedDirection={settings.embeddedPreviewDirection.value()}
+              fillEmbeddedContainer={props.fillPreviewContainer ?? (() => false)}
+              leftHandedControls={settings.leftHandedControls.value}
+              onReturnPageChange={(pageNum) => { previewReturnPage = pageNum; }}
+              onClose={(pageNum) => {
+                previewReturnPage = pageNum;
+                navi.back();
+              }}
+              onOpenOverlay={pageNum => navi.openPreview(pageNum)}
+              onSelectPage={page => { void openReader(page, true).catch(onError); }}
+              onLoadError={onError}
+              onEmbeddedDirectionChange={settings.embeddedPreviewDirection.set}
+              onReadDirectionChange={settings.previewDirection.set}
+              previewCache={chapter.cache!}
+              readDirection={settings.previewDirection.value()}
+              replaceOriginalPreview={props.embeddedPreview ?? false}
+            />
+          )}</Show>
         </div>
       </Show>
       <Show when={readerView()} keyed>{(view) => (

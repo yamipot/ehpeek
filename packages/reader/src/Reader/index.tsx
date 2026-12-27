@@ -1,5 +1,5 @@
 import { batch, createEffect, createMemo, createSignal, on, onCleanup, onMount, Show, untrack, type Accessor } from "solid-js";
-import { ReaderContextKey, getReaderControls, type ReaderContext } from "./Context";
+import { ReaderContextKey, getReaderControls, type ReaderChapterControl, type ReaderContext } from "./Context";
 import { ReaderViewport, type ReaderViewportRef } from "./Viewport";
 import { ReaderToolbar } from "./Toolbar";
 import { createReaderLoading } from "./loading";
@@ -27,6 +27,8 @@ export interface ReaderRef {
 export interface ReaderProps {
   /** Fixed for this mount; supplies page count and content without client pagination details. */
   source: ContentSource;
+  /** Optional chapter navigation controls; omitted for single-gallery reading. */
+  chapter?: ReaderChapterControl;
   /** Initial reading page; defaults to source.initialPageNum. */
   initPage?: number;
   /** Instance preferences, including per-key persistence notifications supplied by the host. */
@@ -233,11 +235,18 @@ export function Reader(props: ReaderProps) {
     props.onOpenPreview?.(page());
   }
   const ctx: ReaderContext = {
-    source, settings, orientation, position, loading, scrollScale, firstPageSeparate: [firstPageSeparate, setFirstPageSeparate], disabled, refs,
+    source, chapter: untrack(() => props.chapter), settings, orientation, position, loading, scrollScale, firstPageSeparate: [firstPageSeparate, setFirstPageSeparate], disabled, refs,
     customization: untrack(() => props.customization) ?? {},
     close,
     openPreview: untrack(() => props.onOpenPreview) ? openPreview : undefined,
-    finish: () => { props.onEnd(); close(); },
+    finish: () => {
+      props.onEnd();
+      if (props.chapter?.info().hasNext) {
+        props.chapter.goNext();
+        return;
+      }
+      close();
+    },
   };
 
   createEffect(() => {

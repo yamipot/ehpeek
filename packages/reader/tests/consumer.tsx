@@ -1,5 +1,8 @@
 import { ReadingView } from "@ehpeek/reader";
 import type {
+  ChapterInfo,
+  ChapterNavigation,
+  ChapterSwitchResult,
   ReaderInstance,
   ReadingViewOptions,
   ReaderSettings,
@@ -21,7 +24,15 @@ export { applyUiScale } from "@ehpeek/reader/kit/ui";
 export { clamp, createImageListSource } from "@ehpeek/reader/kit/helpers";
 export { readerLocales } from "@ehpeek/reader/kit/i18n";
 
-export type ClientInterfaces = [ReaderContainer, ReaderCustomization, ReaderPlacement, SurfaceHistory];
+export type ClientInterfaces = [
+  ChapterInfo,
+  ChapterNavigation,
+  ChapterSwitchResult,
+  ReaderContainer,
+  ReaderCustomization,
+  ReaderPlacement,
+  SurfaceHistory,
+];
 
 export function currentView(instance: ReaderInstance): "reader" | "preview" | null {
   return instance.activeView;

@@ -149,6 +149,40 @@ export function ReaderToolbar(props: ReaderToolbarProps) {
         onPointerDown={stopEvent}
         onWheel={stopEvent}
       >
+        <Show when={ctx.chapter}>
+          {(chapter) => {
+            const info = () => chapter().info();
+            const loading = () => chapter().loading();
+            const prevLabel = () => info().prevTitle
+              ? `${texts.reader.prevChapter}: ${info().prevTitle}`
+              : texts.reader.prevChapter;
+            const nextLabel = () => info().nextTitle
+              ? `${texts.reader.nextChapter}: ${info().nextTitle}`
+              : texts.reader.nextChapter;
+            return (
+              <div class="ehpeek-reader-floating-chapters">
+                <Button
+                  class={READER_FLOATING_ICON_ACTION_CLASS}
+                  disabled={ctx.disabled() || !info().hasPrev || loading() !== null}
+                  aria-label={prevLabel()}
+                  title={prevLabel()}
+                  onClick={() => chapter().goPrev()}
+                >
+                  {texts.reader.prevChapter}
+                </Button>
+                <Button
+                  class={READER_FLOATING_ICON_ACTION_CLASS}
+                  disabled={ctx.disabled() || !info().hasNext || loading() !== null}
+                  aria-label={nextLabel()}
+                  title={nextLabel()}
+                  onClick={() => chapter().goNext()}
+                >
+                  {texts.reader.nextChapter}
+                </Button>
+              </div>
+            );
+          }}
+        </Show>
         <div class="ehpeek-reader-floating-actions">
           <Show when={ctx.openPreview}>
             {(openPreview) => (
@@ -339,13 +373,23 @@ export function ReaderToolbar(props: ReaderToolbarProps) {
         class="ehpeek-reader-page-number"
         hidden={controls().navigationMode === "scroll" && !props.open && !props.fullscreenActive}
       >
-        {pageNumberText(texts,
-          progress().pageNum,
-          progress().totalPages,
-          controls().navigationMode,
-          controls().pageLayout,
-          controls().firstPageSeparate,
-        )}
+        <Show when={ctx.chapter?.info().title?.trim()}>
+          {(title) => (
+            <>
+              <span class="ehpeek-reader-chapter-title">{title()}</span>
+              <span class="ehpeek-reader-chapter-sep" aria-hidden="true">·</span>
+            </>
+          )}
+        </Show>
+        <span>
+          {pageNumberText(texts,
+            progress().pageNum,
+            progress().totalPages,
+            controls().navigationMode,
+            controls().pageLayout,
+            controls().firstPageSeparate,
+          )}
+        </span>
       </div>
       <Show when={props.fullscreenActive}>
         <div
@@ -356,7 +400,7 @@ export function ReaderToolbar(props: ReaderToolbarProps) {
           <span>{fullscreenTime()}</span>
         </div>
       </Show>
-      <Show when={controlChange()} keyed>
+      <Show when={ctx.chapter?.loading() ? texts.reader.loadingChapter : controlChange()} keyed>
         {(message) => (
           <div class="ehpeek-reader-control-notice">
             {message}
