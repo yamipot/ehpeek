@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         EhPeek
-// @version      261227.1616
+// @version      261227.1800
 // @description  A full-featured, touch-optimized E-H/ExH viewer. Adapted for desktop, Android, iOS. Features: a built-in reader, zoomable gallery previews, mobile UI adaptation, gesture navigation, reading history, and more.
 // @description:ja  タッチ操作向けの多機能 E-H/ExH ビューア。 デスクトップ、Android、iOS に対応。 内蔵リーダー、ズーム対応のギャラリープレビュー、モバイル向け UI、ジェスチャー操作、閲覧履歴など。
 // @description:zh-CN  针对触屏优化的 E-H/ExH 阅读器。 适配桌面端、安卓、iOS。 功能： 内置阅读器、可缩放画廊预览、移动端 UI 适配、手势导航、阅读历史等。
@@ -10659,15 +10659,15 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-NO43EDWC.js
+  // ../reader/dist/chunk-FZ45KHUN.js
   function ReaderViewport(props) {
-    let ctx = useReaderContext(), controls = () => getReaderControls(ctx), pageLayout = () => controls().pageLayout === "double" && controls().firstPageSeparate && ctx.position.page() === 1 ? "single" : controls().pageLayout, pagedMode = () => controls().navigationMode === "paged", initPageNum = untrack(() => props.initPage), horizontalAxis = () => controls().direction !== "ttb", [slots, setSlots] = createSignal([]), [revision, setRevision] = createSignal(0), [size, setSize] = createSignal(null), [firstVisiblePage, setFirstVisiblePage] = createSignal(null), [scrollOffset, setScrollOffset] = createSignal(0), [zoomImage, setZoomImage] = createSignal(null), scroller, scrollerApi, gestures, disposed = !1, resizeFrame, scrollFrame, programmaticFrame, programmatic = !1, lastNativeScrollAt = Number.NEGATIVE_INFINITY, syncingRevision = 0, pages = {
+    let ctx = useReaderContext(), initialControls = untrack(() => getReaderControls(ctx)), navigationMode = initialControls.navigationMode, direction = initialControls.direction, configuredPageLayout = initialControls.pageLayout, firstPageSeparate = initialControls.firstPageSeparate, pagedMode = navigationMode === "paged", scrolling = !pagedMode, horizontalAxis = direction !== "ttb", verticalScrolling = scrolling && !horizontalAxis, horizontalScrolling = scrolling && horizontalAxis, scrollAxis = verticalScrolling ? "vertical" : horizontalScrolling ? "horizontal" : null, pageLayout = () => configuredPageLayout === "double" && firstPageSeparate && ctx.position.page() === 1 ? "single" : configuredPageLayout, initPageNum = untrack(() => props.initPage), [slots, setSlots] = createSignal([]), [revision, setRevision] = createSignal(0), [size, setSize] = createSignal(null), [firstVisiblePage, setFirstVisiblePage] = createSignal(null), [scrollOffset, setScrollOffset] = createSignal(0), [zoomImage, setZoomImage] = createSignal(null), scroller, scrollerApi, gestures, disposed = !1, resizeFrame, scrollFrame, programmaticFrame, programmatic = !1, lastNativeScrollAt = Number.NEGATIVE_INFINITY, syncingRevision = 0, pages = {
       items: []
     }, slotFor = (pageNum) => pages.items.find((slot) => slot.pageNum === pageNum), refresh = () => setRevision((value) => value + 1), viewportWidth = () => size()?.width ?? 1, viewportHeight = () => size()?.height ?? 1, scrollTop = () => scrollerApi.scrollTop(), aspectRatio = (pageNum) => {
       let resource = ctx.loading.page(pageNum), width = resource?.element?.naturalWidth || resource?.image?.width, height = resource?.element?.naturalHeight || resource?.image?.height;
       return width && height ? height / width : normalizedAspectRatio(resource?.page?.aspectRatio, FALLBACK_ASPECT_RATIO);
     }, horizontalAnchorOffset = (pageSlots2, anchor2, leadingSpacerWidth) => {
-      let orderedSlots = controls().direction === "rtl" ? pageSlots2.slice().reverse() : pageSlots2, offset = leadingSpacerWidth;
+      let orderedSlots = direction === "rtl" ? pageSlots2.slice().reverse() : pageSlots2, offset = leadingSpacerWidth;
       for (let slot of orderedSlots) {
         let extent = slot.frameWidth + PAGE_SLOT_SPACING;
         if (slot.pageNum === anchor2.pageNum)
@@ -10685,18 +10685,18 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
       return null;
     }, frameSize = (slot, pageAspectRatio = aspectRatio(slot.pageNum)) => {
-      let scrolling = controls().navigationMode === "scroll", reference = scrolling ? ctx.scrollScale.referenceImageSize() : null;
+      let reference = scrolling ? ctx.scrollScale.referenceImageSize() : null;
       return pageFrameSize({
         aspectRatio: pageAspectRatio,
         contentPage: slot.kind === "page",
         viewportWidth: viewportWidth(),
         viewportHeight: viewportHeight(),
-        navigationMode: controls().navigationMode,
+        navigationMode,
         pageLayout: pageLayout(),
         sizeScale: scrolling ? ctx.scrollScale.value() : null,
         reference,
         referenceAspectRatio: reference ? reference.height / reference.width : scrolling ? ctx.loading.page(props.initPage)?.page?.aspectRatio ?? FALLBACK_ASPECT_RATIO : FALLBACK_ASPECT_RATIO,
-        horizontal: scrolling && horizontalAxis()
+        horizontal: horizontalScrolling
       });
     }, applySlotSize = (slot, pageAspectRatio) => {
       let frame = frameSize(slot, pageAspectRatio);
@@ -10715,9 +10715,9 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       frameWidth: 1,
       frameHeight: 1,
       elements: null
-    }, FALLBACK_ASPECT_RATIO).width + PAGE_SLOT_SPACING, horizontalSpacerExtent = 1, horizontalLeadingSpacerWidth = (pageSlots2 = pages.items, extent = horizontalSpacerExtent) => pageSlots2.length === 0 ? 0 : controls().direction === "rtl" ? ctx.source.totalPages ? Math.max(0, ctx.source.totalPages + 1 - pageSlots2[pageSlots2.length - 1].pageNum) * extent : 0 : Math.max(0, pageSlots2[0].pageNum - 1) * extent, renderedHorizontalLeadingSpacerWidth = () => (revision(), horizontalLeadingSpacerWidth()), pageOffset = (pageNum) => {
+    }, FALLBACK_ASPECT_RATIO).width + PAGE_SLOT_SPACING, horizontalSpacerExtent = 1, horizontalLeadingSpacerWidth = (pageSlots2 = pages.items, extent = horizontalSpacerExtent) => pageSlots2.length === 0 ? 0 : direction === "rtl" ? ctx.source.totalPages ? Math.max(0, ctx.source.totalPages + 1 - pageSlots2[pageSlots2.length - 1].pageNum) * extent : 0 : Math.max(0, pageSlots2[0].pageNum - 1) * extent, renderedHorizontalLeadingSpacerWidth = () => (revision(), horizontalLeadingSpacerWidth()), pageOffset = (pageNum) => {
       let elements = slotFor(pageNum)?.elements;
-      return elements ? scrollerApi.slotOffset(elements, controls().navigationMode, controls().direction, pageLayout()) : null;
+      return elements ? scrollerApi.slotOffset(elements, navigationMode, direction, pageLayout()) : null;
     }, verticalScrollBoundsForElements = (firstElements, lastElements) => {
       let bounds = {};
       if (firstElements && (bounds.min = scrollerApi.slotTop(firstElements)), lastElements) {
@@ -10725,13 +10725,13 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         bounds.max = lastElementsTop + lastElementsRect.height - viewportHeight();
       }
       return bounds.min === void 0 && bounds.max === void 0 ? null : (bounds.min !== void 0 && bounds.max !== void 0 && (bounds.max = Math.max(bounds.min, bounds.max)), bounds);
-    }, verticalScrollBounds = () => controls().navigationMode !== "scroll" || horizontalAxis() ? null : verticalScrollBoundsForElements(slotFor(1)?.elements, ctx.source.totalPages ? slotFor(ctx.source.totalPages + 1)?.elements : null), moveToTop = (nextScrollTop) => {
+    }, verticalScrollBounds = () => verticalScrolling ? verticalScrollBoundsForElements(slotFor(1)?.elements, ctx.source.totalPages ? slotFor(ctx.source.totalPages + 1)?.elements : null) : null, moveToTop = (nextScrollTop) => {
       scrollerApi.moveToTop(nextScrollTop, verticalScrollBounds());
     }, horizontalScrollBounds = () => {
-      if (controls().navigationMode !== "scroll" || !horizontalAxis())
+      if (!horizontalScrolling)
         return null;
       let firstElements = slotFor(1)?.elements, endElements = ctx.source.totalPages ? slotFor(ctx.source.totalPages + 1)?.elements : null, bounds = {};
-      return controls().direction === "rtl" ? (firstElements && (bounds.max = scrollerApi.slotLeft(firstElements) + firstElements.node.getBoundingClientRect().width - viewportWidth()), endElements && (bounds.min = scrollerApi.slotLeft(endElements))) : (firstElements && (bounds.min = scrollerApi.slotLeft(firstElements)), endElements && (bounds.max = scrollerApi.slotLeft(endElements) + endElements.node.getBoundingClientRect().width - viewportWidth())), bounds.min !== void 0 && bounds.max !== void 0 && (bounds.max = Math.max(bounds.min, bounds.max)), bounds.min === void 0 && bounds.max === void 0 ? null : bounds;
+      return direction === "rtl" ? (firstElements && (bounds.max = scrollerApi.slotLeft(firstElements) + firstElements.node.getBoundingClientRect().width - viewportWidth()), endElements && (bounds.min = scrollerApi.slotLeft(endElements))) : (firstElements && (bounds.min = scrollerApi.slotLeft(firstElements)), endElements && (bounds.max = scrollerApi.slotLeft(endElements) + endElements.node.getBoundingClientRect().width - viewportWidth())), bounds.min !== void 0 && bounds.max !== void 0 && (bounds.max = Math.max(bounds.min, bounds.max)), bounds.min === void 0 && bounds.max === void 0 ? null : bounds;
     }, moveToLeft = (nextScrollLeft) => {
       let bounds = horizontalScrollBounds();
       scrollerApi.moveToLeft(bounds ? clamp(nextScrollLeft, bounds.min ?? Number.NEGATIVE_INFINITY, bounds.max ?? Number.POSITIVE_INFINITY) : nextScrollLeft);
@@ -10762,12 +10762,12 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
             settleMove = null, resolve(!1);
             return;
           }
-          programmatic = !0, window.cancelAnimationFrame(programmaticFrame ?? 0), horizontalAxis() ? horizontalAnimator.scrollTo(scroller, scrollerApi.scrollLeft() + delta, motion, complete) : pagedMode() ? verticalAnimator.scrollTo(scroller, scrollTop() + delta, motion, complete) : (moveToTop(scrollTop() + delta), complete());
+          programmatic = !0, window.cancelAnimationFrame(programmaticFrame ?? 0), horizontalAxis ? horizontalAnimator.scrollTo(scroller, scrollerApi.scrollLeft() + delta, motion, complete) : pagedMode ? verticalAnimator.scrollTo(scroller, scrollTop() + delta, motion, complete) : (moveToTop(scrollTop() + delta), complete());
         }));
       });
     }, gestureDragging = createPointerGestureElement(() => ctx.disabled() || ctx.scrollScale.adjusting() ? null : scroller ?? null, () => gestures.pointer), centerPageNum = () => {
       for (let slot of pages.items)
-        if (slot.elements && slot.kind !== "blank" && scrollerApi.slotContainsViewportTarget(slot.elements, controls().direction))
+        if (slot.elements && slot.kind !== "blank" && scrollerApi.slotContainsViewportTarget(slot.elements, direction))
           return slot.pageNum;
       return null;
     }, measureFirstVisiblePage = () => {
@@ -10775,7 +10775,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       for (let slot of pages.items) {
         if (!slot.elements || slot.kind !== "page")
           continue;
-        let distance = scrollerApi.slotViewportStartDistance(slot.elements, controls().direction);
+        let distance = scrollerApi.slotViewportStartDistance(slot.elements, direction);
         distance !== null && (!first || distance < first.distance) && (first = {
           distance,
           pageNum: slot.pageNum
@@ -10795,7 +10795,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         dragStartPosition = null;
       },
       moveDrag(delta) {
-        return dragStartPosition === null ? !1 : (pagedMode() ? horizontalAxis() ? scrollerApi.moveToLeft(dragStartPosition.left - delta.dx) : moveToTop(dragStartPosition.top - delta.dy) : (moveToLeft(dragStartPosition.left - delta.dx), moveToTop(dragStartPosition.top - delta.dy)), !0);
+        return dragStartPosition === null ? !1 : (pagedMode ? horizontalAxis ? scrollerApi.moveToLeft(dragStartPosition.left - delta.dx) : moveToTop(dragStartPosition.top - delta.dy) : (moveToLeft(dragStartPosition.left - delta.dx), moveToTop(dragStartPosition.top - delta.dy)), !0);
       },
       moveToLeft,
       moveToTop,
@@ -10812,7 +10812,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           decay: VERTICAL_FLING_DECAY,
           maxFrameDelta: VERTICAL_FLING_MAX_FRAME_DELTA_MS,
           setScrollPosition: moveToTop,
-          canRun: () => !disposed && controls().navigationMode === "scroll" && !horizontalAxis(),
+          canRun: () => !disposed && verticalScrolling,
           onStop
         });
       },
@@ -10823,7 +10823,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           initialVelocity: -dragVelocityX * HORIZONTAL_FLING_VELOCITY_MULTIPLIER,
           maxVelocity: HORIZONTAL_FLING_MAX_VELOCITY,
           setScrollPosition: moveToLeft,
-          canRun: () => !disposed && controls().navigationMode === "scroll" && horizontalAxis(),
+          canRun: () => !disposed && horizontalScrolling,
           onStop
         });
       },
@@ -10844,16 +10844,16 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       },
       pageNumAtPoint
     }, followScroll = () => {
-      if (setFirstVisiblePage(measureFirstVisiblePage()), ctx.disabled() || ctx.scrollScale.adjusting() || zoomImage() || pagedMode() || programmatic) return;
+      if (setFirstVisiblePage(measureFirstVisiblePage()), ctx.disabled() || ctx.scrollScale.adjusting() || zoomImage() || pagedMode || programmatic) return;
       let page2 = centerPageNum();
       page2 !== null && page2 !== ctx.position.page() && props.onScrollPageChange(page2);
     }, onScroll = () => {
-      !pagedMode() && !ctx.scrollScale.adjusting() && !zoomImage() && (horizontalAxis() ? moveToLeft(scrollerApi.scrollLeft()) : moveToTop(scrollTop())), setScrollOffset(horizontalAxis() ? scrollerApi.scrollLeft() : scrollTop()), !programmatic && (!gestureDragging() && !flingAnimator.running() && (lastNativeScrollAt = performance.now()), initialSeekActive = !1, pagedMode() || props.onScrollActivity(horizontalAxis() ? "horizontal" : "vertical"), !(gestureDragging() || scrollFrame !== void 0) && (scrollFrame = window.requestAnimationFrame(() => untrack(() => {
+      !pagedMode && !ctx.scrollScale.adjusting() && !zoomImage() && (horizontalAxis ? moveToLeft(scrollerApi.scrollLeft()) : moveToTop(scrollTop())), setScrollOffset(horizontalAxis ? scrollerApi.scrollLeft() : scrollTop()), !programmatic && (!gestureDragging() && !flingAnimator.running() && (lastNativeScrollAt = performance.now()), initialSeekActive = !1, pagedMode || props.onScrollActivity(horizontalAxis ? "horizontal" : "vertical"), !(gestureDragging() || scrollFrame !== void 0) && (scrollFrame = window.requestAnimationFrame(() => untrack(() => {
         scrollFrame = void 0, followScroll();
       }))));
-    }, previousMode = "", previousDirection = "", previousPageLayout = "", previousViewportSize = null;
+    }, previousPageLayout = "", previousViewportSize = null;
     createEffect(() => {
-      let windowNumbers = ctx.loading.windowPages(), mode = controls().navigationMode, direction = controls().direction, layout = pageLayout(), viewportSize = size(), verticalScrolling = mode === "scroll" && direction === "ttb", horizontalScrolling = mode === "scroll" && direction !== "ttb", scrollAxis = verticalScrolling ? "vertical" : horizontalScrolling ? "horizontal" : null, retainWindow = scrollAxis !== null && props.retainScrollWindow === scrollAxis, oldTopSpacerHeight = verticalScrolling ? verticalTopSpacerHeight() : 0, oldLeadingSpacerWidth = horizontalScrolling ? horizontalLeadingSpacerWidth() : 0, nextVerticalSpacerExtent = verticalScrolling && (!retainWindow || verticalSpacerExtent === 1) ? verticalDefaultExtent() : verticalSpacerExtent, nextHorizontalSpacerExtent = horizontalScrolling && (!retainWindow || horizontalSpacerExtent === 1) ? horizontalDefaultExtent() : horizontalSpacerExtent, scrollWindowNumbers = mode === "scroll" ? windowNumbers.filter((pageNum) => pageNum >= 1 && (!ctx.source.totalPages || pageNum <= ctx.source.totalPages + 1)) : windowNumbers, numbers = retainWindow ? [.../* @__PURE__ */ new Set([...pages.items.map((slot) => slot.pageNum), ...scrollWindowNumbers])].sort((left, right) => left - right) : scrollWindowNumbers, anchorMoveRevision = moveRevision, windowChanged = pages.items.length !== numbers.length || pages.items.some((slot, index) => slot.pageNum !== numbers[index]), nativeScrollWindowChange = scrollAxis !== null && windowChanged && previousMode === mode && previousDirection === direction && previousPageLayout === layout && previousViewportSize?.width === viewportSize?.width && previousViewportSize?.height === viewportSize?.height, anchor2 = settleMove ? null : scrollerApi.centerAnchor(), oldOffset = anchor2 && nativeScrollWindowChange && horizontalAxis() ? horizontalAnchorOffset(pages.items, anchor2, oldLeadingSpacerWidth) : null, oldLeft = scrollerApi.scrollLeft(), oldVerticalOffset = anchor2 && nativeScrollWindowChange && verticalScrolling ? verticalAnchorOffset(pages.items, anchor2, oldTopSpacerHeight) : null, oldTop = scrollTop(), previous = new Map(pages.items.map((slot) => [slot.pageNum, slot])), previousSizes = pages.items.map((slot) => ({
+      let windowNumbers = ctx.loading.windowPages(), layout = pageLayout(), viewportSize = size(), retainWindow = scrollAxis !== null && props.retainScrollWindow === scrollAxis, oldTopSpacerHeight = verticalScrolling ? verticalTopSpacerHeight() : 0, oldLeadingSpacerWidth = horizontalScrolling ? horizontalLeadingSpacerWidth() : 0, nextVerticalSpacerExtent = verticalScrolling && (!retainWindow || verticalSpacerExtent === 1) ? verticalDefaultExtent() : verticalSpacerExtent, nextHorizontalSpacerExtent = horizontalScrolling && (!retainWindow || horizontalSpacerExtent === 1) ? horizontalDefaultExtent() : horizontalSpacerExtent, scrollWindowNumbers = scrolling ? windowNumbers.filter((pageNum) => pageNum >= 1 && (!ctx.source.totalPages || pageNum <= ctx.source.totalPages + 1)) : windowNumbers, numbers = retainWindow ? [.../* @__PURE__ */ new Set([...pages.items.map((slot) => slot.pageNum), ...scrollWindowNumbers])].sort((left, right) => left - right) : scrollWindowNumbers, anchorMoveRevision = moveRevision, windowChanged = pages.items.length !== numbers.length || pages.items.some((slot, index) => slot.pageNum !== numbers[index]), nativeScrollWindowChange = scrollAxis !== null && windowChanged && previousViewportSize?.width === viewportSize?.width && previousViewportSize?.height === viewportSize?.height, anchor2 = settleMove ? null : scrollerApi.centerAnchor(), oldOffset = anchor2 && nativeScrollWindowChange && horizontalAxis ? horizontalAnchorOffset(pages.items, anchor2, oldLeadingSpacerWidth) : null, oldLeft = scrollerApi.scrollLeft(), oldVerticalOffset = anchor2 && nativeScrollWindowChange && verticalScrolling ? verticalAnchorOffset(pages.items, anchor2, oldTopSpacerHeight) : null, oldTop = scrollTop(), previous = new Map(pages.items.map((slot) => [slot.pageNum, slot])), previousSizes = pages.items.map((slot) => ({
         page: slot.pageNum,
         width: slot.frameWidth,
         height: slot.frameHeight
@@ -10880,12 +10880,12 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       for (let slot of pages.items)
         retainWindow ? slot.frameWidth === 1 && slot.frameHeight === 1 && applySlotSize(slot) : applySlotSize(slot);
       let nextTopSpacerHeight = verticalScrolling ? verticalTopSpacerHeight(pages.items, nextVerticalSpacerExtent) : 0, nextLeadingSpacerWidth = horizontalScrolling ? horizontalLeadingSpacerWidth(pages.items, nextHorizontalSpacerExtent) : 0;
-      if (!(previousMode !== mode || previousDirection !== direction || previousPageLayout !== layout || previousViewportSize?.width !== viewportSize?.width || previousViewportSize?.height !== viewportSize?.height || oldTopSpacerHeight !== nextTopSpacerHeight || oldLeadingSpacerWidth !== nextLeadingSpacerWidth || previousSizes.length !== pages.items.length || pages.items.some((slot, index) => {
+      if (!(previousPageLayout !== layout || previousViewportSize?.width !== viewportSize?.width || previousViewportSize?.height !== viewportSize?.height || oldTopSpacerHeight !== nextTopSpacerHeight || oldLeadingSpacerWidth !== nextLeadingSpacerWidth || previousSizes.length !== pages.items.length || pages.items.some((slot, index) => {
         let old = previousSizes[index];
         return !old || old.page !== slot.pageNum || old.width !== slot.frameWidth || old.height !== slot.frameHeight;
       }))) return;
-      previousMode = mode, previousDirection = direction, previousPageLayout = layout, previousViewportSize = viewportSize, verticalSpacerExtent = nextVerticalSpacerExtent, horizontalSpacerExtent = nextHorizontalSpacerExtent, setSlots(pages.items.slice()), refresh();
-      let nextOffset = anchor2 && nativeScrollWindowChange && horizontalAxis() ? horizontalAnchorOffset(pages.items, anchor2, nextLeadingSpacerWidth) : null, nextVerticalOffset = anchor2 && nativeScrollWindowChange && verticalScrolling ? verticalAnchorOffset(pages.items, anchor2, nextTopSpacerHeight) : null, token = ++syncingRevision, horizontallyReanchored = oldOffset !== null && nextOffset !== null;
+      previousPageLayout = layout, previousViewportSize = viewportSize, verticalSpacerExtent = nextVerticalSpacerExtent, horizontalSpacerExtent = nextHorizontalSpacerExtent, setSlots(pages.items.slice()), refresh();
+      let nextOffset = anchor2 && nativeScrollWindowChange && horizontalAxis ? horizontalAnchorOffset(pages.items, anchor2, nextLeadingSpacerWidth) : null, nextVerticalOffset = anchor2 && nativeScrollWindowChange && verticalScrolling ? verticalAnchorOffset(pages.items, anchor2, nextTopSpacerHeight) : null, token = ++syncingRevision, horizontallyReanchored = oldOffset !== null && nextOffset !== null;
       if (horizontallyReanchored) {
         let nextLeft = oldLeft + nextOffset - oldOffset;
         Math.abs(nextLeft - oldLeft) >= 0.5 && (suppressScrollObservation(), moveToLeft(nextLeft));
@@ -10901,7 +10901,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }), createEffect(() => {
       zoomImage() && (initialSeekActive = !1);
     });
-    let stripStyle = () => (revision(), pagedMode() ? {} : horizontalAxis() ? {
+    let stripStyle = () => (revision(), pagedMode ? {} : horizontalAxis ? {
       height: `${Math.max(viewportHeight(), ...pages.items.map((slot) => slot.frameHeight))}px`,
       width: "max-content"
     } : {
@@ -10952,7 +10952,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       var _el$ = _tmpl$17(), _el$2 = _el$.firstChild, _el$3 = _el$2.firstChild, _el$4 = _el$3.firstChild, _el$5 = _el$4.nextSibling;
       return _el$2.addEventListener("wheel", (event) => gestures.wheel(event)), _el$2.addEventListener("scroll", onScroll), use((element) => {
         scroller = element, scrollerApi = createPagesScroller(element);
-      }, _el$2), insert(_el$3, createComponent(For, {
+      }, _el$2), setAttribute(_el$2, "data-navigation-mode", navigationMode), setAttribute(_el$2, "data-read-direction", direction), insert(_el$3, createComponent(For, {
         get each() {
           return slots();
         },
@@ -10962,27 +10962,25 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
             return revision();
           },
           get visualIndex() {
-            return memo(() => controls().direction === "rtl")() ? slots().length - 1 - slot.index : slot.index;
+            return direction === "rtl" ? slots().length - 1 - slot.index : slot.index;
           },
           get side() {
-            return memo(() => !pagedMode() || pageLayout() !== "double")() ? null : Math.abs(slot.pageNum - ctx.position.page()) % 2 === 0 == (controls().direction === "rtl") ? "right" : "left";
+            return memo(() => !pagedMode || pageLayout() !== "double")() ? null : Math.abs(slot.pageNum - ctx.position.page()) % 2 === 0 == (direction === "rtl") ? "right" : "left";
           }
         })
       }), null), createRenderEffect((_p$) => {
-        var _v$ = controls().navigationMode, _v$2 = controls().direction, _v$3 = pageLayout(), _v$4 = zoomImage() !== null, _v$5 = stripStyle(), _v$6 = `${renderedHorizontalLeadingSpacerWidth()}px`, _v$7 = `${renderedVerticalTopSpacerHeight()}px`;
-        return _v$ !== _p$.e && setAttribute(_el$2, "data-navigation-mode", _p$.e = _v$), _v$2 !== _p$.t && setAttribute(_el$2, "data-read-direction", _p$.t = _v$2), _v$3 !== _p$.a && setAttribute(_el$2, "data-page-layout", _p$.a = _v$3), _v$4 !== _p$.o && setAttribute(_el$2, "data-zoom-active", _p$.o = _v$4), _p$.i = style(_el$3, _v$5, _p$.i), _v$6 !== _p$.n && setStyleProperty(_el$4, "--reader-horizontal-spacer-width", _p$.n = _v$6), _v$7 !== _p$.s && setStyleProperty(_el$5, "--reader-vertical-spacer-height", _p$.s = _v$7), _p$;
+        var _v$ = pageLayout(), _v$2 = zoomImage() !== null, _v$3 = stripStyle(), _v$4 = `${renderedHorizontalLeadingSpacerWidth()}px`, _v$5 = `${renderedVerticalTopSpacerHeight()}px`;
+        return _v$ !== _p$.e && setAttribute(_el$2, "data-page-layout", _p$.e = _v$), _v$2 !== _p$.t && setAttribute(_el$2, "data-zoom-active", _p$.t = _v$2), _p$.a = style(_el$3, _v$3, _p$.a), _v$4 !== _p$.o && setStyleProperty(_el$4, "--reader-horizontal-spacer-width", _p$.o = _v$4), _v$5 !== _p$.i && setStyleProperty(_el$5, "--reader-vertical-spacer-height", _p$.i = _v$5), _p$;
       }, {
         e: void 0,
         t: void 0,
         a: void 0,
         o: void 0,
-        i: void 0,
-        n: void 0,
-        s: void 0
+        i: void 0
       }), _el$;
     })(), createComponent(Show, {
       get when() {
-        return memo(() => !pagedMode() && controls().direction === "ttb")() && (ctx.source.totalPages ?? 0) > 1;
+        return verticalScrolling && (ctx.source.totalPages ?? 0) > 1;
       },
       get children() {
         return createComponent(ReaderPositionBar, {
@@ -11027,8 +11025,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           return props.slot.pageNum;
         }
       })), createRenderEffect((_p$) => {
-        var _v$8 = props.side, _v$9 = String(props.slot.pageNum), _v$0 = style2();
-        return _v$8 !== _p$.e && setAttribute(_el$6, "data-pair-side", _p$.e = _v$8), _v$9 !== _p$.t && setAttribute(_el$6, "data-ehpeek-page-num", _p$.t = _v$9), _p$.a = style(_el$6, _v$0, _p$.a), _p$;
+        var _v$6 = props.side, _v$7 = String(props.slot.pageNum), _v$8 = style2();
+        return _v$6 !== _p$.e && setAttribute(_el$6, "data-pair-side", _p$.e = _v$6), _v$7 !== _p$.t && setAttribute(_el$6, "data-ehpeek-page-num", _p$.t = _v$7), _p$.a = style(_el$6, _v$8, _p$.a), _p$;
       }, {
         e: void 0,
         t: void 0,
@@ -11036,8 +11034,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }), _el$6;
     })();
   }
-  var _tmpl$17, _tmpl$29, PAGE_SLOT_SPACING, FALLBACK_ASPECT_RATIO, HORIZONTAL_FLING_VELOCITY_MULTIPLIER, HORIZONTAL_FLING_MAX_VELOCITY, VERTICAL_FLING_VELOCITY_MULTIPLIER, VERTICAL_FLING_MAX_VELOCITY, VERTICAL_FLING_DECAY, VERTICAL_FLING_MAX_FRAME_DELTA_MS, NATIVE_SCROLL_TAP_GUARD_MS, init_chunk_NO43EDWC = __esm({
-    "../reader/dist/chunk-NO43EDWC.js"() {
+  var _tmpl$17, _tmpl$29, PAGE_SLOT_SPACING, FALLBACK_ASPECT_RATIO, HORIZONTAL_FLING_VELOCITY_MULTIPLIER, HORIZONTAL_FLING_MAX_VELOCITY, VERTICAL_FLING_VELOCITY_MULTIPLIER, VERTICAL_FLING_MAX_VELOCITY, VERTICAL_FLING_DECAY, VERTICAL_FLING_MAX_FRAME_DELTA_MS, NATIVE_SCROLL_TAP_GUARD_MS, init_chunk_FZ45KHUN = __esm({
+    "../reader/dist/chunk-FZ45KHUN.js"() {
       "use strict";
       init_chunk_DMP7P2DM();
       init_chunk_F3VC7OD7();
@@ -11063,7 +11061,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-W4BI3KCT.js
+  // ../reader/dist/chunk-PSCYUFSS.js
   function Reader(props) {
     let source = untrack(() => props.source), settings2 = untrack(() => props.settings), [orientation, setOrientation] = createSignal(currentReaderOrientation()), [firstPageSeparate, setFirstPageSeparate] = createSignal(!1), initial = untrack(() => {
       let controls2 = settings2[`${orientation()}Controls`];
@@ -11177,15 +11175,22 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         tapEndToExit && close();
       }
     };
-    return createEffect(() => {
+    createEffect(() => {
       let current = page2(), resource = loading.page(current);
       seeking() || closing() || !notifyIntent() || !resource?.page || lastReported === current || (lastReported = current, untrack(() => {
         publisher.publish(current), props.onProgress(resource.page);
       }));
-    }), createEffect(on(controls, (next, previous) => {
-      previous && next.navigationMode === previous.navigationMode && next.pageLayout === previous.pageLayout && next.direction === previous.direction && next.firstPageSeparate === previous.firstPageSeparate || (cancelTurn(), controls().navigationMode !== "scroll" && scrollScale.apply(), batch(() => {
-        setNotifyIntent(!0), setPage(normalize(page2()));
-      }), refs.viewport()?.moveToPage(page2()));
+    });
+    let viewportKey = createMemo(() => {
+      let current = controls();
+      return `${props.fullscreenActive ? 1 : 0}|${orientation()}|${current.navigationMode}|${current.direction}|${current.pageLayout}|${current.firstPageSeparate ? 1 : 0}`;
+    });
+    return createEffect(on(viewportKey, () => {
+      window.clearTimeout(windowSettleTimer), setScrollWindowMode(null), cancelTurn(), controls().navigationMode !== "scroll" && scrollScale.apply();
+      let nextPage = normalize(page2());
+      nextPage !== page2() && batch(() => {
+        setNotifyIntent(!0), setPage(nextPage);
+      });
     }, {
       defer: !0
     })), createEffect(() => {
@@ -11226,21 +11231,29 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
               }
             })), _el$2;
           }
-        }), null), insert(_el$, createComponent(ReaderViewport, {
-          initPage: initial,
-          get retainScrollWindow() {
-            return scrollWindowMode();
+        }), null), insert(_el$, createComponent(Show, {
+          get when() {
+            return viewportKey();
           },
-          onScrollActivity: (axis) => {
-            setScrollWindowMode(axis), window.clearTimeout(windowSettleTimer), windowSettleTimer = window.setTimeout(() => setScrollWindowMode(null), SCROLL_WINDOW_SETTLE_MS);
-          },
-          onScrollPageChange: (number) => {
-            seeking() || closing() || (turnTarget = null, batch(() => {
-              setNotifyIntent(!0), setPage(number);
-            }));
-          },
-          onToggleToolbar: () => setToolbarOpen((value) => !value),
-          onHideToolbar: () => setToolbarOpen(!1)
+          keyed: !0,
+          children: (_key) => createComponent(ReaderViewport, {
+            get initPage() {
+              return untrack(() => normalize(page2()));
+            },
+            get retainScrollWindow() {
+              return scrollWindowMode();
+            },
+            onScrollActivity: (axis) => {
+              setScrollWindowMode(axis), window.clearTimeout(windowSettleTimer), windowSettleTimer = window.setTimeout(() => setScrollWindowMode(null), SCROLL_WINDOW_SETTLE_MS);
+            },
+            onScrollPageChange: (number) => {
+              seeking() || closing() || (turnTarget = null, batch(() => {
+                setNotifyIntent(!0), setPage(number);
+              }));
+            },
+            onToggleToolbar: () => setToolbarOpen((value) => !value),
+            onHideToolbar: () => setToolbarOpen(!1)
+          })
         }), null), insert(_el$, createComponent(ReaderScrollScaleControls, {}), null), createRenderEffect((_p$) => {
           var _v$ = controls().navigationMode, _v$2 = controls().pageLayout === "double" && firstPageSeparate() && page2() === 1 ? "single" : controls().pageLayout, _v$3 = controls().direction;
           return _v$ !== _p$.e && setAttribute(_el$, "data-navigation-mode", _p$.e = _v$), _v$2 !== _p$.t && setAttribute(_el$, "data-page-layout", _p$.t = _v$2), _v$3 !== _p$.a && setAttribute(_el$, "data-read-direction", _p$.a = _v$3), _p$;
@@ -11252,8 +11265,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     });
   }
-  var _tmpl$18, _tmpl$210, SCROLL_WINDOW_SETTLE_MS, init_chunk_W4BI3KCT = __esm({
-    "../reader/dist/chunk-W4BI3KCT.js"() {
+  var _tmpl$18, _tmpl$210, SCROLL_WINDOW_SETTLE_MS, init_chunk_PSCYUFSS = __esm({
+    "../reader/dist/chunk-PSCYUFSS.js"() {
       "use strict";
       init_chunk_3VB6WIGD();
       init_chunk_PBZTMYEM();
@@ -11261,7 +11274,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_chunk_TESHHK24();
       init_chunk_XB3BJ5BU();
       init_chunk_BCO3Z5VI();
-      init_chunk_NO43EDWC();
+      init_chunk_FZ45KHUN();
       init_chunk_VN73FYRK();
       init_chunk_TRAUK5J2();
       init_web();
@@ -13181,7 +13194,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     "../reader/dist/ReadingView.js"() {
       "use strict";
       init_chunk_JM34DFW3();
-      init_chunk_W4BI3KCT();
+      init_chunk_PSCYUFSS();
       init_chunk_3VB6WIGD();
       init_chunk_OA2ZFJ2O();
       init_chunk_VVL2PR7U();
@@ -13210,7 +13223,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_chunk_6JKLIWFA();
       init_chunk_UVKXFJHK();
       init_chunk_ZRQMHZON();
-      init_chunk_NO43EDWC();
+      init_chunk_FZ45KHUN();
       init_chunk_DMP7P2DM();
       init_chunk_F3VC7OD7();
       init_chunk_V7QAVQKV();
@@ -14383,7 +14396,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     let [helpOpen, setHelpOpen] = createSignal(!1), [licensesOpen, setLicensesOpen] = createSignal(!1);
     return [(() => {
       var _el$27 = _tmpl$113(), _el$28 = _el$27.firstChild, _el$29 = _el$28.nextSibling, _el$30 = _el$29.firstChild, _el$31 = _el$29.nextSibling, _el$32 = _el$31.firstChild, _el$33 = _el$31.nextSibling, _el$34 = _el$33.firstChild, _el$35 = _el$34.nextSibling;
-      return insert(_el$28, "EhPeek"), insert(_el$29, "261227.1616", null), _el$31.$$click = () => setHelpOpen(!0), insert(_el$32, () => activeTexts.help.title), _el$33.$$click = () => setLicensesOpen(!0), insert(_el$34, () => activeTexts.settings.licenses), insert(_el$35, createComponent(Icon2, {
+      return insert(_el$28, "EhPeek"), insert(_el$29, "261227.1800", null), _el$31.$$click = () => setHelpOpen(!0), insert(_el$32, () => activeTexts.help.title), _el$33.$$click = () => setLicensesOpen(!0), insert(_el$34, () => activeTexts.settings.licenses), insert(_el$35, createComponent(Icon2, {
         name: "chevron-right",
         size: "var(--ui-icon-size-sm)"
       })), createRenderEffect(() => _el$27.hidden = !props.active), _el$27;
