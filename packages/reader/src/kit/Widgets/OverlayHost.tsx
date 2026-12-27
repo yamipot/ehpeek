@@ -25,14 +25,31 @@ export type OverlayHost = {
   texts: ReaderTexts;
 };
 
+export type OverlayHostOptions = {
+  /** Lift the host into its own stacking context above high z-index site chrome. */
+  zIndex?: number | string;
+};
+
 /** The caller owns this host; the provider only supplies context, not disposal. */
 export function createOverlayHost(
   parent: HTMLElement,
   initialUiScale: UiScale = "small",
   texts: ReaderTexts = readerLocales.en,
+  options?: OverlayHostOptions,
 ): OverlayHost {
+  if (!document.documentElement.dataset.readerPointer && typeof window.matchMedia === "function") {
+    document.documentElement.dataset.readerPointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)",
+    ).matches
+      ? "mouse"
+      : "touch";
+  }
   const element = document.createElement("div");
   element.dataset.ehpeekOverlayHost = "true";
+  if (options?.zIndex !== undefined) {
+    element.style.position = "relative";
+    element.style.zIndex = String(options.zIndex);
+  }
   parent.append(element);
   markUiRoot(element);
 

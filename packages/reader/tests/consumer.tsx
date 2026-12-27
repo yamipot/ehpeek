@@ -18,7 +18,7 @@ import type {
 
 export { createPointerGestureElement } from "@ehpeek/reader/kit/PointerGesture";
 export { applyUiScale } from "@ehpeek/reader/kit/ui";
-export { clamp } from "@ehpeek/reader/kit/helpers";
+export { clamp, createImageListSource } from "@ehpeek/reader/kit/helpers";
 export { readerLocales } from "@ehpeek/reader/kit/i18n";
 
 export type ClientInterfaces = [ReaderContainer, ReaderCustomization, ReaderPlacement, SurfaceHistory];
