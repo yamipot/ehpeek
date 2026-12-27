@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         EhPeek
-// @version      261227.1303
+// @version      261227.1616
 // @description  A full-featured, touch-optimized E-H/ExH viewer. Adapted for desktop, Android, iOS. Features: a built-in reader, zoomable gallery previews, mobile UI adaptation, gesture navigation, reading history, and more.
 // @description:ja  タッチ操作向けの多機能 E-H/ExH ビューア。 デスクトップ、Android、iOS に対応。 内蔵リーダー、ズーム対応のギャラリープレビュー、モバイル向け UI、ジェスチャー操作、閲覧履歴など。
 // @description:zh-CN  针对触屏优化的 E-H/ExH 阅读器。 适配桌面端、安卓、iOS。 功能： 内置阅读器、可缩放画廊预览、移动端 UI 适配、手势导航、阅读历史等。
@@ -1595,7 +1595,7 @@ Object.entries({
     }
   });
 
-  // ../reader/dist/chunk-EB24PZYY.js
+  // ../reader/dist/chunk-3BJYBSQD.js
   function ReaderTextsProvider(props) {
     let texts = untrack(() => props.texts);
     return createComponent(ReaderTextsContext.Provider, {
@@ -1608,8 +1608,8 @@ Object.entries({
   function useReaderTexts() {
     return useContext(ReaderTextsContext);
   }
-  var en_default2, ja_default, zh_CN_default, readerLocales, ReaderTextsContext, init_chunk_EB24PZYY = __esm({
-    "../reader/dist/chunk-EB24PZYY.js"() {
+  var en_default2, ja_default, zh_CN_default, readerLocales, ReaderTextsContext, init_chunk_3BJYBSQD = __esm({
+    "../reader/dist/chunk-3BJYBSQD.js"() {
       "use strict";
       init_web();
       init_solid();
@@ -1668,6 +1668,7 @@ Next page`,
           continueReading: "Continue",
           endPage: "End",
           end: "End of gallery. Tap to exit.",
+          endReached: "Reached the end.",
           reloadPage: "Reload page",
           prevChapter: "Prev",
           nextChapter: "Next",
@@ -1759,6 +1760,7 @@ Next page`,
           continueReading: "続きから読む",
           endPage: "終了",
           end: "ギャラリーの最後です。タップして終了します。",
+          endReached: "最後まで読みました。",
           reloadPage: "ページを再読み込み",
           prevChapter: "前の話",
           nextChapter: "次の話",
@@ -1850,6 +1852,7 @@ Next page`,
           continueReading: "继续",
           endPage: "结束",
           end: "已到画廊末尾。点击退出。",
+          endReached: "已到末尾",
           reloadPage: "重新加载页面",
           prevChapter: "上一章",
           nextChapter: "下一章",
@@ -1906,7 +1909,7 @@ Next page`,
   var init_i18n = __esm({
     "../reader/dist/kit/i18n.js"() {
       "use strict";
-      init_chunk_EB24PZYY();
+      init_chunk_3BJYBSQD();
       init_chunk_PKBMQBKP();
     }
   });
@@ -6573,7 +6576,7 @@ Next page`,
     }
   });
 
-  // ../reader/dist/chunk-VRYO2OYP.js
+  // ../reader/dist/chunk-NFD6PL3V.js
   function createOverlayHost(parent, initialUiScale = "small", texts = readerLocales.en, options) {
     !document.documentElement.dataset.readerPointer && typeof window.matchMedia == "function" && (document.documentElement.dataset.readerPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches ? "mouse" : "touch");
     let element = document.createElement("div");
@@ -6632,13 +6635,13 @@ Next page`,
       throw new Error("OverlayHostProvider is required for overlay content.");
     return host;
   }
-  var OverlayHostContext, init_chunk_VRYO2OYP = __esm({
-    "../reader/dist/chunk-VRYO2OYP.js"() {
+  var OverlayHostContext, init_chunk_NFD6PL3V = __esm({
+    "../reader/dist/chunk-NFD6PL3V.js"() {
       "use strict";
       init_chunk_A6WI3YS4();
       init_chunk_6JKLIWFA();
       init_chunk_W6BYXZGJ();
-      init_chunk_EB24PZYY();
+      init_chunk_3BJYBSQD();
       init_web();
       init_solid();
       init_web();
@@ -6710,7 +6713,7 @@ Next page`,
     }
   });
 
-  // ../reader/dist/chunk-CO76AQ3L.js
+  // ../reader/dist/chunk-6MFXPJAU.js
   function Dialog(props) {
     let texts = useReaderTexts();
     return onMount(() => {
@@ -6755,14 +6758,14 @@ Next page`,
       }
     });
   }
-  var _tmpl$8, DIALOG_WIDTHS, init_chunk_CO76AQ3L = __esm({
-    "../reader/dist/chunk-CO76AQ3L.js"() {
+  var _tmpl$8, DIALOG_WIDTHS, init_chunk_6MFXPJAU = __esm({
+    "../reader/dist/chunk-6MFXPJAU.js"() {
       "use strict";
-      init_chunk_VRYO2OYP();
+      init_chunk_NFD6PL3V();
       init_chunk_6JKLIWFA();
       init_chunk_ZRQMHZON();
       init_chunk_HSVHJ5SK();
-      init_chunk_EB24PZYY();
+      init_chunk_3BJYBSQD();
       init_web();
       init_web();
       init_web();
@@ -6779,7 +6782,7 @@ Next page`,
     }
   });
 
-  // ../reader/dist/chunk-7UO33TZV.js
+  // ../reader/dist/chunk-TLWRFHQU.js
   function InteractionHelp(props) {
     let texts = useReaderTexts();
     return createComponent(Dialog, {
@@ -6832,11 +6835,11 @@ Next page`,
       })() : part
     });
   }
-  var _tmpl$9, _tmpl$24, _tmpl$33, _tmpl$42, init_chunk_7UO33TZV = __esm({
-    "../reader/dist/chunk-7UO33TZV.js"() {
+  var _tmpl$9, _tmpl$24, _tmpl$33, _tmpl$42, init_chunk_TLWRFHQU = __esm({
+    "../reader/dist/chunk-TLWRFHQU.js"() {
       "use strict";
-      init_chunk_CO76AQ3L();
-      init_chunk_EB24PZYY();
+      init_chunk_6MFXPJAU();
+      init_chunk_3BJYBSQD();
       init_web();
       init_web();
       init_web();
@@ -8174,16 +8177,16 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_chunk_M4W444CR();
       init_chunk_VVL2PR7U();
       init_chunk_QXLQXDIQ();
-      init_chunk_7UO33TZV();
-      init_chunk_CO76AQ3L();
-      init_chunk_VRYO2OYP();
+      init_chunk_TLWRFHQU();
+      init_chunk_6MFXPJAU();
+      init_chunk_NFD6PL3V();
       init_chunk_A6WI3YS4();
       init_chunk_6JKLIWFA();
       init_chunk_ZRQMHZON();
       init_chunk_FMWISELY();
       init_chunk_HSVHJ5SK();
       init_chunk_W6BYXZGJ();
-      init_chunk_EB24PZYY();
+      init_chunk_3BJYBSQD();
       init_chunk_EMRZMIBK();
       init_chunk_XNDMJWHI();
       init_chunk_PKBMQBKP();
@@ -8949,7 +8952,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-INF2MIH2.js
+  // ../reader/dist/chunk-3VB6WIGD.js
   function createReaderLoading(options) {
     let texts = useReaderTexts(), controller = new AbortController(), images = new ReaderImages(options.source, options.concurrentLoads), resources = /* @__PURE__ */ new Map(), retained = /* @__PURE__ */ new Map(), renderSize = options.renderWindowSize ?? 10, preloadSize = options.preloadWindowSize ?? 10, cacheLimit = Math.max(0, Math.floor(options.decodedImageCacheLimit ?? 24)), disposed = !1, direction = 1, directionEdge = options.requestedPage(), stopped = () => disposed || options.closing(), isContent = (page2) => page2 >= 1 && (!options.source.totalPages || page2 <= options.source.totalPages), windowPages = createMemo(() => pageWindowNumbers(options.requestedPage(), renderSize)), entry = (page2) => {
       let resource = resources.get(page2);
@@ -9137,12 +9140,12 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     } catch {
     }
   }
-  var _tmpl$12, init_chunk_INF2MIH2 = __esm({
-    "../reader/dist/chunk-INF2MIH2.js"() {
+  var _tmpl$12, init_chunk_3VB6WIGD = __esm({
+    "../reader/dist/chunk-3VB6WIGD.js"() {
       "use strict";
       init_chunk_Z3GO5VFH();
       init_chunk_VN73FYRK();
-      init_chunk_EB24PZYY();
+      init_chunk_3BJYBSQD();
       init_chunk_XNDMJWHI();
       init_web();
       init_web();
@@ -9336,7 +9339,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-WGKBZELD.js
+  // ../reader/dist/chunk-TESHHK24.js
   function createReaderScrollScale(options) {
     let [ttb, setTtb] = createSignal(untrack(options.settings.scrollTtbScale.value)), [horizontal, setHorizontal] = createSignal(untrack(options.settings.scrollHorizontalScale.value)), [adjusting, setAdjusting] = createSignal(!1), value = () => options.direction() === "ttb" ? ttb() : horizontal(), setValue = (next) => options.direction() === "ttb" ? setTtb(next) : setHorizontal(next), adjustmentStart = untrack(value);
     createEffect(on(options.settings.scrollTtbScale.value, setTtb)), createEffect(on(options.settings.scrollHorizontalScale.value, setHorizontal));
@@ -9480,13 +9483,13 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     });
   }
-  var _tmpl$13, _tmpl$26, _tmpl$34, MIN_SCALE_PERCENT, MAX_SCALE_PERCENT, init_chunk_WGKBZELD = __esm({
-    "../reader/dist/chunk-WGKBZELD.js"() {
+  var _tmpl$13, _tmpl$26, _tmpl$34, MIN_SCALE_PERCENT, MAX_SCALE_PERCENT, init_chunk_TESHHK24 = __esm({
+    "../reader/dist/chunk-TESHHK24.js"() {
       "use strict";
       init_chunk_XB3BJ5BU();
       init_chunk_ZRQMHZON();
       init_chunk_VN73FYRK();
-      init_chunk_EB24PZYY();
+      init_chunk_3BJYBSQD();
       init_chunk_TRAUK5J2();
       init_web();
       init_web();
@@ -9503,7 +9506,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-BT4D74NF.js
+  // ../reader/dist/chunk-BCO3Z5VI.js
   function ReaderToolbar(props) {
     let ctx = useReaderContext(), controls = () => getReaderControls(ctx), settings2 = () => ctx.settings[`${ctx.orientation()}Controls`], progress = () => ({
       pageNum: ctx.position.page(),
@@ -10046,16 +10049,16 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     let doublePageEnd = Math.min(totalPages, pageNum + 1);
     return doublePage && doublePageEnd > pageNum ? `${pageNum}–${doublePageEnd} / ${totalPages}` : `${pageNum} / ${totalPages}`;
   }
-  var _tmpl$14, _tmpl$27, _tmpl$35, _tmpl$43, _tmpl$52, _tmpl$62, _tmpl$72, _tmpl$82, _tmpl$92, _tmpl$0, _tmpl$1, _tmpl$102, _tmpl$112, FULLSCREEN_SUPPORTED, READER_TOOLBAR_BUTTON_CLASS, READER_FLOATING_ICON_ACTION_CLASS, READER_ICON_SIZE, TIME_FORMATTER, init_chunk_BT4D74NF = __esm({
-    "../reader/dist/chunk-BT4D74NF.js"() {
+  var _tmpl$14, _tmpl$27, _tmpl$35, _tmpl$43, _tmpl$52, _tmpl$62, _tmpl$72, _tmpl$82, _tmpl$92, _tmpl$0, _tmpl$1, _tmpl$102, _tmpl$112, FULLSCREEN_SUPPORTED, READER_TOOLBAR_BUTTON_CLASS, READER_FLOATING_ICON_ACTION_CLASS, READER_ICON_SIZE, TIME_FORMATTER, init_chunk_BCO3Z5VI = __esm({
+    "../reader/dist/chunk-BCO3Z5VI.js"() {
       "use strict";
       init_chunk_QXLQXDIQ();
-      init_chunk_7UO33TZV();
-      init_chunk_CO76AQ3L();
+      init_chunk_TLWRFHQU();
+      init_chunk_6MFXPJAU();
       init_chunk_Z3GO5VFH();
       init_chunk_ZRQMHZON();
       init_chunk_HSVHJ5SK();
-      init_chunk_EB24PZYY();
+      init_chunk_3BJYBSQD();
       init_chunk_TRAUK5J2();
       init_chunk_XNDMJWHI();
       init_web();
@@ -10253,9 +10256,9 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-VBPKGMKB.js
+  // ../reader/dist/chunk-EBI6POPU.js
   function ReaderPageView(props) {
-    let ctx = useReaderContext(), texts = useReaderTexts(), resource = () => ctx.loading.page(props.pageNum), kind = () => props.pageNum < 1 ? "blank" : ctx.source.totalPages && props.pageNum === ctx.source.totalPages + 1 ? "end" : ctx.source.totalPages && props.pageNum > ctx.source.totalPages ? "blank" : "page", chapterLoadingNext = () => kind() === "end" && ctx.chapter?.loading() === "next", hasNextChapter = () => kind() === "end" && !!ctx.chapter?.info().hasNext, nextChapterTitle = () => ctx.chapter?.info().nextTitle?.trim() || null, state2 = () => kind() === "page" ? resource()?.status ?? "idle" : chapterLoadingNext() ? "loading" : "ready", text = () => kind() === "end" ? chapterLoadingNext() ? texts.reader.loadingChapter : hasNextChapter() ? texts.reader.nextChapterPrompt : texts.reader.end : kind() === "blank" ? "" : String(props.pageNum), image2 = () => resource()?.element, stop = (event) => {
+    let ctx = useReaderContext(), texts = useReaderTexts(), resource = () => ctx.loading.page(props.pageNum), kind = () => props.pageNum < 1 ? "blank" : ctx.source.totalPages && props.pageNum === ctx.source.totalPages + 1 ? "end" : ctx.source.totalPages && props.pageNum > ctx.source.totalPages ? "blank" : "page", chapterLoadingNext = () => kind() === "end" && ctx.chapter?.loading() === "next", hasNextChapter = () => kind() === "end" && !!ctx.chapter?.info().hasNext, nextChapterTitle = () => ctx.chapter?.info().nextTitle?.trim() || null, state2 = () => kind() === "page" ? resource()?.status ?? "idle" : chapterLoadingNext() ? "loading" : "ready", text = () => kind() === "end" ? chapterLoadingNext() ? texts.reader.loadingChapter : hasNextChapter() ? texts.reader.nextChapterPrompt : ctx.tapEndToExit ? texts.reader.end : texts.reader.endReached : kind() === "blank" ? "" : String(props.pageNum), image2 = () => resource()?.element, stop = (event) => {
       event.preventDefault(), event.stopPropagation();
     };
     return [createComponent(Show, {
@@ -10345,11 +10348,11 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     })];
   }
-  var _tmpl$15, _tmpl$28, _tmpl$36, _tmpl$44, _tmpl$53, _tmpl$63, _tmpl$73, init_chunk_VBPKGMKB = __esm({
-    "../reader/dist/chunk-VBPKGMKB.js"() {
+  var _tmpl$15, _tmpl$28, _tmpl$36, _tmpl$44, _tmpl$53, _tmpl$63, _tmpl$73, init_chunk_EBI6POPU = __esm({
+    "../reader/dist/chunk-EBI6POPU.js"() {
       "use strict";
       init_chunk_HSVHJ5SK();
-      init_chunk_EB24PZYY();
+      init_chunk_3BJYBSQD();
       init_chunk_TRAUK5J2();
       init_web();
       init_web();
@@ -10498,7 +10501,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-WR3AMKGI.js
+  // ../reader/dist/chunk-ITPJN3TZ.js
   function suppressTrailingClick() {
     let swallow = (event) => {
       event.stopPropagation(), event.preventDefault(), window.removeEventListener("click", swallow, !0);
@@ -10533,7 +10536,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }, isPageReloadButtonTarget = (event) => event.target instanceof Element && event.target.closest(".ehpeek-reader-page-reload") !== null, shouldStartDrag = (event) => zoomImage() !== null || pagedMode() || event.pointerType === "mouse", isPreviewSwipe = (info) => !pagedMode() || !ctx.openPreview ? !1 : controls().direction === "ttb" ? Math.abs(info.dx) >= PAGED_PREVIEW_SWIPE_THRESHOLD && Math.abs(info.dy) <= PAGED_PREVIEW_SWIPE_AXIS_LIMIT : info.dy >= PAGED_PREVIEW_SWIPE_THRESHOLD && Math.abs(info.dx) <= PAGED_PREVIEW_SWIPE_AXIS_LIMIT, runSingleTap = (info, event) => {
       if (zoomImage() !== null)
         event.preventDefault();
-      else if (viewport.isHitEndPage(info))
+      else if (viewport.isHitEndPage(info) && (ctx.tapEndToExit || ctx.chapter?.info().hasNext))
         suppressTrailingClick(), ctx.finish();
       else {
         let zone = viewport.viewportXRatio(info.clientX);
@@ -10646,8 +10649,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       });
     }), { pointer, wheel };
   }
-  var PAGED_SWIPE_THRESHOLD, PAGED_PREVIEW_SWIPE_THRESHOLD, PAGED_PREVIEW_SWIPE_AXIS_LIMIT, MOUSE_HOLD_ZOOM_MS, ZOOM_DOUBLE_TAP_MS, ZOOM_DOUBLE_TAP_DISTANCE, ZOOM_DOUBLE_TAP_SCALE, TAP_CANCEL_DISTANCE, GHOST_CLICK_WINDOW_MS, init_chunk_WR3AMKGI = __esm({
-    "../reader/dist/chunk-WR3AMKGI.js"() {
+  var PAGED_SWIPE_THRESHOLD, PAGED_PREVIEW_SWIPE_THRESHOLD, PAGED_PREVIEW_SWIPE_AXIS_LIMIT, MOUSE_HOLD_ZOOM_MS, ZOOM_DOUBLE_TAP_MS, ZOOM_DOUBLE_TAP_DISTANCE, ZOOM_DOUBLE_TAP_SCALE, TAP_CANCEL_DISTANCE, GHOST_CLICK_WINDOW_MS, init_chunk_ITPJN3TZ = __esm({
+    "../reader/dist/chunk-ITPJN3TZ.js"() {
       "use strict";
       init_chunk_TRAUK5J2();
       init_chunk_XNDMJWHI();
@@ -10656,7 +10659,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-OBZKNPA7.js
+  // ../reader/dist/chunk-NO43EDWC.js
   function ReaderViewport(props) {
     let ctx = useReaderContext(), controls = () => getReaderControls(ctx), pageLayout = () => controls().pageLayout === "double" && controls().firstPageSeparate && ctx.position.page() === 1 ? "single" : controls().pageLayout, pagedMode = () => controls().navigationMode === "paged", initPageNum = untrack(() => props.initPage), horizontalAxis = () => controls().direction !== "ttb", [slots, setSlots] = createSignal([]), [revision, setRevision] = createSignal(0), [size, setSize] = createSignal(null), [firstVisiblePage, setFirstVisiblePage] = createSignal(null), [scrollOffset, setScrollOffset] = createSignal(0), [zoomImage, setZoomImage] = createSignal(null), scroller, scrollerApi, gestures, disposed = !1, resizeFrame, scrollFrame, programmaticFrame, programmatic = !1, lastNativeScrollAt = Number.NEGATIVE_INFINITY, syncingRevision = 0, pages = {
       items: []
@@ -11033,17 +11036,17 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }), _el$6;
     })();
   }
-  var _tmpl$17, _tmpl$29, PAGE_SLOT_SPACING, FALLBACK_ASPECT_RATIO, HORIZONTAL_FLING_VELOCITY_MULTIPLIER, HORIZONTAL_FLING_MAX_VELOCITY, VERTICAL_FLING_VELOCITY_MULTIPLIER, VERTICAL_FLING_MAX_VELOCITY, VERTICAL_FLING_DECAY, VERTICAL_FLING_MAX_FRAME_DELTA_MS, NATIVE_SCROLL_TAP_GUARD_MS, init_chunk_OBZKNPA7 = __esm({
-    "../reader/dist/chunk-OBZKNPA7.js"() {
+  var _tmpl$17, _tmpl$29, PAGE_SLOT_SPACING, FALLBACK_ASPECT_RATIO, HORIZONTAL_FLING_VELOCITY_MULTIPLIER, HORIZONTAL_FLING_MAX_VELOCITY, VERTICAL_FLING_VELOCITY_MULTIPLIER, VERTICAL_FLING_MAX_VELOCITY, VERTICAL_FLING_DECAY, VERTICAL_FLING_MAX_FRAME_DELTA_MS, NATIVE_SCROLL_TAP_GUARD_MS, init_chunk_NO43EDWC = __esm({
+    "../reader/dist/chunk-NO43EDWC.js"() {
       "use strict";
       init_chunk_DMP7P2DM();
       init_chunk_F3VC7OD7();
       init_chunk_V7QAVQKV();
-      init_chunk_VBPKGMKB();
+      init_chunk_EBI6POPU();
       init_chunk_SJF32CSQ();
       init_chunk_VN73FYRK();
       init_chunk_BOXBSVLI();
-      init_chunk_WR3AMKGI();
+      init_chunk_ITPJN3TZ();
       init_chunk_TRAUK5J2();
       init_chunk_XNDMJWHI();
       init_web();
@@ -11060,7 +11063,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-V6K7VNZE.js
+  // ../reader/dist/chunk-W4BI3KCT.js
   function Reader(props) {
     let source = untrack(() => props.source), settings2 = untrack(() => props.settings), [orientation, setOrientation] = createSignal(currentReaderOrientation()), [firstPageSeparate, setFirstPageSeparate] = createSignal(!1), initial = untrack(() => {
       let controls2 = settings2[`${orientation()}Controls`];
@@ -11151,9 +11154,10 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     function openPreview() {
       props.onOpenPreview?.(page2());
     }
-    let ctx = {
+    let tapEndToExit = untrack(() => props.tapEndToExit ?? !0), ctx = {
       source,
       chapter: untrack(() => props.chapter),
+      tapEndToExit,
       settings: settings2,
       orientation,
       position,
@@ -11170,7 +11174,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           props.chapter.goNext();
           return;
         }
-        close();
+        tapEndToExit && close();
       }
     };
     return createEffect(() => {
@@ -11248,16 +11252,16 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     });
   }
-  var _tmpl$18, _tmpl$210, SCROLL_WINDOW_SETTLE_MS, init_chunk_V6K7VNZE = __esm({
-    "../reader/dist/chunk-V6K7VNZE.js"() {
+  var _tmpl$18, _tmpl$210, SCROLL_WINDOW_SETTLE_MS, init_chunk_W4BI3KCT = __esm({
+    "../reader/dist/chunk-W4BI3KCT.js"() {
       "use strict";
-      init_chunk_INF2MIH2();
+      init_chunk_3VB6WIGD();
       init_chunk_PBZTMYEM();
       init_chunk_FRCEUGG2();
-      init_chunk_WGKBZELD();
+      init_chunk_TESHHK24();
       init_chunk_XB3BJ5BU();
-      init_chunk_BT4D74NF();
-      init_chunk_OBZKNPA7();
+      init_chunk_BCO3Z5VI();
+      init_chunk_NO43EDWC();
       init_chunk_VN73FYRK();
       init_chunk_TRAUK5J2();
       init_web();
@@ -11336,7 +11340,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-JPWPZADS.js
+  // ../reader/dist/chunk-REKF26EV.js
   function PreviewToolbar(props) {
     let ctx = useScrollPreviewContext(), texts = useReaderTexts(), crossCount = () => ctx.refs.viewport()?.crossCount() ?? 1, crossCountLimits = () => ctx.refs.viewport()?.crossCountLimits() ?? {
       min: 1,
@@ -11487,13 +11491,13 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }), _el$;
     })();
   }
-  var _tmpl$19, _tmpl$211, NEXT_DIRECTION, init_chunk_JPWPZADS = __esm({
-    "../reader/dist/chunk-JPWPZADS.js"() {
+  var _tmpl$19, _tmpl$211, NEXT_DIRECTION, init_chunk_REKF26EV = __esm({
+    "../reader/dist/chunk-REKF26EV.js"() {
       "use strict";
       init_chunk_ABQJ4E5U();
       init_chunk_ZRQMHZON();
       init_chunk_HSVHJ5SK();
-      init_chunk_EB24PZYY();
+      init_chunk_3BJYBSQD();
       init_chunk_XNDMJWHI();
       init_web();
       init_web();
@@ -11867,7 +11871,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-SC6SYTJP.js
+  // ../reader/dist/chunk-KVTDVHLJ.js
   function PreviewPositionBar(props) {
     let ctx = useScrollPreviewContext(), texts = useReaderTexts(), horizontal = untrack(() => ctx.settings[0].direction !== "ttb");
     createEffect(() => {
@@ -11916,13 +11920,13 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     });
   }
-  var SCROLL_PIXEL_EPSILON, init_chunk_SC6SYTJP = __esm({
-    "../reader/dist/chunk-SC6SYTJP.js"() {
+  var SCROLL_PIXEL_EPSILON, init_chunk_KVTDVHLJ = __esm({
+    "../reader/dist/chunk-KVTDVHLJ.js"() {
       "use strict";
       init_chunk_W7HKTQYI();
       init_chunk_ABQJ4E5U();
       init_chunk_FMWISELY();
-      init_chunk_EB24PZYY();
+      init_chunk_3BJYBSQD();
       init_chunk_XNDMJWHI();
       init_web();
       init_web();
@@ -12068,7 +12072,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-RD4ZDHWS.js
+  // ../reader/dist/chunk-6TPGBNAN.js
   function PreviewViewport(props) {
     let ctx = useScrollPreviewContext();
     return createComponent(Show, {
@@ -12227,11 +12231,11 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }), _el$;
     })();
   }
-  var _tmpl$21, GRID_GAP, MAX_TILE_WIDTH, OVERSCAN_GROUPS, NATIVE_SCROLL_SETTLE_MS, init_chunk_RD4ZDHWS = __esm({
-    "../reader/dist/chunk-RD4ZDHWS.js"() {
+  var _tmpl$21, GRID_GAP, MAX_TILE_WIDTH, OVERSCAN_GROUPS, NATIVE_SCROLL_SETTLE_MS, init_chunk_6TPGBNAN = __esm({
+    "../reader/dist/chunk-6TPGBNAN.js"() {
       "use strict";
       init_chunk_LQBXDLMW();
-      init_chunk_SC6SYTJP();
+      init_chunk_KVTDVHLJ();
       init_chunk_6KVPUYXZ();
       init_chunk_W7HKTQYI();
       init_chunk_ABQJ4E5U();
@@ -12250,7 +12254,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-F565SPX3.js
+  // ../reader/dist/chunk-6EM47HUN.js
   function DefaultScrollPreview(props) {
     return createComponent(ScrollPreview.Root, mergeProps(props, {
       get children() {
@@ -12337,12 +12341,12 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
   function normalizeOptionalPage(pageNum, totalPages) {
     return pageNum == null ? null : normalizePage(pageNum, totalPages);
   }
-  var _tmpl$30, ScrollPreview, init_chunk_F565SPX3 = __esm({
-    "../reader/dist/chunk-F565SPX3.js"() {
+  var _tmpl$30, ScrollPreview, init_chunk_6EM47HUN = __esm({
+    "../reader/dist/chunk-6EM47HUN.js"() {
       "use strict";
       init_chunk_R253JGHC();
-      init_chunk_JPWPZADS();
-      init_chunk_RD4ZDHWS();
+      init_chunk_REKF26EV();
+      init_chunk_6TPGBNAN();
       init_chunk_PBZTMYEM();
       init_chunk_FRCEUGG2();
       init_chunk_ABQJ4E5U();
@@ -12614,7 +12618,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-66XWYQMC.js
+  // ../reader/dist/chunk-OA2ZFJ2O.js
   function ReadingPreview(props) {
     let texts = useReaderTexts(), cache = untrack(() => props.previewCache), embeddedDisabled = () => props.disabled || props.embeddedDisabled, decodeCache = new PreviewDecodeCache(64 * 1024 * 1024, 160);
     onCleanup(() => decodeCache.dispose());
@@ -12758,17 +12762,17 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     })];
   }
-  var _tmpl$31, _tmpl$213, _tmpl$38, init_chunk_66XWYQMC = __esm({
-    "../reader/dist/chunk-66XWYQMC.js"() {
+  var _tmpl$31, _tmpl$213, _tmpl$38, init_chunk_OA2ZFJ2O = __esm({
+    "../reader/dist/chunk-OA2ZFJ2O.js"() {
       "use strict";
       init_chunk_VVL2PR7U();
-      init_chunk_F565SPX3();
+      init_chunk_6EM47HUN();
       init_chunk_5OWZ2GGT();
       init_chunk_PBZTMYEM();
       init_chunk_FRCEUGG2();
-      init_chunk_VRYO2OYP();
+      init_chunk_NFD6PL3V();
       init_chunk_6JKLIWFA();
-      init_chunk_EB24PZYY();
+      init_chunk_3BJYBSQD();
       init_web();
       init_web();
       init_web();
@@ -13034,6 +13038,9 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
               get fullscreenActive() {
                 return fullscreenActive();
               },
+              get tapEndToExit() {
+                return options.tapEndToExit;
+              },
               initPage,
               get source() {
                 return chapter.source;
@@ -13174,49 +13181,49 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     "../reader/dist/ReadingView.js"() {
       "use strict";
       init_chunk_JM34DFW3();
-      init_chunk_V6K7VNZE();
-      init_chunk_INF2MIH2();
-      init_chunk_66XWYQMC();
+      init_chunk_W4BI3KCT();
+      init_chunk_3VB6WIGD();
+      init_chunk_OA2ZFJ2O();
       init_chunk_VVL2PR7U();
-      init_chunk_F565SPX3();
+      init_chunk_6EM47HUN();
       init_chunk_R253JGHC();
       init_chunk_TFGZUXXP();
       init_chunk_5OWZ2GGT();
-      init_chunk_JPWPZADS();
-      init_chunk_RD4ZDHWS();
+      init_chunk_REKF26EV();
+      init_chunk_6TPGBNAN();
       init_chunk_LQBXDLMW();
-      init_chunk_SC6SYTJP();
+      init_chunk_KVTDVHLJ();
       init_chunk_6KVPUYXZ();
       init_chunk_W7HKTQYI();
       init_chunk_PBZTMYEM();
       init_chunk_FRCEUGG2();
       init_chunk_ABQJ4E5U();
-      init_chunk_WGKBZELD();
+      init_chunk_TESHHK24();
       init_chunk_XB3BJ5BU();
-      init_chunk_BT4D74NF();
+      init_chunk_BCO3Z5VI();
       init_chunk_QXLQXDIQ();
-      init_chunk_7UO33TZV();
-      init_chunk_CO76AQ3L();
+      init_chunk_TLWRFHQU();
+      init_chunk_6MFXPJAU();
       init_chunk_Z3GO5VFH();
-      init_chunk_VRYO2OYP();
+      init_chunk_NFD6PL3V();
       init_chunk_A6WI3YS4();
       init_chunk_6JKLIWFA();
       init_chunk_UVKXFJHK();
       init_chunk_ZRQMHZON();
-      init_chunk_OBZKNPA7();
+      init_chunk_NO43EDWC();
       init_chunk_DMP7P2DM();
       init_chunk_F3VC7OD7();
       init_chunk_V7QAVQKV();
-      init_chunk_VBPKGMKB();
+      init_chunk_EBI6POPU();
       init_chunk_SJF32CSQ();
       init_chunk_FMWISELY();
       init_chunk_VN73FYRK();
       init_chunk_HSVHJ5SK();
       init_chunk_W6BYXZGJ();
-      init_chunk_EB24PZYY();
+      init_chunk_3BJYBSQD();
       init_chunk_EMRZMIBK();
       init_chunk_BOXBSVLI();
-      init_chunk_WR3AMKGI();
+      init_chunk_ITPJN3TZ();
       init_chunk_TRAUK5J2();
       init_chunk_XNDMJWHI();
       init_chunk_PKBMQBKP();
@@ -14376,7 +14383,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     let [helpOpen, setHelpOpen] = createSignal(!1), [licensesOpen, setLicensesOpen] = createSignal(!1);
     return [(() => {
       var _el$27 = _tmpl$113(), _el$28 = _el$27.firstChild, _el$29 = _el$28.nextSibling, _el$30 = _el$29.firstChild, _el$31 = _el$29.nextSibling, _el$32 = _el$31.firstChild, _el$33 = _el$31.nextSibling, _el$34 = _el$33.firstChild, _el$35 = _el$34.nextSibling;
-      return insert(_el$28, "EhPeek"), insert(_el$29, "261227.1303", null), _el$31.$$click = () => setHelpOpen(!0), insert(_el$32, () => activeTexts.help.title), _el$33.$$click = () => setLicensesOpen(!0), insert(_el$34, () => activeTexts.settings.licenses), insert(_el$35, createComponent(Icon2, {
+      return insert(_el$28, "EhPeek"), insert(_el$29, "261227.1616", null), _el$31.$$click = () => setHelpOpen(!0), insert(_el$32, () => activeTexts.help.title), _el$33.$$click = () => setLicensesOpen(!0), insert(_el$34, () => activeTexts.settings.licenses), insert(_el$35, createComponent(Icon2, {
         name: "chevron-right",
         size: "var(--ui-icon-size-sm)"
       })), createRenderEffect(() => _el$27.hidden = !props.active), _el$27;
