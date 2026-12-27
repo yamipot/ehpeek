@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         EhPeek
-// @version      260912.1746
+// @version      261227.1800
 // @description  A full-featured, touch-optimized E-H/ExH viewer. Adapted for desktop, Android, iOS. Features: a built-in reader, zoomable gallery previews, mobile UI adaptation, gesture navigation, reading history, and more.
 // @description:ja  タッチ操作向けの多機能 E-H/ExH ビューア。 デスクトップ、Android、iOS に対応。 内蔵リーダー、ズーム対応のギャラリープレビュー、モバイル向け UI、ジェスチャー操作、閲覧履歴など。
 // @description:zh-CN  针对触屏优化的 E-H/ExH 阅读器。 适配桌面端、安卓、iOS。 功能： 内置阅读器、可缩放画廊预览、移动端 UI 适配、手势导航、阅读历史等。
@@ -1595,7 +1595,7 @@ Object.entries({
     }
   });
 
-  // ../reader/dist/chunk-JXES5MWD.js
+  // ../reader/dist/chunk-3BJYBSQD.js
   function ReaderTextsProvider(props) {
     let texts = untrack(() => props.texts);
     return createComponent(ReaderTextsContext.Provider, {
@@ -1608,8 +1608,8 @@ Object.entries({
   function useReaderTexts() {
     return useContext(ReaderTextsContext);
   }
-  var en_default2, ja_default, zh_CN_default, readerLocales, ReaderTextsContext, init_chunk_JXES5MWD = __esm({
-    "../reader/dist/chunk-JXES5MWD.js"() {
+  var en_default2, ja_default, zh_CN_default, readerLocales, ReaderTextsContext, init_chunk_3BJYBSQD = __esm({
+    "../reader/dist/chunk-3BJYBSQD.js"() {
       "use strict";
       init_web();
       init_solid();
@@ -1668,7 +1668,14 @@ Next page`,
           continueReading: "Continue",
           endPage: "End",
           end: "End of gallery. Tap to exit.",
-          reloadPage: "Reload page"
+          endReached: "Reached the end.",
+          reloadPage: "Reload page",
+          prevChapter: "Prev",
+          nextChapter: "Next",
+          nextChapterPrompt: "Tap to read next chapter",
+          loadingChapter: "Loading chapter...",
+          statusBarAlwaysShow: "Status bar: Always show",
+          statusBarHide: "Status bar: Hide"
         },
         help: {
           title: "Help",
@@ -1753,7 +1760,14 @@ Next page`,
           continueReading: "続きから読む",
           endPage: "終了",
           end: "ギャラリーの最後です。タップして終了します。",
-          reloadPage: "ページを再読み込み"
+          endReached: "最後まで読みました。",
+          reloadPage: "ページを再読み込み",
+          prevChapter: "前の話",
+          nextChapter: "次の話",
+          nextChapterPrompt: "タップして次の話を読む",
+          loadingChapter: "チャプターを読み込み中...",
+          statusBarAlwaysShow: "ステータスバー：常に表示",
+          statusBarHide: "ステータスバー：非表示"
         },
         help: {
           title: "ヘルプ",
@@ -1838,7 +1852,14 @@ Next page`,
           continueReading: "继续",
           endPage: "结束",
           end: "已到画廊末尾。点击退出。",
-          reloadPage: "重新加载页面"
+          endReached: "已到末尾",
+          reloadPage: "重新加载页面",
+          prevChapter: "上一章",
+          nextChapter: "下一章",
+          nextChapterPrompt: "点击进入下一章",
+          loadingChapter: "正在加载章节...",
+          statusBarAlwaysShow: "状态栏：始终显示",
+          statusBarHide: "状态栏：隐藏"
         },
         help: {
           title: "帮助",
@@ -1888,7 +1909,7 @@ Next page`,
   var init_i18n = __esm({
     "../reader/dist/kit/i18n.js"() {
       "use strict";
-      init_chunk_JXES5MWD();
+      init_chunk_3BJYBSQD();
       init_chunk_PKBMQBKP();
     }
   });
@@ -2535,6 +2556,11 @@ Next page`,
           scrollHorizontalScale: persisted(
             "ehpeek:reader:scroll-horizontal-scale",
             "fill"
+          ).preload(),
+          statusBarMode: persisted(
+            "ehpeek:reader:status-bar-mode",
+            "always",
+            enumCodec(["always", "hide"])
           ).preload()
         },
         gallery: {
@@ -3613,7 +3639,7 @@ Next page`,
     }
   });
 
-  // ../reader/dist/chunk-E6UKP7HT.js
+  // ../reader/dist/chunk-XNDMJWHI.js
   function clamp(value, min, max) {
     return max < min ? min : Math.min(max, Math.max(min, value));
   }
@@ -3649,8 +3675,8 @@ Next page`,
     };
     return options.document.addEventListener(options.event, listener), () => options.document.removeEventListener(options.event, listener);
   }
-  var init_chunk_E6UKP7HT = __esm({
-    "../reader/dist/chunk-E6UKP7HT.js"() {
+  var init_chunk_XNDMJWHI = __esm({
+    "../reader/dist/chunk-XNDMJWHI.js"() {
       "use strict";
     }
   });
@@ -3659,7 +3685,7 @@ Next page`,
   var init_helpers = __esm({
     "../reader/dist/kit/helpers.js"() {
       "use strict";
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       init_chunk_PKBMQBKP();
     }
   });
@@ -5059,7 +5085,7 @@ Next page`,
     }
   });
 
-  // ../reader/dist/chunk-4EQKK5DW.js
+  // ../reader/dist/chunk-EAZ4SEGF.js
   function Popover(props) {
     let [local2, rest] = splitProps(props, ["class", "classList", "onOutsidePress", "outsideEvent", "contains"]), panel;
     return onMount(() => {
@@ -5079,10 +5105,10 @@ Next page`,
       }), !1, !1), _el$;
     })();
   }
-  var _tmpl$, init_chunk_4EQKK5DW = __esm({
-    "../reader/dist/chunk-4EQKK5DW.js"() {
+  var _tmpl$, init_chunk_EAZ4SEGF = __esm({
+    "../reader/dist/chunk-EAZ4SEGF.js"() {
       "use strict";
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       init_web();
       init_web();
       init_web();
@@ -5782,45 +5808,98 @@ Next page`,
     }
   });
 
+  // ../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/panel-top.mjs
+  var iconNode27, PanelTop, init_panel_top = __esm({
+    "../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/panel-top.mjs"() {
+      init_web();
+      init_Icon();
+      iconNode27 = [["rect", {
+        width: "18",
+        height: "18",
+        x: "3",
+        y: "3",
+        rx: "2",
+        key: "afitv7"
+      }], ["path", {
+        d: "M3 9h18",
+        key: "1pudct"
+      }]], PanelTop = (props) => createComponent(Icon, mergeProps(props, {
+        iconNode: iconNode27,
+        name: "panel-top"
+      }));
+    }
+  });
+
+  // ../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/panel-top-dashed.mjs
+  var iconNode28, PanelTopDashed, init_panel_top_dashed = __esm({
+    "../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/panel-top-dashed.mjs"() {
+      init_web();
+      init_Icon();
+      iconNode28 = [["rect", {
+        width: "18",
+        height: "18",
+        x: "3",
+        y: "3",
+        rx: "2",
+        key: "afitv7"
+      }], ["path", {
+        d: "M14 9h1",
+        key: "l0svgy"
+      }], ["path", {
+        d: "M19 9h2",
+        key: "te2zfg"
+      }], ["path", {
+        d: "M3 9h2",
+        key: "1h4ldw"
+      }], ["path", {
+        d: "M9 9h1",
+        key: "15jzuz"
+      }]], PanelTopDashed = (props) => createComponent(Icon, mergeProps(props, {
+        iconNode: iconNode28,
+        name: "panel-top-dashed"
+      }));
+    }
+  });
+
   // ../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/pencil.mjs
-  var iconNode27, Pencil, init_pencil = __esm({
+  var iconNode29, Pencil, init_pencil = __esm({
     "../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/pencil.mjs"() {
       init_web();
       init_Icon();
-      iconNode27 = [["path", {
+      iconNode29 = [["path", {
         d: "M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z",
         key: "1a8usu"
       }], ["path", {
         d: "m15 5 4 4",
         key: "1mk7zo"
       }]], Pencil = (props) => createComponent(Icon, mergeProps(props, {
-        iconNode: iconNode27,
+        iconNode: iconNode29,
         name: "pencil"
       }));
     }
   });
 
   // ../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/play.mjs
-  var iconNode28, Play, init_play = __esm({
+  var iconNode30, Play, init_play = __esm({
     "../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/play.mjs"() {
       init_web();
       init_Icon();
-      iconNode28 = [["path", {
+      iconNode30 = [["path", {
         d: "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",
         key: "10ikf1"
       }]], Play = (props) => createComponent(Icon, mergeProps(props, {
-        iconNode: iconNode28,
+        iconNode: iconNode30,
         name: "play"
       }));
     }
   });
 
   // ../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/refresh-cw.mjs
-  var iconNode29, RefreshCw, init_refresh_cw = __esm({
+  var iconNode31, RefreshCw, init_refresh_cw = __esm({
     "../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/refresh-cw.mjs"() {
       init_web();
       init_Icon();
-      iconNode29 = [["path", {
+      iconNode31 = [["path", {
         d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8",
         key: "v9h5vc"
       }], ["path", {
@@ -5833,18 +5912,18 @@ Next page`,
         d: "M8 16H3v5",
         key: "1cv678"
       }]], RefreshCw = (props) => createComponent(Icon, mergeProps(props, {
-        iconNode: iconNode29,
+        iconNode: iconNode31,
         name: "refresh-cw"
       }));
     }
   });
 
   // ../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/rows-3.mjs
-  var iconNode30, Rows3, init_rows_3 = __esm({
+  var iconNode32, Rows3, init_rows_3 = __esm({
     "../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/rows-3.mjs"() {
       init_web();
       init_Icon();
-      iconNode30 = [["rect", {
+      iconNode32 = [["rect", {
         width: "18",
         height: "18",
         x: "3",
@@ -5858,18 +5937,18 @@ Next page`,
         d: "M21 15H3",
         key: "9uk58r"
       }]], Rows3 = (props) => createComponent(Icon, mergeProps(props, {
-        iconNode: iconNode30,
+        iconNode: iconNode32,
         name: "rows-3"
       }));
     }
   });
 
   // ../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/scan-line.mjs
-  var iconNode31, ScanLine, init_scan_line = __esm({
+  var iconNode33, ScanLine, init_scan_line = __esm({
     "../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/scan-line.mjs"() {
       init_web();
       init_Icon();
-      iconNode31 = [["path", {
+      iconNode33 = [["path", {
         d: "M3 7V5a2 2 0 0 1 2-2h2",
         key: "aa7l1z"
       }], ["path", {
@@ -5885,18 +5964,18 @@ Next page`,
         d: "M7 12h10",
         key: "b7w52i"
       }]], ScanLine = (props) => createComponent(Icon, mergeProps(props, {
-        iconNode: iconNode31,
+        iconNode: iconNode33,
         name: "scan-line"
       }));
     }
   });
 
   // ../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/search.mjs
-  var iconNode32, Search, init_search2 = __esm({
+  var iconNode34, Search, init_search2 = __esm({
     "../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/search.mjs"() {
       init_web();
       init_Icon();
-      iconNode32 = [["path", {
+      iconNode34 = [["path", {
         d: "m21 21-4.34-4.34",
         key: "14j7rj"
       }], ["circle", {
@@ -5905,18 +5984,18 @@ Next page`,
         r: "8",
         key: "4ej97u"
       }]], Search = (props) => createComponent(Icon, mergeProps(props, {
-        iconNode: iconNode32,
+        iconNode: iconNode34,
         name: "search"
       }));
     }
   });
 
   // ../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/settings.mjs
-  var iconNode33, Settings, init_settings2 = __esm({
+  var iconNode35, Settings, init_settings2 = __esm({
     "../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/settings.mjs"() {
       init_web();
       init_Icon();
-      iconNode33 = [["path", {
+      iconNode35 = [["path", {
         d: "M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915",
         key: "1i5ecw"
       }], ["circle", {
@@ -5925,18 +6004,18 @@ Next page`,
         r: "3",
         key: "1v7zrd"
       }]], Settings = (props) => createComponent(Icon, mergeProps(props, {
-        iconNode: iconNode33,
+        iconNode: iconNode35,
         name: "settings"
       }));
     }
   });
 
   // ../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/sparkles.mjs
-  var iconNode34, Sparkles, init_sparkles = __esm({
+  var iconNode36, Sparkles, init_sparkles = __esm({
     "../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/sparkles.mjs"() {
       init_web();
       init_Icon();
-      iconNode34 = [["path", {
+      iconNode36 = [["path", {
         d: "M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z",
         key: "1s2grr"
       }], ["path", {
@@ -5951,51 +6030,51 @@ Next page`,
         r: "2",
         key: "6kqj1y"
       }]], Sparkles = (props) => createComponent(Icon, mergeProps(props, {
-        iconNode: iconNode34,
+        iconNode: iconNode36,
         name: "sparkles"
       }));
     }
   });
 
   // ../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/star.mjs
-  var iconNode35, Star, init_star = __esm({
+  var iconNode37, Star, init_star = __esm({
     "../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/star.mjs"() {
       init_web();
       init_Icon();
-      iconNode35 = [["path", {
+      iconNode37 = [["path", {
         d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z",
         key: "r04s7s"
       }]], Star = (props) => createComponent(Icon, mergeProps(props, {
-        iconNode: iconNode35,
+        iconNode: iconNode37,
         name: "star"
       }));
     }
   });
 
   // ../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/x.mjs
-  var iconNode36, X, init_x = __esm({
+  var iconNode38, X, init_x = __esm({
     "../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/x.mjs"() {
       init_web();
       init_Icon();
-      iconNode36 = [["path", {
+      iconNode38 = [["path", {
         d: "M18 6 6 18",
         key: "1bl5f8"
       }], ["path", {
         d: "m6 6 12 12",
         key: "d8bk6v"
       }]], X = (props) => createComponent(Icon, mergeProps(props, {
-        iconNode: iconNode36,
+        iconNode: iconNode38,
         name: "x"
       }));
     }
   });
 
   // ../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/zoom-in.mjs
-  var iconNode37, ZoomIn, init_zoom_in = __esm({
+  var iconNode39, ZoomIn, init_zoom_in = __esm({
     "../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/zoom-in.mjs"() {
       init_web();
       init_Icon();
-      iconNode37 = [["circle", {
+      iconNode39 = [["circle", {
         cx: "11",
         cy: "11",
         r: "8",
@@ -6019,18 +6098,18 @@ Next page`,
         y2: "11",
         key: "durymu"
       }]], ZoomIn = (props) => createComponent(Icon, mergeProps(props, {
-        iconNode: iconNode37,
+        iconNode: iconNode39,
         name: "zoom-in"
       }));
     }
   });
 
   // ../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/zoom-out.mjs
-  var iconNode38, ZoomOut, init_zoom_out = __esm({
+  var iconNode40, ZoomOut, init_zoom_out = __esm({
     "../../node_modules/.pnpm/lucide-solid@1.26.0_solid-js@1.9.14/node_modules/lucide-solid/dist/esm/icons/zoom-out.mjs"() {
       init_web();
       init_Icon();
-      iconNode38 = [["circle", {
+      iconNode40 = [["circle", {
         cx: "11",
         cy: "11",
         r: "8",
@@ -6048,13 +6127,13 @@ Next page`,
         y2: "11",
         key: "durymu"
       }]], ZoomOut = (props) => createComponent(Icon, mergeProps(props, {
-        iconNode: iconNode38,
+        iconNode: iconNode40,
         name: "zoom-out"
       }));
     }
   });
 
-  // ../reader/dist/chunk-UPVG5Y6S.js
+  // ../reader/dist/chunk-HSVHJ5SK.js
   function Icon2(props) {
     let component = createMemo(() => props.name === "panda-peek" ? void 0 : LUCIDE_ICONS[props.name]), filled = createMemo(() => props.filled && FILLABLE_ICONS.has(props.name)), size = createMemo(() => typeof props.size == "number" ? `${props.size}px` : props.size ?? "var(--ui-icon-size-md)");
     return [createComponent(Dynamic, {
@@ -6125,8 +6204,8 @@ Next page`,
       }), _el$;
     })();
   }
-  var _tmpl$3, _tmpl$22, _tmpl$32, LUCIDE_ICONS, FILLABLE_ICONS, PANDA_FILLED_PATHS, PANDA_PATHS, init_chunk_UPVG5Y6S = __esm({
-    "../reader/dist/chunk-UPVG5Y6S.js"() {
+  var _tmpl$3, _tmpl$22, _tmpl$32, LUCIDE_ICONS, FILLABLE_ICONS, PANDA_FILLED_PATHS, PANDA_PATHS, init_chunk_HSVHJ5SK = __esm({
+    "../reader/dist/chunk-HSVHJ5SK.js"() {
       "use strict";
       init_web();
       init_web();
@@ -6160,6 +6239,8 @@ Next page`,
       init_move_horizontal();
       init_move_vertical();
       init_palette();
+      init_panel_top();
+      init_panel_top_dashed();
       init_pencil();
       init_play();
       init_refresh_cw();
@@ -6203,6 +6284,8 @@ Next page`,
         menu: EllipsisVertical,
         page: File,
         palette: Palette,
+        "panel-top": PanelTop,
+        "panel-top-dashed": PanelTopDashed,
         pages: Columns2,
         play: Play,
         refresh: RefreshCw,
@@ -6218,7 +6301,7 @@ Next page`,
     }
   });
 
-  // ../reader/dist/chunk-FLAQB24C.js
+  // ../reader/dist/chunk-LFKHFFKV.js
   function SwipeIndicator(props) {
     let progress = createMemo(() => Math.min(1, Math.max(0, props.state.progress))), hidden = createMemo(() => progress() <= HIDE_PROGRESS), pull = createMemo(() => Math.round(48 * progress())), offset = createMemo(() => props.state.direction === "left" ? 42 - pull() : pull() - 42), iconName = createMemo(() => props.state.blocked ? "close" : props.state.direction === "left" ? "chevron-left" : "chevron-right");
     return (() => {
@@ -6241,10 +6324,10 @@ Next page`,
       }), _el$;
     })();
   }
-  var _tmpl$4, HIDE_PROGRESS, init_chunk_FLAQB24C = __esm({
-    "../reader/dist/chunk-FLAQB24C.js"() {
+  var _tmpl$4, HIDE_PROGRESS, init_chunk_LFKHFFKV = __esm({
+    "../reader/dist/chunk-LFKHFFKV.js"() {
       "use strict";
-      init_chunk_UPVG5Y6S();
+      init_chunk_HSVHJ5SK();
       init_web();
       init_web();
       init_web();
@@ -6263,7 +6346,7 @@ Next page`,
     }
   });
 
-  // ../reader/dist/chunk-M65F42KE.js
+  // ../reader/dist/chunk-VVL2PR7U.js
   function LauncherButton(props) {
     return (() => {
       var _el$ = _tmpl$5();
@@ -6275,10 +6358,10 @@ Next page`,
       }), null), insert(_el$, () => props.label, null), createRenderEffect(() => setAttribute(_el$, "title", props.title)), _el$;
     })();
   }
-  var _tmpl$5, init_chunk_M65F42KE = __esm({
-    "../reader/dist/chunk-M65F42KE.js"() {
+  var _tmpl$5, init_chunk_VVL2PR7U = __esm({
+    "../reader/dist/chunk-VVL2PR7U.js"() {
       "use strict";
-      init_chunk_UPVG5Y6S();
+      init_chunk_HSVHJ5SK();
       init_web();
       init_web();
       init_web();
@@ -6493,10 +6576,11 @@ Next page`,
     }
   });
 
-  // ../reader/dist/chunk-ENSDPUNG.js
-  function createOverlayHost(parent, initialUiScale = "small", texts = readerLocales.en) {
+  // ../reader/dist/chunk-NFD6PL3V.js
+  function createOverlayHost(parent, initialUiScale = "small", texts = readerLocales.en, options) {
+    !document.documentElement.dataset.readerPointer && typeof window.matchMedia == "function" && (document.documentElement.dataset.readerPointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches ? "mouse" : "touch");
     let element = document.createElement("div");
-    element.dataset.ehpeekOverlayHost = "true", parent.append(element), markUiRoot(element);
+    element.dataset.ehpeekOverlayHost = "true", options?.zIndex !== void 0 && (element.style.position = "relative", element.style.zIndex = String(options.zIndex)), parent.append(element), markUiRoot(element);
     let [uiScale, setScale] = createSignal(initialUiScale), fullscreenScale = 1, [fullscreenPixelScale, setFullscreenPixelScale] = createSignal(1), applyScale = () => applyUiScale(uiScale(), element, fullscreenScale), fullscreen = createFullscreenController(element, (factor) => {
       fullscreenScale = factor, setFullscreenPixelScale(factor), applyScale();
     });
@@ -6551,13 +6635,13 @@ Next page`,
       throw new Error("OverlayHostProvider is required for overlay content.");
     return host;
   }
-  var OverlayHostContext, init_chunk_ENSDPUNG = __esm({
-    "../reader/dist/chunk-ENSDPUNG.js"() {
+  var OverlayHostContext, init_chunk_NFD6PL3V = __esm({
+    "../reader/dist/chunk-NFD6PL3V.js"() {
       "use strict";
       init_chunk_A6WI3YS4();
       init_chunk_6JKLIWFA();
       init_chunk_W6BYXZGJ();
-      init_chunk_JXES5MWD();
+      init_chunk_3BJYBSQD();
       init_web();
       init_solid();
       init_web();
@@ -6565,7 +6649,7 @@ Next page`,
     }
   });
 
-  // ../reader/dist/chunk-4Y6MOAXB.js
+  // ../reader/dist/chunk-ZRQMHZON.js
   function Button(props) {
     let [local2, rest] = splitProps(props, ["variant", "class", "classList", "type"]);
     return (() => {
@@ -6605,10 +6689,10 @@ Next page`,
       }), !1, !1), _el$3;
     })();
   }
-  var _tmpl$7, _tmpl$23, BUTTON_VARIANTS, ICON_BUTTON_VARIANTS, ICON_BUTTON_SIZES, init_chunk_4Y6MOAXB = __esm({
-    "../reader/dist/chunk-4Y6MOAXB.js"() {
+  var _tmpl$7, _tmpl$23, BUTTON_VARIANTS, ICON_BUTTON_VARIANTS, ICON_BUTTON_SIZES, init_chunk_ZRQMHZON = __esm({
+    "../reader/dist/chunk-ZRQMHZON.js"() {
       "use strict";
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       init_web();
       init_web();
       init_web();
@@ -6629,7 +6713,7 @@ Next page`,
     }
   });
 
-  // ../reader/dist/chunk-QUSU3A2M.js
+  // ../reader/dist/chunk-6MFXPJAU.js
   function Dialog(props) {
     let texts = useReaderTexts();
     return onMount(() => {
@@ -6674,14 +6758,14 @@ Next page`,
       }
     });
   }
-  var _tmpl$8, DIALOG_WIDTHS, init_chunk_QUSU3A2M = __esm({
-    "../reader/dist/chunk-QUSU3A2M.js"() {
+  var _tmpl$8, DIALOG_WIDTHS, init_chunk_6MFXPJAU = __esm({
+    "../reader/dist/chunk-6MFXPJAU.js"() {
       "use strict";
-      init_chunk_ENSDPUNG();
+      init_chunk_NFD6PL3V();
       init_chunk_6JKLIWFA();
-      init_chunk_4Y6MOAXB();
-      init_chunk_UPVG5Y6S();
-      init_chunk_JXES5MWD();
+      init_chunk_ZRQMHZON();
+      init_chunk_HSVHJ5SK();
+      init_chunk_3BJYBSQD();
       init_web();
       init_web();
       init_web();
@@ -6698,7 +6782,7 @@ Next page`,
     }
   });
 
-  // ../reader/dist/chunk-PV2I4MKV.js
+  // ../reader/dist/chunk-TLWRFHQU.js
   function InteractionHelp(props) {
     let texts = useReaderTexts();
     return createComponent(Dialog, {
@@ -6751,11 +6835,11 @@ Next page`,
       })() : part
     });
   }
-  var _tmpl$9, _tmpl$24, _tmpl$33, _tmpl$42, init_chunk_PV2I4MKV = __esm({
-    "../reader/dist/chunk-PV2I4MKV.js"() {
+  var _tmpl$9, _tmpl$24, _tmpl$33, _tmpl$42, init_chunk_TLWRFHQU = __esm({
+    "../reader/dist/chunk-TLWRFHQU.js"() {
       "use strict";
-      init_chunk_QUSU3A2M();
-      init_chunk_JXES5MWD();
+      init_chunk_6MFXPJAU();
+      init_chunk_3BJYBSQD();
       init_web();
       init_web();
       init_web();
@@ -6764,7 +6848,7 @@ Next page`,
     }
   });
 
-  // ../reader/dist/chunk-NU4SG75H.js
+  // ../reader/dist/chunk-FMWISELY.js
   function PositionBar(props) {
     let pixelScale = useUiPixelScale(), [dragging, setDragging] = createSignal(!1), track, thumb, dragOffset = 0, capturedPointer = null;
     createEffect(() => {
@@ -6850,11 +6934,11 @@ Next page`,
     })();
     return memo(() => horizontal ? renderHorizontal() : renderVertical());
   }
-  var _tmpl$10, _tmpl$25, init_chunk_NU4SG75H = __esm({
-    "../reader/dist/chunk-NU4SG75H.js"() {
+  var _tmpl$10, _tmpl$25, init_chunk_FMWISELY = __esm({
+    "../reader/dist/chunk-FMWISELY.js"() {
       "use strict";
       init_chunk_W6BYXZGJ();
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       init_web();
       init_web();
       init_web();
@@ -6868,11 +6952,11 @@ Next page`,
     }
   });
 
-  // ../reader/dist/chunk-VWKAYSAY.js
-  var theme_default, reader_default, init_chunk_VWKAYSAY = __esm({
-    "../reader/dist/chunk-VWKAYSAY.js"() {
+  // ../reader/dist/chunk-EMRZMIBK.js
+  var theme_default, reader_default, init_chunk_EMRZMIBK = __esm({
+    "../reader/dist/chunk-EMRZMIBK.js"() {
       "use strict";
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       theme_default = `.ehpeek-ui-root,
 .ehpeek-ui-theme {
   --ehpeek-ui-font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
@@ -7491,9 +7575,12 @@ html[data-reader-pointer="mouse"] .ehpeek-launcher-button:hover {
   bottom: calc(var(--ui-control-size-lg) * 2 + var(--ui-font-size-lg) * 2.4 + env(safe-area-inset-bottom, 0px));
   z-index: 2;
   display: flex;
+  align-items: flex-end;
   justify-content: flex-end;
+  gap: var(--ui-space-sm);
   transition: opacity 160ms ease-in-out, transform 160ms ease-in-out, visibility 160ms;
 }
+.ehpeek-reader-floating-chapters,
 .ehpeek-reader-floating-actions { display: flex; flex-direction: column; gap: var(--ui-space-sm); }
 .ehpeek-reader-floating-button {
   width: calc(var(--ui-control-size-lg) * 2) !important;
@@ -7542,8 +7629,24 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-floating-button:enabled:hover {
   white-space: nowrap;
   pointer-events: none;
 }
-.ehpeek-reader-page-number { right: auto; min-width: 0; max-width: calc(100vw - 20px); text-align: left; }
+.ehpeek-reader-page-number {
+  right: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-xs);
+  min-width: 0;
+  max-width: calc(100vw - 20px);
+  text-align: left;
+}
+.ehpeek-reader-chapter-title {
+  overflow: hidden;
+  max-width: min(44vw, 260px);
+  text-overflow: ellipsis;
+}
+.ehpeek-reader-chapter-sep { opacity: 0.65; }
 .ehpeek-reader-fullscreen-status { display: flex; align-items: center; gap: var(--ui-space-sm); }
+.ehpeek-reader-page-number[hidden],
+.ehpeek-reader-fullscreen-status[hidden] { display: none; }
 .ehpeek-reader-tools[data-left-handed="true"] .ehpeek-reader-toolbar {
   left: max(8px, env(safe-area-inset-left, 0px));
   right: auto;
@@ -7551,6 +7654,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-floating-button:enabled:hover {
 .ehpeek-reader-tools[data-left-handed="true"] .ehpeek-reader-floating-toolbar {
   left: max(12px, env(safe-area-inset-left, 0px));
   right: auto;
+  flex-direction: row-reverse;
 }
 .ehpeek-reader-tools[data-left-handed="true"] .ehpeek-reader-toolbar-controls { align-items: flex-start; }
 .ehpeek-reader-tools[data-left-handed="true"] .ehpeek-reader-toolbar-row,
@@ -7797,6 +7901,17 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-download-link:hover { text-deco
   font-weight: 700;
   line-height: 1.3;
   unicode-bidi: plaintext;
+}
+.ehpeek-reader-end-chapter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ui-space-sm);
+}
+.ehpeek-reader-end-chapter-title {
+  font-size: 0.72em;
+  font-weight: 500;
+  opacity: 0.8;
 }
 .ehpeek-reader-placeholder[data-state="error"] {
   flex-direction: column;
@@ -8057,23 +8172,23 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
   var init_Widgets = __esm({
     "../reader/dist/kit/Widgets/index.js"() {
       "use strict";
-      init_chunk_4EQKK5DW();
-      init_chunk_FLAQB24C();
+      init_chunk_EAZ4SEGF();
+      init_chunk_LFKHFFKV();
       init_chunk_M4W444CR();
-      init_chunk_M65F42KE();
+      init_chunk_VVL2PR7U();
       init_chunk_QXLQXDIQ();
-      init_chunk_PV2I4MKV();
-      init_chunk_QUSU3A2M();
-      init_chunk_ENSDPUNG();
+      init_chunk_TLWRFHQU();
+      init_chunk_6MFXPJAU();
+      init_chunk_NFD6PL3V();
       init_chunk_A6WI3YS4();
       init_chunk_6JKLIWFA();
-      init_chunk_4Y6MOAXB();
-      init_chunk_NU4SG75H();
-      init_chunk_UPVG5Y6S();
+      init_chunk_ZRQMHZON();
+      init_chunk_FMWISELY();
+      init_chunk_HSVHJ5SK();
       init_chunk_W6BYXZGJ();
-      init_chunk_JXES5MWD();
-      init_chunk_VWKAYSAY();
-      init_chunk_E6UKP7HT();
+      init_chunk_3BJYBSQD();
+      init_chunk_EMRZMIBK();
+      init_chunk_XNDMJWHI();
       init_chunk_PKBMQBKP();
     }
   });
@@ -8698,7 +8813,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-I2UURCWR.js
+  // ../reader/dist/chunk-Z3GO5VFH.js
   function imageFileExtension(imageUrl) {
     try {
       let extension = decodeURIComponent(new URL(imageUrl).pathname.split("/").pop() ?? "").match(/\.([a-z0-9]{2,5})$/i)?.[1]?.toLowerCase();
@@ -8724,11 +8839,11 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       waiters.push({ bytes, resolve }), drain();
     });
   }
-  var LOADED_IMAGE_INFO_CACHE_LIMIT, CONCURRENT_IMAGE_BYTE_LIMIT, MIN_CONCURRENT_IMAGE_LOADS, ReaderImages, init_chunk_I2UURCWR = __esm({
-    "../reader/dist/chunk-I2UURCWR.js"() {
+  var LOADED_IMAGE_INFO_CACHE_LIMIT, CONCURRENT_IMAGE_BYTE_LIMIT, MIN_CONCURRENT_IMAGE_LOADS, ReaderImages, init_chunk_Z3GO5VFH = __esm({
+    "../reader/dist/chunk-Z3GO5VFH.js"() {
       "use strict";
       init_chunk_UVKXFJHK();
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       LOADED_IMAGE_INFO_CACHE_LIMIT = 160, CONCURRENT_IMAGE_BYTE_LIMIT = 6 * 1024 * 1024, MIN_CONCURRENT_IMAGE_LOADS = 3, ReaderImages = class {
         constructor(source, concurrentLoads) {
           this.source = source, this.controller = new AbortController(), this.loaded = /* @__PURE__ */ new Map(), this.acquireBudget = createImageLoadBudget(
@@ -8774,7 +8889,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-GUZXW3OF.js
+  // ../reader/dist/chunk-VN73FYRK.js
   function doublePagePairStart(pageNum, firstPageSeparate) {
     return firstPageSeparate ? pageNum <= 1 ? 1 : pageNum - pageNum % 2 : pageNum % 2 === 0 ? pageNum - 1 : pageNum;
   }
@@ -8830,14 +8945,14 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     );
     return horizontal ? { height: referenceFrame.height, width: referenceFrame.height / aspectRatio } : { width: referenceFrame.width, height: referenceFrame.width * aspectRatio };
   }
-  var init_chunk_GUZXW3OF = __esm({
-    "../reader/dist/chunk-GUZXW3OF.js"() {
+  var init_chunk_VN73FYRK = __esm({
+    "../reader/dist/chunk-VN73FYRK.js"() {
       "use strict";
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
     }
   });
 
-  // ../reader/dist/chunk-I4HV7TJW.js
+  // ../reader/dist/chunk-3VB6WIGD.js
   function createReaderLoading(options) {
     let texts = useReaderTexts(), controller = new AbortController(), images = new ReaderImages(options.source, options.concurrentLoads), resources = /* @__PURE__ */ new Map(), retained = /* @__PURE__ */ new Map(), renderSize = options.renderWindowSize ?? 10, preloadSize = options.preloadWindowSize ?? 10, cacheLimit = Math.max(0, Math.floor(options.decodedImageCacheLimit ?? 24)), disposed = !1, direction = 1, directionEdge = options.requestedPage(), stopped = () => disposed || options.closing(), isContent = (page2) => page2 >= 1 && (!options.source.totalPages || page2 <= options.source.totalPages), windowPages = createMemo(() => pageWindowNumbers(options.requestedPage(), renderSize)), entry = (page2) => {
       let resource = resources.get(page2);
@@ -9025,13 +9140,13 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     } catch {
     }
   }
-  var _tmpl$12, init_chunk_I4HV7TJW = __esm({
-    "../reader/dist/chunk-I4HV7TJW.js"() {
+  var _tmpl$12, init_chunk_3VB6WIGD = __esm({
+    "../reader/dist/chunk-3VB6WIGD.js"() {
       "use strict";
-      init_chunk_I2UURCWR();
-      init_chunk_GUZXW3OF();
-      init_chunk_JXES5MWD();
-      init_chunk_E6UKP7HT();
+      init_chunk_Z3GO5VFH();
+      init_chunk_VN73FYRK();
+      init_chunk_3BJYBSQD();
+      init_chunk_XNDMJWHI();
       init_web();
       init_web();
       init_web();
@@ -9111,39 +9226,58 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-WWFOV7YA.js
-  function createReaderSettings(initial = {}, callbacks = {}) {
-    return {
-      portraitControls: createOrientationSettings(initial.portraitControls, callbacks.portraitControls),
-      landscapeControls: createOrientationSettings(initial.landscapeControls, callbacks.landscapeControls),
-      scrollTtbScale: createSettingItem(
-        initial.scrollTtbScale === void 0 ? "fill" : initial.scrollTtbScale,
-        callbacks.scrollTtbScale
-      ),
-      scrollHorizontalScale: createSettingItem(
-        initial.scrollHorizontalScale === void 0 ? "fill" : initial.scrollHorizontalScale,
-        callbacks.scrollHorizontalScale
-      ),
-      leftHandedControls: createSettingItem(initial.leftHandedControls ?? !1, callbacks.leftHandedControls),
-      previewDirection: createSettingItem(initial.previewDirection ?? "ttb", callbacks.previewDirection),
-      embeddedPreviewDirection: createSettingItem(initial.embeddedPreviewDirection ?? "rtl", callbacks.embeddedPreviewDirection)
+  // ../reader/dist/chunk-XB3BJ5BU.js
+  function createReaderSettings(initial = {}, callbacks = {}, onAnyChange) {
+    let snapshot = () => untrack(
+      () => Object.fromEntries(
+        Object.entries(state2).map(([key, entry]) => [
+          key,
+          isSettingItem(entry) ? entry.value() : readSettingGroup(entry)
+        ])
+      )
+    ), notify = (key) => {
+      let callback = callbacks[key];
+      if (!(!callback && !onAnyChange))
+        return (value) => {
+          callback?.(value), onAnyChange?.(snapshot());
+        };
+    }, scalars = createSettingGroup(
+      DEFAULT_SCALARS,
+      initial,
+      callbacks,
+      onAnyChange ? () => onAnyChange(snapshot()) : void 0
+    ), state2 = {
+      portraitControls: createOrientationSettings(initial.portraitControls, notify("portraitControls")),
+      landscapeControls: createOrientationSettings(initial.landscapeControls, notify("landscapeControls")),
+      ...scalars
     };
+    return state2;
   }
-  function createOrientationSettings(initial = defaultControls, onChange) {
-    let notify = () => onChange?.(untrack(() => ({
-      navigationMode: settings2.navigationMode.value(),
-      scrollDirection: settings2.scrollDirection.value(),
-      pagedDirection: settings2.pagedDirection.value(),
-      pageLayout: settings2.pageLayout.value(),
-      rightTapAction: settings2.rightTapAction.value()
-    }))), settings2 = {
-      navigationMode: createSettingItem(initial.navigationMode, notify),
-      scrollDirection: createSettingItem(initial.scrollDirection, notify),
-      pagedDirection: createSettingItem(initial.pagedDirection, notify),
-      pageLayout: createSettingItem(initial.pageLayout, notify),
-      rightTapAction: createSettingItem(initial.rightTapAction, notify)
-    };
+  function createOrientationSettings(initial = {}, onChange) {
+    let settings2 = createSettingGroup(
+      DEFAULT_CONTROLS,
+      initial,
+      void 0,
+      onChange ? () => onChange(untrack(() => readSettingGroup(settings2))) : void 0
+    );
     return settings2;
+  }
+  function createSettingGroup(defaults, initial, callbacks, onAnyChange) {
+    let entries = Object.keys(defaults).map((key) => {
+      let raw = initial[key], start2 = raw === void 0 ? defaults[key] : raw, perKey = callbacks?.[key];
+      return [key, createSettingItem(start2, perKey || onAnyChange ? (value) => {
+        perKey?.(value), onAnyChange?.();
+      } : void 0)];
+    });
+    return Object.fromEntries(entries);
+  }
+  function readSettingGroup(group) {
+    return Object.fromEntries(
+      Object.entries(group).map(([key, item]) => [key, item.value()])
+    );
+  }
+  function isSettingItem(value) {
+    return typeof value == "object" && value !== null && "value" in value && "set" in value;
   }
   function createSettingItem(initial, onChange) {
     let [value, setValue] = createSignal(initial);
@@ -9160,16 +9294,23 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
   function normalizeReaderScrollSizeScale(scale) {
     return Number.isFinite(scale) ? Math.min(100, Math.max(1e-3, scale)) : 1;
   }
-  var defaultControls, init_chunk_WWFOV7YA = __esm({
-    "../reader/dist/chunk-WWFOV7YA.js"() {
+  var DEFAULT_CONTROLS, DEFAULT_SCALARS, init_chunk_XB3BJ5BU = __esm({
+    "../reader/dist/chunk-XB3BJ5BU.js"() {
       "use strict";
       init_solid();
-      defaultControls = {
+      DEFAULT_CONTROLS = {
         navigationMode: "scroll",
         scrollDirection: "ttb",
         pagedDirection: "rtl",
         pageLayout: "single",
         rightTapAction: "previous"
+      }, DEFAULT_SCALARS = {
+        scrollTtbScale: "fill",
+        scrollHorizontalScale: "fill",
+        leftHandedControls: !1,
+        statusBarMode: "always",
+        previewDirection: "ttb",
+        embeddedPreviewDirection: "rtl"
       };
     }
   });
@@ -9198,7 +9339,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-CK6USHZG.js
+  // ../reader/dist/chunk-TESHHK24.js
   function createReaderScrollScale(options) {
     let [ttb, setTtb] = createSignal(untrack(options.settings.scrollTtbScale.value)), [horizontal, setHorizontal] = createSignal(untrack(options.settings.scrollHorizontalScale.value)), [adjusting, setAdjusting] = createSignal(!1), value = () => options.direction() === "ttb" ? ttb() : horizontal(), setValue = (next) => options.direction() === "ttb" ? setTtb(next) : setHorizontal(next), adjustmentStart = untrack(value);
     createEffect(on(options.settings.scrollTtbScale.value, setTtb)), createEffect(on(options.settings.scrollHorizontalScale.value, setHorizontal));
@@ -9342,13 +9483,13 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     });
   }
-  var _tmpl$13, _tmpl$26, _tmpl$34, MIN_SCALE_PERCENT, MAX_SCALE_PERCENT, init_chunk_CK6USHZG = __esm({
-    "../reader/dist/chunk-CK6USHZG.js"() {
+  var _tmpl$13, _tmpl$26, _tmpl$34, MIN_SCALE_PERCENT, MAX_SCALE_PERCENT, init_chunk_TESHHK24 = __esm({
+    "../reader/dist/chunk-TESHHK24.js"() {
       "use strict";
-      init_chunk_WWFOV7YA();
-      init_chunk_4Y6MOAXB();
-      init_chunk_GUZXW3OF();
-      init_chunk_JXES5MWD();
+      init_chunk_XB3BJ5BU();
+      init_chunk_ZRQMHZON();
+      init_chunk_VN73FYRK();
+      init_chunk_3BJYBSQD();
       init_chunk_TRAUK5J2();
       init_web();
       init_web();
@@ -9365,7 +9506,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-7DN2G2IN.js
+  // ../reader/dist/chunk-BCO3Z5VI.js
   function ReaderToolbar(props) {
     let ctx = useReaderContext(), controls = () => getReaderControls(ctx), settings2 = () => ctx.settings[`${ctx.orientation()}Controls`], progress = () => ({
       pageNum: ctx.position.page(),
@@ -9388,7 +9529,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }), openOriginal = () => {
       let page2 = ctx.loading.page(ctx.position.page())?.page;
       page2 && ctx.customization.onOpenOriginalPage?.(page2.url, ctx.position.page());
-    }, texts = useReaderTexts(), leftHandedControls = () => ctx.settings.leftHandedControls.value(), [helpOpen, setHelpOpen] = createSignal(!1), [moreOpen, setMoreOpen] = createSignal(!1), [controlChange, setControlChange] = createSignal(null), [fullscreenToolbarTop, setFullscreenToolbarTop] = createSignal(), pageNumber, fullscreenStatus, controlChangeTimer = null, fullscreenTime = createFullscreenTime(() => props.fullscreenActive), showControlChange = (message) => {
+    }, texts = useReaderTexts(), leftHandedControls = () => ctx.settings.leftHandedControls.value(), statusBarMode = () => ctx.settings.statusBarMode.value(), statusVisible = () => props.open || statusBarMode() === "always", [helpOpen, setHelpOpen] = createSignal(!1), [moreOpen, setMoreOpen] = createSignal(!1), [controlChange, setControlChange] = createSignal(null), [fullscreenToolbarTop, setFullscreenToolbarTop] = createSignal(), pageNumber, fullscreenStatus, controlChangeTimer = null, fullscreenTime = createFullscreenTime(() => props.fullscreenActive), showControlChange = (message) => {
       controlChangeTimer !== null && window.clearTimeout(controlChangeTimer), setControlChange(message), controlChangeTimer = window.setTimeout(() => {
         setControlChange(null), controlChangeTimer = null;
       }, 1200);
@@ -9405,29 +9546,75 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         setFullscreenToolbarTop(`${Math.ceil(Math.max(statusBottom, pageNumberBottom) + 8)}px`);
       }, observer = new ResizeObserver(updateFullscreenToolbarTop);
       observer.observe(pageNumber), window.addEventListener("resize", updateFullscreenToolbarTop), createEffect(() => {
-        props.fullscreenActive ? queueMicrotask(updateFullscreenToolbarTop) : updateFullscreenToolbarTop();
+        props.fullscreenActive && statusVisible() ? queueMicrotask(updateFullscreenToolbarTop) : updateFullscreenToolbarTop();
       }), onCleanup(() => {
         observer.disconnect(), window.removeEventListener("resize", updateFullscreenToolbarTop);
       });
     }), createEffect(() => {
       props.open || setMoreOpen(!1);
     }), (() => {
-      var _el$ = _tmpl$35(), _el$2 = _el$.firstChild, _el$3 = _el$2.firstChild, _el$4 = _el$2.nextSibling, _el$5 = _el$4.firstChild, _el$6 = _el$5.firstChild, _el$8 = _el$4.nextSibling, _el$1 = _el$8.nextSibling;
-      addEventListener(_el$2, "wheel", stopEvent), addEventListener(_el$2, "pointerdown", stopEvent, !0), addEventListener(_el$2, "click", stopEvent, !0), insert(_el$3, createComponent(Button, {
-        class: READER_FLOATING_ICON_ACTION_CLASS,
-        get "aria-label"() {
-          return texts.gallery.scrollPreview;
+      var _el$ = _tmpl$35(), _el$2 = _el$.firstChild, _el$3 = _el$2.firstChild, _el$4 = _el$2.nextSibling, _el$5 = _el$4.firstChild, _el$6 = _el$5.firstChild, _el$8 = _el$4.nextSibling, _el$9 = _el$8.firstChild, _el$10 = _el$8.nextSibling;
+      addEventListener(_el$2, "wheel", stopEvent), addEventListener(_el$2, "pointerdown", stopEvent, !0), addEventListener(_el$2, "click", stopEvent, !0), insert(_el$2, createComponent(Show, {
+        get when() {
+          return ctx.chapter;
         },
-        get title() {
-          return texts.gallery.scrollPreview;
-        },
-        onClick: () => ctx.openPreview(),
-        get children() {
-          return createComponent(Icon2, {
-            name: "grid",
-            size: READER_ICON_SIZE
-          });
+        children: (chapter) => {
+          let info = () => chapter().info(), loading = () => chapter().loading(), prevLabel = () => info().prevTitle ? `${texts.reader.prevChapter}: ${info().prevTitle}` : texts.reader.prevChapter, nextLabel = () => info().nextTitle ? `${texts.reader.nextChapter}: ${info().nextTitle}` : texts.reader.nextChapter;
+          return (() => {
+            var _el$11 = _tmpl$43();
+            return insert(_el$11, createComponent(Button, {
+              class: READER_FLOATING_ICON_ACTION_CLASS,
+              get disabled() {
+                return ctx.disabled() || !info().hasPrev || loading() !== null;
+              },
+              get "aria-label"() {
+                return prevLabel();
+              },
+              get title() {
+                return prevLabel();
+              },
+              onClick: () => chapter().goPrev(),
+              get children() {
+                return texts.reader.prevChapter;
+              }
+            }), null), insert(_el$11, createComponent(Button, {
+              class: READER_FLOATING_ICON_ACTION_CLASS,
+              get disabled() {
+                return ctx.disabled() || !info().hasNext || loading() !== null;
+              },
+              get "aria-label"() {
+                return nextLabel();
+              },
+              get title() {
+                return nextLabel();
+              },
+              onClick: () => chapter().goNext(),
+              get children() {
+                return texts.reader.nextChapter;
+              }
+            }), null), _el$11;
+          })();
         }
+      }), _el$3), insert(_el$3, createComponent(Show, {
+        get when() {
+          return ctx.openPreview;
+        },
+        children: (openPreview) => createComponent(Button, {
+          class: READER_FLOATING_ICON_ACTION_CLASS,
+          get "aria-label"() {
+            return texts.gallery.scrollPreview;
+          },
+          get title() {
+            return texts.gallery.scrollPreview;
+          },
+          onClick: () => openPreview()(),
+          get children() {
+            return createComponent(Icon2, {
+              name: "grid",
+              size: READER_ICON_SIZE
+            });
+          }
+        })
       }), null), insert(_el$3, createComponent(Button, {
         class: READER_FLOATING_ICON_ACTION_CLASS,
         disabled: !FULLSCREEN_SUPPORTED,
@@ -9623,28 +9810,59 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
                 size: READER_ICON_SIZE
               });
             }
+          }), null), insert(_el$7, createComponent(Button, {
+            class: READER_TOOLBAR_BUTTON_CLASS,
+            get "aria-pressed"() {
+              return statusBarMode() === "always";
+            },
+            get "aria-label"() {
+              return memo(() => statusBarMode() === "always")() ? texts.reader.statusBarAlwaysShow : texts.reader.statusBarHide;
+            },
+            get title() {
+              return memo(() => statusBarMode() === "always")() ? texts.reader.statusBarAlwaysShow : texts.reader.statusBarHide;
+            },
+            onClick: () => {
+              let next = statusBarMode() === "always" ? "hide" : "always";
+              ctx.settings.statusBarMode.set(next), showControlChange(next === "always" ? texts.reader.statusBarAlwaysShow : texts.reader.statusBarHide);
+            },
+            get children() {
+              return createComponent(Icon2, {
+                get name() {
+                  return statusBarMode() === "always" ? "panel-top" : "panel-top-dashed";
+                },
+                size: READER_ICON_SIZE
+              });
+            }
           }), null), _el$7;
         }
       }), null);
       var _ref$ = pageNumber;
-      return typeof _ref$ == "function" ? use(_ref$, _el$8) : pageNumber = _el$8, insert(_el$8, () => pageNumberText(texts, progress().pageNum, progress().totalPages, controls().navigationMode, controls().pageLayout, controls().firstPageSeparate)), insert(_el$, createComponent(Show, {
+      return typeof _ref$ == "function" ? use(_ref$, _el$8) : pageNumber = _el$8, insert(_el$8, createComponent(Show, {
+        get when() {
+          return ctx.chapter?.info().title?.trim();
+        },
+        children: (title) => [(() => {
+          var _el$12 = _tmpl$52();
+          return insert(_el$12, title), _el$12;
+        })(), _tmpl$62()]
+      }), _el$9), insert(_el$9, () => pageNumberText(texts, progress().pageNum, progress().totalPages, controls().navigationMode, controls().pageLayout, controls().firstPageSeparate)), insert(_el$, createComponent(Show, {
         get when() {
           return props.fullscreenActive;
         },
         get children() {
-          var _el$9 = _tmpl$27(), _el$0 = _el$9.firstChild, _ref$2 = fullscreenStatus;
-          return typeof _ref$2 == "function" ? use(_ref$2, _el$9) : fullscreenStatus = _el$9, insert(_el$0, fullscreenTime), _el$9;
+          var _el$0 = _tmpl$27(), _el$1 = _el$0.firstChild, _ref$2 = fullscreenStatus;
+          return typeof _ref$2 == "function" ? use(_ref$2, _el$0) : fullscreenStatus = _el$0, insert(_el$1, fullscreenTime), createRenderEffect(() => _el$0.hidden = !statusVisible()), _el$0;
         }
-      }), _el$1), insert(_el$, createComponent(Show, {
+      }), _el$10), insert(_el$, createComponent(Show, {
         get when() {
-          return controlChange();
+          return memo(() => !!ctx.chapter?.loading())() ? texts.reader.loadingChapter : controlChange();
         },
         keyed: !0,
         children: (message) => (() => {
-          var _el$10 = _tmpl$43();
-          return insert(_el$10, message), _el$10;
+          var _el$14 = _tmpl$72();
+          return insert(_el$14, message), _el$14;
         })()
-      }), _el$1), addEventListener(_el$1, "wheel", stopEvent), addEventListener(_el$1, "pointerdown", stopEvent, !0), addEventListener(_el$1, "click", stopEvent, !0), insert(_el$1, createComponent(ProgressBar, {
+      }), _el$10), addEventListener(_el$10, "wheel", stopEvent), addEventListener(_el$10, "pointerdown", stopEvent, !0), addEventListener(_el$10, "click", stopEvent, !0), insert(_el$10, createComponent(ProgressBar, {
         class: "ehpeek-reader-progress-input",
         get direction() {
           return controls().direction === "rtl" ? "rtl" : "ltr";
@@ -9683,8 +9901,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           });
         }
       }), null), createRenderEffect((_p$) => {
-        var _v$ = leftHandedControls(), _v$2 = String(props.open), _v$3 = fullscreenToolbarTop(), _v$4 = !props.open, _v$5 = controls().navigationMode === "scroll" && !props.open && !props.fullscreenActive, _v$6 = String(props.open);
-        return _v$ !== _p$.e && setAttribute(_el$, "data-left-handed", _p$.e = _v$), _v$2 !== _p$.t && setAttribute(_el$2, "data-open", _p$.t = _v$2), _v$3 !== _p$.a && setStyleProperty(_el$4, "top", _p$.a = _v$3), _v$4 !== _p$.o && (_el$5.hidden = _p$.o = _v$4), _v$5 !== _p$.i && (_el$8.hidden = _p$.i = _v$5), _v$6 !== _p$.n && setAttribute(_el$1, "data-open", _p$.n = _v$6), _p$;
+        var _v$ = leftHandedControls(), _v$2 = String(props.open), _v$3 = fullscreenToolbarTop(), _v$4 = !props.open, _v$5 = !statusVisible(), _v$6 = String(props.open);
+        return _v$ !== _p$.e && setAttribute(_el$, "data-left-handed", _p$.e = _v$), _v$2 !== _p$.t && setAttribute(_el$2, "data-open", _p$.t = _v$2), _v$3 !== _p$.a && setStyleProperty(_el$4, "top", _p$.a = _v$3), _v$4 !== _p$.o && (_el$5.hidden = _p$.o = _v$4), _v$5 !== _p$.i && (_el$8.hidden = _p$.i = _v$5), _v$6 !== _p$.n && setAttribute(_el$10, "data-open", _p$.n = _v$6), _p$;
       }, {
         e: void 0,
         t: void 0,
@@ -9735,14 +9953,14 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           variant: "reader",
           width: "lg",
           get children() {
-            var _el$11 = _tmpl$52(), _el$12 = _el$11.firstChild, _el$13 = _el$12.firstChild, _el$14 = _el$13.nextSibling, _el$15 = _el$14.nextSibling, _el$16 = _el$15.firstChild, _el$17 = _el$16.firstChild;
-            return insert(_el$11, createComponent(For, {
+            var _el$15 = _tmpl$82(), _el$16 = _el$15.firstChild, _el$17 = _el$16.firstChild, _el$18 = _el$17.nextSibling, _el$19 = _el$18.nextSibling, _el$20 = _el$19.firstChild, _el$21 = _el$20.firstChild;
+            return insert(_el$15, createComponent(For, {
               get each() {
                 return props.downloadInfos;
               },
               children: (downloadInfo) => (() => {
-                var _el$18 = _tmpl$92();
-                return insert(_el$18, createComponent(Button, {
+                var _el$22 = _tmpl$102();
+                return insert(_el$22, createComponent(Button, {
                   variant: "option",
                   get disabled() {
                     return !props.customization?.download;
@@ -9752,14 +9970,14 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
                   },
                   get children() {
                     return [(() => {
-                      var _el$19 = _tmpl$62();
-                      return insert(_el$19, () => `${texts.reader.downloadDisplayedImage} · ${downloadInfo.pageNum}`), _el$19;
+                      var _el$23 = _tmpl$92();
+                      return insert(_el$23, () => `${texts.reader.downloadDisplayedImage} · ${downloadInfo.pageNum}`), _el$23;
                     })(), (() => {
-                      var _el$20 = _tmpl$72();
-                      return insert(_el$20, () => downloadInfo.currentFileName), _el$20;
+                      var _el$24 = _tmpl$0();
+                      return insert(_el$24, () => downloadInfo.currentFileName), _el$24;
                     })()];
                   }
-                }), null), insert(_el$18, createComponent(Button, {
+                }), null), insert(_el$22, createComponent(Button, {
                   variant: "option",
                   get disabled() {
                     return !downloadInfo.originalImageUrl || !props.customization?.download;
@@ -9769,35 +9987,35 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
                   },
                   get children() {
                     return [(() => {
-                      var _el$21 = _tmpl$62();
-                      return insert(_el$21, () => `${texts.reader.downloadOriginalImage} · ${downloadInfo.pageNum}`), _el$21;
+                      var _el$25 = _tmpl$92();
+                      return insert(_el$25, () => `${texts.reader.downloadOriginalImage} · ${downloadInfo.pageNum}`), _el$25;
                     })(), (() => {
-                      var _el$22 = _tmpl$82();
-                      return insert(_el$22, (() => {
+                      var _el$26 = _tmpl$1();
+                      return insert(_el$26, (() => {
                         var _c$ = memo(() => !!downloadInfo.originalImageUrl);
                         return () => _c$() ? texts.reader.originalImageSource : texts.reader.originalImageUnavailable;
-                      })()), _el$22;
+                      })()), _el$26;
                     })()];
                   }
-                }), null), _el$18;
+                }), null), _el$22;
               })()
-            }), _el$12), insert(_el$13, () => texts.reader.downloadHelpLabel), insert(_el$14, () => props.customization?.downloadHelp?.()), insert(_el$16, () => texts.reader.openImage, _el$17), insert(_el$15, createComponent(For, {
+            }), _el$16), insert(_el$17, () => texts.reader.downloadHelpLabel), insert(_el$18, () => props.customization?.downloadHelp?.()), insert(_el$20, () => texts.reader.openImage, _el$21), insert(_el$19, createComponent(For, {
               get each() {
                 return props.downloadInfos;
               },
               children: (downloadInfo) => [(() => {
-                var _el$23 = _tmpl$0();
-                return insert(_el$23, () => `${texts.reader.displayedImageShort} ${downloadInfo.pageNum}`), createRenderEffect(() => setAttribute(_el$23, "href", downloadInfo.currentImageUrl)), _el$23;
+                var _el$27 = _tmpl$112();
+                return insert(_el$27, () => `${texts.reader.displayedImageShort} ${downloadInfo.pageNum}`), createRenderEffect(() => setAttribute(_el$27, "href", downloadInfo.currentImageUrl)), _el$27;
               })(), createComponent(Show, {
                 get when() {
                   return downloadInfo.originalImageUrl;
                 },
                 children: (originalImageUrl) => (() => {
-                  var _el$24 = _tmpl$0();
-                  return insert(_el$24, () => `${texts.reader.originalImageShort} ${downloadInfo.pageNum}`), createRenderEffect(() => setAttribute(_el$24, "href", originalImageUrl())), _el$24;
+                  var _el$28 = _tmpl$112();
+                  return insert(_el$28, () => `${texts.reader.originalImageShort} ${downloadInfo.pageNum}`), createRenderEffect(() => setAttribute(_el$28, "href", originalImageUrl())), _el$28;
                 })()
               })]
-            }), null), _el$11;
+            }), null), _el$15;
           }
         });
       }
@@ -9831,18 +10049,18 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     let doublePageEnd = Math.min(totalPages, pageNum + 1);
     return doublePage && doublePageEnd > pageNum ? `${pageNum}–${doublePageEnd} / ${totalPages}` : `${pageNum} / ${totalPages}`;
   }
-  var _tmpl$14, _tmpl$27, _tmpl$35, _tmpl$43, _tmpl$52, _tmpl$62, _tmpl$72, _tmpl$82, _tmpl$92, _tmpl$0, FULLSCREEN_SUPPORTED, READER_TOOLBAR_BUTTON_CLASS, READER_FLOATING_ICON_ACTION_CLASS, READER_ICON_SIZE, TIME_FORMATTER, init_chunk_7DN2G2IN = __esm({
-    "../reader/dist/chunk-7DN2G2IN.js"() {
+  var _tmpl$14, _tmpl$27, _tmpl$35, _tmpl$43, _tmpl$52, _tmpl$62, _tmpl$72, _tmpl$82, _tmpl$92, _tmpl$0, _tmpl$1, _tmpl$102, _tmpl$112, FULLSCREEN_SUPPORTED, READER_TOOLBAR_BUTTON_CLASS, READER_FLOATING_ICON_ACTION_CLASS, READER_ICON_SIZE, TIME_FORMATTER, init_chunk_BCO3Z5VI = __esm({
+    "../reader/dist/chunk-BCO3Z5VI.js"() {
       "use strict";
       init_chunk_QXLQXDIQ();
-      init_chunk_PV2I4MKV();
-      init_chunk_QUSU3A2M();
-      init_chunk_I2UURCWR();
-      init_chunk_4Y6MOAXB();
-      init_chunk_UPVG5Y6S();
-      init_chunk_JXES5MWD();
+      init_chunk_TLWRFHQU();
+      init_chunk_6MFXPJAU();
+      init_chunk_Z3GO5VFH();
+      init_chunk_ZRQMHZON();
+      init_chunk_HSVHJ5SK();
+      init_chunk_3BJYBSQD();
       init_chunk_TRAUK5J2();
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       init_web();
       init_web();
       init_web();
@@ -9854,7 +10072,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_web();
       init_web();
       init_solid();
-      _tmpl$14 = /* @__PURE__ */ template("<div class=ehpeek-reader-toolbar-more>"), _tmpl$27 = /* @__PURE__ */ template("<div class=ehpeek-reader-fullscreen-status role=status><span>"), _tmpl$35 = /* @__PURE__ */ template("<div class=ehpeek-reader-tools><div class=ehpeek-reader-floating-toolbar><div class=ehpeek-reader-floating-actions></div></div><div class=ehpeek-reader-toolbar><div class=ehpeek-reader-toolbar-controls><div class=ehpeek-reader-toolbar-row></div></div></div><div class=ehpeek-reader-page-number></div><div class=ehpeek-reader-progress>"), _tmpl$43 = /* @__PURE__ */ template("<div class=ehpeek-reader-control-notice>"), _tmpl$52 = /* @__PURE__ */ template("<div class=ehpeek-reader-download-options><details class=ehpeek-reader-download-detail><summary class=ehpeek-reader-download-summary></summary><p class=ehpeek-reader-download-help></p><div class=ehpeek-reader-download-links><strong>:"), _tmpl$62 = /* @__PURE__ */ template("<span class=ehpeek-reader-download-title>"), _tmpl$72 = /* @__PURE__ */ template("<span class=ehpeek-reader-download-filename>"), _tmpl$82 = /* @__PURE__ */ template("<span class=ehpeek-reader-download-detail>"), _tmpl$92 = /* @__PURE__ */ template("<div class=ehpeek-reader-download-page>"), _tmpl$0 = /* @__PURE__ */ template('<a class=ehpeek-reader-download-link rel="noopener noreferrer"target=_blank>'), FULLSCREEN_SUPPORTED = typeof document < "u" && (document.fullscreenEnabled || typeof document.documentElement.requestFullscreen == "function" || typeof document.documentElement.webkitRequestFullscreen == "function"), READER_TOOLBAR_BUTTON_CLASS = "ehpeek-reader-toolbar-button", READER_FLOATING_ICON_ACTION_CLASS = "ehpeek-reader-floating-button", READER_ICON_SIZE = "var(--ui-icon-size-md)", TIME_FORMATTER = new Intl.DateTimeFormat(void 0, {
+      _tmpl$14 = /* @__PURE__ */ template("<div class=ehpeek-reader-toolbar-more>"), _tmpl$27 = /* @__PURE__ */ template("<div class=ehpeek-reader-fullscreen-status role=status><span>"), _tmpl$35 = /* @__PURE__ */ template("<div class=ehpeek-reader-tools><div class=ehpeek-reader-floating-toolbar><div class=ehpeek-reader-floating-actions></div></div><div class=ehpeek-reader-toolbar><div class=ehpeek-reader-toolbar-controls><div class=ehpeek-reader-toolbar-row></div></div></div><div class=ehpeek-reader-page-number><span></span></div><div class=ehpeek-reader-progress>"), _tmpl$43 = /* @__PURE__ */ template("<div class=ehpeek-reader-floating-chapters>"), _tmpl$52 = /* @__PURE__ */ template("<span class=ehpeek-reader-chapter-title>"), _tmpl$62 = /* @__PURE__ */ template("<span class=ehpeek-reader-chapter-sep aria-hidden=true>·"), _tmpl$72 = /* @__PURE__ */ template("<div class=ehpeek-reader-control-notice>"), _tmpl$82 = /* @__PURE__ */ template("<div class=ehpeek-reader-download-options><details class=ehpeek-reader-download-detail><summary class=ehpeek-reader-download-summary></summary><p class=ehpeek-reader-download-help></p><div class=ehpeek-reader-download-links><strong>:"), _tmpl$92 = /* @__PURE__ */ template("<span class=ehpeek-reader-download-title>"), _tmpl$0 = /* @__PURE__ */ template("<span class=ehpeek-reader-download-filename>"), _tmpl$1 = /* @__PURE__ */ template("<span class=ehpeek-reader-download-detail>"), _tmpl$102 = /* @__PURE__ */ template("<div class=ehpeek-reader-download-page>"), _tmpl$112 = /* @__PURE__ */ template('<a class=ehpeek-reader-download-link rel="noopener noreferrer"target=_blank>'), FULLSCREEN_SUPPORTED = typeof document < "u" && (document.fullscreenEnabled || typeof document.documentElement.requestFullscreen == "function" || typeof document.documentElement.webkitRequestFullscreen == "function"), READER_TOOLBAR_BUTTON_CLASS = "ehpeek-reader-toolbar-button", READER_FLOATING_ICON_ACTION_CLASS = "ehpeek-reader-floating-button", READER_ICON_SIZE = "var(--ui-icon-size-md)", TIME_FORMATTER = new Intl.DateTimeFormat(void 0, {
         hour: "2-digit",
         minute: "2-digit"
       });
@@ -9862,7 +10080,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-FUW3K55A.js
+  // ../reader/dist/chunk-DMP7P2DM.js
   function createPagesScroller(element) {
     let clampedTop = (scrollTop, bounds) => bounds ? clamp(scrollTop, bounds.min ?? Number.NEGATIVE_INFINITY, bounds.max ?? Number.POSITIVE_INFINITY) : scrollTop;
     return {
@@ -9948,18 +10166,18 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     };
   }
-  var init_chunk_FUW3K55A = __esm({
-    "../reader/dist/chunk-FUW3K55A.js"() {
+  var init_chunk_DMP7P2DM = __esm({
+    "../reader/dist/chunk-DMP7P2DM.js"() {
       "use strict";
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
     }
   });
 
-  // ../reader/dist/chunk-NP6I7EK4.js
-  var SCROLL_ANIMATION_MS, SCROLL_EASING_POWER, ANIMATION_FRAME_MIN_DELTA_MS, ANIMATION_FRAME_MAX_DELTA_MS, SCROLL_FLING_MIN_VELOCITY, SCROLL_FLING_STOP_VELOCITY, SCROLL_FLING_DECAY, VERTICAL_SCROLL_FLING_INITIAL_VELOCITY_FACTOR, ScrollAnimator, ScrollFlingAnimator, init_chunk_NP6I7EK4 = __esm({
-    "../reader/dist/chunk-NP6I7EK4.js"() {
+  // ../reader/dist/chunk-F3VC7OD7.js
+  var SCROLL_ANIMATION_MS, SCROLL_EASING_POWER, ANIMATION_FRAME_MIN_DELTA_MS, ANIMATION_FRAME_MAX_DELTA_MS, SCROLL_FLING_MIN_VELOCITY, SCROLL_FLING_STOP_VELOCITY, SCROLL_FLING_DECAY, VERTICAL_SCROLL_FLING_INITIAL_VELOCITY_FACTOR, ScrollAnimator, ScrollFlingAnimator, init_chunk_F3VC7OD7 = __esm({
+    "../reader/dist/chunk-F3VC7OD7.js"() {
       "use strict";
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       SCROLL_ANIMATION_MS = 180, SCROLL_EASING_POWER = 3, ANIMATION_FRAME_MIN_DELTA_MS = 1, ANIMATION_FRAME_MAX_DELTA_MS = 32, SCROLL_FLING_MIN_VELOCITY = 0.35, SCROLL_FLING_STOP_VELOCITY = 0.02, SCROLL_FLING_DECAY = 45e-4, VERTICAL_SCROLL_FLING_INITIAL_VELOCITY_FACTOR = 1.2, ScrollAnimator = class {
         constructor(axis) {
           this.axis = axis, this.frame = null;
@@ -10038,9 +10256,9 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-MLGDT3ZG.js
+  // ../reader/dist/chunk-EBI6POPU.js
   function ReaderPageView(props) {
-    let ctx = useReaderContext(), texts = useReaderTexts(), resource = () => ctx.loading.page(props.pageNum), kind = () => props.pageNum < 1 ? "blank" : ctx.source.totalPages && props.pageNum === ctx.source.totalPages + 1 ? "end" : ctx.source.totalPages && props.pageNum > ctx.source.totalPages ? "blank" : "page", state2 = () => kind() === "page" ? resource()?.status ?? "idle" : "ready", text = () => kind() === "end" ? texts.reader.end : kind() === "blank" ? "" : String(props.pageNum), image2 = () => resource()?.element, stop = (event) => {
+    let ctx = useReaderContext(), texts = useReaderTexts(), resource = () => ctx.loading.page(props.pageNum), kind = () => props.pageNum < 1 ? "blank" : ctx.source.totalPages && props.pageNum === ctx.source.totalPages + 1 ? "end" : ctx.source.totalPages && props.pageNum > ctx.source.totalPages ? "blank" : "page", chapterLoadingNext = () => kind() === "end" && ctx.chapter?.loading() === "next", hasNextChapter = () => kind() === "end" && !!ctx.chapter?.info().hasNext, nextChapterTitle = () => ctx.chapter?.info().nextTitle?.trim() || null, state2 = () => kind() === "page" ? resource()?.status ?? "idle" : chapterLoadingNext() ? "loading" : "ready", text = () => kind() === "end" ? chapterLoadingNext() ? texts.reader.loadingChapter : hasNextChapter() ? texts.reader.nextChapterPrompt : ctx.tapEndToExit ? texts.reader.end : texts.reader.endReached : kind() === "blank" ? "" : String(props.pageNum), image2 = () => resource()?.element, stop = (event) => {
       event.preventDefault(), event.stopPropagation();
     };
     return [createComponent(Show, {
@@ -10061,7 +10279,18 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
                   return state2() === "loading";
                 },
                 get fallback() {
-                  return text();
+                  return createComponent(Show, {
+                    get when() {
+                      return memo(() => !!hasNextChapter())() && nextChapterTitle();
+                    },
+                    get fallback() {
+                      return text();
+                    },
+                    get children() {
+                      var _el$8 = _tmpl$73(), _el$9 = _el$8.firstChild, _el$0 = _el$9.nextSibling;
+                      return insert(_el$9, text), insert(_el$0, nextChapterTitle), _el$8;
+                    }
+                  });
                 },
                 get children() {
                   var _el$6 = _tmpl$63(), _el$7 = _el$6.firstChild;
@@ -10119,11 +10348,11 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     })];
   }
-  var _tmpl$15, _tmpl$28, _tmpl$36, _tmpl$44, _tmpl$53, _tmpl$63, init_chunk_MLGDT3ZG = __esm({
-    "../reader/dist/chunk-MLGDT3ZG.js"() {
+  var _tmpl$15, _tmpl$28, _tmpl$36, _tmpl$44, _tmpl$53, _tmpl$63, _tmpl$73, init_chunk_EBI6POPU = __esm({
+    "../reader/dist/chunk-EBI6POPU.js"() {
       "use strict";
-      init_chunk_UPVG5Y6S();
-      init_chunk_JXES5MWD();
+      init_chunk_HSVHJ5SK();
+      init_chunk_3BJYBSQD();
       init_chunk_TRAUK5J2();
       init_web();
       init_web();
@@ -10133,12 +10362,12 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_web();
       init_web();
       init_solid();
-      _tmpl$15 = /* @__PURE__ */ template("<span class=ehpeek-reader-page-loading role=status>"), _tmpl$28 = /* @__PURE__ */ template("<button type=button class=ehpeek-reader-page-reload>"), _tmpl$36 = /* @__PURE__ */ template("<div class=ehpeek-reader-page-error>"), _tmpl$44 = /* @__PURE__ */ template("<div class=ehpeek-reader-page-error-detail>"), _tmpl$53 = /* @__PURE__ */ template("<div class=ehpeek-reader-placeholder>"), _tmpl$63 = /* @__PURE__ */ template("<span class=ehpeek-reader-placeholder-loading aria-hidden=true><span class=ehpeek-reader-placeholder-number></span><span class=ehpeek-reader-placeholder-spinner>");
+      _tmpl$15 = /* @__PURE__ */ template("<span class=ehpeek-reader-page-loading role=status>"), _tmpl$28 = /* @__PURE__ */ template("<button type=button class=ehpeek-reader-page-reload>"), _tmpl$36 = /* @__PURE__ */ template("<div class=ehpeek-reader-page-error>"), _tmpl$44 = /* @__PURE__ */ template("<div class=ehpeek-reader-page-error-detail>"), _tmpl$53 = /* @__PURE__ */ template("<div class=ehpeek-reader-placeholder>"), _tmpl$63 = /* @__PURE__ */ template("<span class=ehpeek-reader-placeholder-loading aria-hidden=true><span class=ehpeek-reader-placeholder-number></span><span class=ehpeek-reader-placeholder-spinner>"), _tmpl$73 = /* @__PURE__ */ template("<span class=ehpeek-reader-end-chapter><span></span><span class=ehpeek-reader-end-chapter-title>");
       delegateEvents(["pointerdown", "click"]);
     }
   });
 
-  // ../reader/dist/chunk-F33WVP3N.js
+  // ../reader/dist/chunk-SJF32CSQ.js
   function ReaderPositionBar(props) {
     let ctx = useReaderContext(), [visible, setVisible] = createSignal(!1), [expanded, setExpanded] = createSignal(!1), previous = null, distance = 0, gestureTimer, hideTimer, cancelTimers = () => {
       window.clearTimeout(gestureTimer), window.clearTimeout(hideTimer);
@@ -10191,17 +10420,17 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       visibleValueCount: 1
     });
   }
-  var init_chunk_F33WVP3N = __esm({
-    "../reader/dist/chunk-F33WVP3N.js"() {
+  var init_chunk_SJF32CSQ = __esm({
+    "../reader/dist/chunk-SJF32CSQ.js"() {
       "use strict";
-      init_chunk_NU4SG75H();
+      init_chunk_FMWISELY();
       init_chunk_TRAUK5J2();
       init_web();
       init_solid();
     }
   });
 
-  // ../reader/dist/chunk-W6Q6Q5LD.js
+  // ../reader/dist/chunk-BOXBSVLI.js
   function ZoomOverlay(props) {
     let [transform, setTransform] = createSignal("translate3d(0px, 0px, 0) scale(1)"), element, scale = 1, requestedScale = 1, closeScale = CLOSE_SCALE, minScale = MIN_SCALE, maxScale = MAX_SCALE, offsetX = 0, offsetY = 0, pinchStartScale = 1, pinchStartOffsetX = 0, pinchStartOffsetY = 0, pinchStartCenterX = 0, pinchStartCenterY = 0, dragStartOffsetX = 0, dragStartOffsetY = 0, renderTransform = () => {
       setTransform(`translate3d(${offsetX}px, ${offsetY}px, 0) scale(${scale})`);
@@ -10258,10 +10487,10 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }), _el$;
     })();
   }
-  var _tmpl$16, MIN_SCALE, MAX_SCALE, CLOSE_SCALE, init_chunk_W6Q6Q5LD = __esm({
-    "../reader/dist/chunk-W6Q6Q5LD.js"() {
+  var _tmpl$16, MIN_SCALE, MAX_SCALE, CLOSE_SCALE, init_chunk_BOXBSVLI = __esm({
+    "../reader/dist/chunk-BOXBSVLI.js"() {
       "use strict";
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       init_web();
       init_web();
       init_web();
@@ -10272,7 +10501,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-WH3QJFUT.js
+  // ../reader/dist/chunk-ITPJN3TZ.js
   function suppressTrailingClick() {
     let swallow = (event) => {
       event.stopPropagation(), event.preventDefault(), window.removeEventListener("click", swallow, !0);
@@ -10304,10 +10533,10 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         info.clientY - lastZoomTap.clientY
       ) <= ZOOM_DOUBLE_TAP_DISTANCE;
       return lastZoomTap = doubleTap ? null : { clientX: info.clientX, clientY: info.clientY, time: now }, doubleTap;
-    }, isPageReloadButtonTarget = (event) => event.target instanceof Element && event.target.closest(".ehpeek-reader-page-reload") !== null, shouldStartDrag = (event) => zoomImage() !== null || pagedMode() || event.pointerType === "mouse", isPreviewSwipe = (info) => pagedMode() ? controls().direction === "ttb" ? Math.abs(info.dx) >= PAGED_PREVIEW_SWIPE_THRESHOLD && Math.abs(info.dy) <= PAGED_PREVIEW_SWIPE_AXIS_LIMIT : info.dy >= PAGED_PREVIEW_SWIPE_THRESHOLD && Math.abs(info.dx) <= PAGED_PREVIEW_SWIPE_AXIS_LIMIT : !1, runSingleTap = (info, event) => {
+    }, isPageReloadButtonTarget = (event) => event.target instanceof Element && event.target.closest(".ehpeek-reader-page-reload") !== null, shouldStartDrag = (event) => zoomImage() !== null || pagedMode() || event.pointerType === "mouse", isPreviewSwipe = (info) => !pagedMode() || !ctx.openPreview ? !1 : controls().direction === "ttb" ? Math.abs(info.dx) >= PAGED_PREVIEW_SWIPE_THRESHOLD && Math.abs(info.dy) <= PAGED_PREVIEW_SWIPE_AXIS_LIMIT : info.dy >= PAGED_PREVIEW_SWIPE_THRESHOLD && Math.abs(info.dx) <= PAGED_PREVIEW_SWIPE_AXIS_LIMIT, runSingleTap = (info, event) => {
       if (zoomImage() !== null)
         event.preventDefault();
-      else if (viewport.isHitEndPage(info))
+      else if (viewport.isHitEndPage(info) && (ctx.tapEndToExit || ctx.chapter?.info().hasNext))
         suppressTrailingClick(), ctx.finish();
       else {
         let zone = viewport.viewportXRatio(info.clientX);
@@ -10352,7 +10581,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         if (zoomImage() === null) {
           if (viewport.cancelDrag(), isPreviewSwipe(info)) {
             viewport.moveToPage(ctx.position.page()).then((completed) => {
-              completed && ctx.openPreview();
+              completed && ctx.openPreview?.();
             });
             return;
           }
@@ -10420,25 +10649,25 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       });
     }), { pointer, wheel };
   }
-  var PAGED_SWIPE_THRESHOLD, PAGED_PREVIEW_SWIPE_THRESHOLD, PAGED_PREVIEW_SWIPE_AXIS_LIMIT, MOUSE_HOLD_ZOOM_MS, ZOOM_DOUBLE_TAP_MS, ZOOM_DOUBLE_TAP_DISTANCE, ZOOM_DOUBLE_TAP_SCALE, TAP_CANCEL_DISTANCE, GHOST_CLICK_WINDOW_MS, init_chunk_WH3QJFUT = __esm({
-    "../reader/dist/chunk-WH3QJFUT.js"() {
+  var PAGED_SWIPE_THRESHOLD, PAGED_PREVIEW_SWIPE_THRESHOLD, PAGED_PREVIEW_SWIPE_AXIS_LIMIT, MOUSE_HOLD_ZOOM_MS, ZOOM_DOUBLE_TAP_MS, ZOOM_DOUBLE_TAP_DISTANCE, ZOOM_DOUBLE_TAP_SCALE, TAP_CANCEL_DISTANCE, GHOST_CLICK_WINDOW_MS, init_chunk_ITPJN3TZ = __esm({
+    "../reader/dist/chunk-ITPJN3TZ.js"() {
       "use strict";
       init_chunk_TRAUK5J2();
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       init_solid();
       PAGED_SWIPE_THRESHOLD = 24, PAGED_PREVIEW_SWIPE_THRESHOLD = 48, PAGED_PREVIEW_SWIPE_AXIS_LIMIT = 32, MOUSE_HOLD_ZOOM_MS = 400, ZOOM_DOUBLE_TAP_MS = 300, ZOOM_DOUBLE_TAP_DISTANCE = 36, ZOOM_DOUBLE_TAP_SCALE = 1.2, TAP_CANCEL_DISTANCE = 8, GHOST_CLICK_WINDOW_MS = 500;
     }
   });
 
-  // ../reader/dist/chunk-IFEJ2BNL.js
+  // ../reader/dist/chunk-FZ45KHUN.js
   function ReaderViewport(props) {
-    let ctx = useReaderContext(), controls = () => getReaderControls(ctx), pageLayout = () => controls().pageLayout === "double" && controls().firstPageSeparate && ctx.position.page() === 1 ? "single" : controls().pageLayout, pagedMode = () => controls().navigationMode === "paged", initPageNum = untrack(() => props.initPage), horizontalAxis = () => controls().direction !== "ttb", [slots, setSlots] = createSignal([]), [revision, setRevision] = createSignal(0), [size, setSize] = createSignal(null), [firstVisiblePage, setFirstVisiblePage] = createSignal(null), [scrollOffset, setScrollOffset] = createSignal(0), [zoomImage, setZoomImage] = createSignal(null), scroller, scrollerApi, gestures, disposed = !1, resizeFrame, scrollFrame, programmaticFrame, programmatic = !1, lastNativeScrollAt = Number.NEGATIVE_INFINITY, syncingRevision = 0, pages = {
+    let ctx = useReaderContext(), initialControls = untrack(() => getReaderControls(ctx)), navigationMode = initialControls.navigationMode, direction = initialControls.direction, configuredPageLayout = initialControls.pageLayout, firstPageSeparate = initialControls.firstPageSeparate, pagedMode = navigationMode === "paged", scrolling = !pagedMode, horizontalAxis = direction !== "ttb", verticalScrolling = scrolling && !horizontalAxis, horizontalScrolling = scrolling && horizontalAxis, scrollAxis = verticalScrolling ? "vertical" : horizontalScrolling ? "horizontal" : null, pageLayout = () => configuredPageLayout === "double" && firstPageSeparate && ctx.position.page() === 1 ? "single" : configuredPageLayout, initPageNum = untrack(() => props.initPage), [slots, setSlots] = createSignal([]), [revision, setRevision] = createSignal(0), [size, setSize] = createSignal(null), [firstVisiblePage, setFirstVisiblePage] = createSignal(null), [scrollOffset, setScrollOffset] = createSignal(0), [zoomImage, setZoomImage] = createSignal(null), scroller, scrollerApi, gestures, disposed = !1, resizeFrame, scrollFrame, programmaticFrame, programmatic = !1, lastNativeScrollAt = Number.NEGATIVE_INFINITY, syncingRevision = 0, pages = {
       items: []
     }, slotFor = (pageNum) => pages.items.find((slot) => slot.pageNum === pageNum), refresh = () => setRevision((value) => value + 1), viewportWidth = () => size()?.width ?? 1, viewportHeight = () => size()?.height ?? 1, scrollTop = () => scrollerApi.scrollTop(), aspectRatio = (pageNum) => {
       let resource = ctx.loading.page(pageNum), width = resource?.element?.naturalWidth || resource?.image?.width, height = resource?.element?.naturalHeight || resource?.image?.height;
       return width && height ? height / width : normalizedAspectRatio(resource?.page?.aspectRatio, FALLBACK_ASPECT_RATIO);
     }, horizontalAnchorOffset = (pageSlots2, anchor2, leadingSpacerWidth) => {
-      let orderedSlots = controls().direction === "rtl" ? pageSlots2.slice().reverse() : pageSlots2, offset = leadingSpacerWidth;
+      let orderedSlots = direction === "rtl" ? pageSlots2.slice().reverse() : pageSlots2, offset = leadingSpacerWidth;
       for (let slot of orderedSlots) {
         let extent = slot.frameWidth + PAGE_SLOT_SPACING;
         if (slot.pageNum === anchor2.pageNum)
@@ -10456,18 +10685,18 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
       return null;
     }, frameSize = (slot, pageAspectRatio = aspectRatio(slot.pageNum)) => {
-      let scrolling = controls().navigationMode === "scroll", reference = scrolling ? ctx.scrollScale.referenceImageSize() : null;
+      let reference = scrolling ? ctx.scrollScale.referenceImageSize() : null;
       return pageFrameSize({
         aspectRatio: pageAspectRatio,
         contentPage: slot.kind === "page",
         viewportWidth: viewportWidth(),
         viewportHeight: viewportHeight(),
-        navigationMode: controls().navigationMode,
+        navigationMode,
         pageLayout: pageLayout(),
         sizeScale: scrolling ? ctx.scrollScale.value() : null,
         reference,
         referenceAspectRatio: reference ? reference.height / reference.width : scrolling ? ctx.loading.page(props.initPage)?.page?.aspectRatio ?? FALLBACK_ASPECT_RATIO : FALLBACK_ASPECT_RATIO,
-        horizontal: scrolling && horizontalAxis()
+        horizontal: horizontalScrolling
       });
     }, applySlotSize = (slot, pageAspectRatio) => {
       let frame = frameSize(slot, pageAspectRatio);
@@ -10486,9 +10715,9 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       frameWidth: 1,
       frameHeight: 1,
       elements: null
-    }, FALLBACK_ASPECT_RATIO).width + PAGE_SLOT_SPACING, horizontalSpacerExtent = 1, horizontalLeadingSpacerWidth = (pageSlots2 = pages.items, extent = horizontalSpacerExtent) => pageSlots2.length === 0 ? 0 : controls().direction === "rtl" ? ctx.source.totalPages ? Math.max(0, ctx.source.totalPages + 1 - pageSlots2[pageSlots2.length - 1].pageNum) * extent : 0 : Math.max(0, pageSlots2[0].pageNum - 1) * extent, renderedHorizontalLeadingSpacerWidth = () => (revision(), horizontalLeadingSpacerWidth()), pageOffset = (pageNum) => {
+    }, FALLBACK_ASPECT_RATIO).width + PAGE_SLOT_SPACING, horizontalSpacerExtent = 1, horizontalLeadingSpacerWidth = (pageSlots2 = pages.items, extent = horizontalSpacerExtent) => pageSlots2.length === 0 ? 0 : direction === "rtl" ? ctx.source.totalPages ? Math.max(0, ctx.source.totalPages + 1 - pageSlots2[pageSlots2.length - 1].pageNum) * extent : 0 : Math.max(0, pageSlots2[0].pageNum - 1) * extent, renderedHorizontalLeadingSpacerWidth = () => (revision(), horizontalLeadingSpacerWidth()), pageOffset = (pageNum) => {
       let elements = slotFor(pageNum)?.elements;
-      return elements ? scrollerApi.slotOffset(elements, controls().navigationMode, controls().direction, pageLayout()) : null;
+      return elements ? scrollerApi.slotOffset(elements, navigationMode, direction, pageLayout()) : null;
     }, verticalScrollBoundsForElements = (firstElements, lastElements) => {
       let bounds = {};
       if (firstElements && (bounds.min = scrollerApi.slotTop(firstElements)), lastElements) {
@@ -10496,13 +10725,13 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         bounds.max = lastElementsTop + lastElementsRect.height - viewportHeight();
       }
       return bounds.min === void 0 && bounds.max === void 0 ? null : (bounds.min !== void 0 && bounds.max !== void 0 && (bounds.max = Math.max(bounds.min, bounds.max)), bounds);
-    }, verticalScrollBounds = () => controls().navigationMode !== "scroll" || horizontalAxis() ? null : verticalScrollBoundsForElements(slotFor(1)?.elements, ctx.source.totalPages ? slotFor(ctx.source.totalPages + 1)?.elements : null), moveToTop = (nextScrollTop) => {
+    }, verticalScrollBounds = () => verticalScrolling ? verticalScrollBoundsForElements(slotFor(1)?.elements, ctx.source.totalPages ? slotFor(ctx.source.totalPages + 1)?.elements : null) : null, moveToTop = (nextScrollTop) => {
       scrollerApi.moveToTop(nextScrollTop, verticalScrollBounds());
     }, horizontalScrollBounds = () => {
-      if (controls().navigationMode !== "scroll" || !horizontalAxis())
+      if (!horizontalScrolling)
         return null;
       let firstElements = slotFor(1)?.elements, endElements = ctx.source.totalPages ? slotFor(ctx.source.totalPages + 1)?.elements : null, bounds = {};
-      return controls().direction === "rtl" ? (firstElements && (bounds.max = scrollerApi.slotLeft(firstElements) + firstElements.node.getBoundingClientRect().width - viewportWidth()), endElements && (bounds.min = scrollerApi.slotLeft(endElements))) : (firstElements && (bounds.min = scrollerApi.slotLeft(firstElements)), endElements && (bounds.max = scrollerApi.slotLeft(endElements) + endElements.node.getBoundingClientRect().width - viewportWidth())), bounds.min !== void 0 && bounds.max !== void 0 && (bounds.max = Math.max(bounds.min, bounds.max)), bounds.min === void 0 && bounds.max === void 0 ? null : bounds;
+      return direction === "rtl" ? (firstElements && (bounds.max = scrollerApi.slotLeft(firstElements) + firstElements.node.getBoundingClientRect().width - viewportWidth()), endElements && (bounds.min = scrollerApi.slotLeft(endElements))) : (firstElements && (bounds.min = scrollerApi.slotLeft(firstElements)), endElements && (bounds.max = scrollerApi.slotLeft(endElements) + endElements.node.getBoundingClientRect().width - viewportWidth())), bounds.min !== void 0 && bounds.max !== void 0 && (bounds.max = Math.max(bounds.min, bounds.max)), bounds.min === void 0 && bounds.max === void 0 ? null : bounds;
     }, moveToLeft = (nextScrollLeft) => {
       let bounds = horizontalScrollBounds();
       scrollerApi.moveToLeft(bounds ? clamp(nextScrollLeft, bounds.min ?? Number.NEGATIVE_INFINITY, bounds.max ?? Number.POSITIVE_INFINITY) : nextScrollLeft);
@@ -10533,12 +10762,12 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
             settleMove = null, resolve(!1);
             return;
           }
-          programmatic = !0, window.cancelAnimationFrame(programmaticFrame ?? 0), horizontalAxis() ? horizontalAnimator.scrollTo(scroller, scrollerApi.scrollLeft() + delta, motion, complete) : pagedMode() ? verticalAnimator.scrollTo(scroller, scrollTop() + delta, motion, complete) : (moveToTop(scrollTop() + delta), complete());
+          programmatic = !0, window.cancelAnimationFrame(programmaticFrame ?? 0), horizontalAxis ? horizontalAnimator.scrollTo(scroller, scrollerApi.scrollLeft() + delta, motion, complete) : pagedMode ? verticalAnimator.scrollTo(scroller, scrollTop() + delta, motion, complete) : (moveToTop(scrollTop() + delta), complete());
         }));
       });
     }, gestureDragging = createPointerGestureElement(() => ctx.disabled() || ctx.scrollScale.adjusting() ? null : scroller ?? null, () => gestures.pointer), centerPageNum = () => {
       for (let slot of pages.items)
-        if (slot.elements && slot.kind !== "blank" && scrollerApi.slotContainsViewportTarget(slot.elements, controls().direction))
+        if (slot.elements && slot.kind !== "blank" && scrollerApi.slotContainsViewportTarget(slot.elements, direction))
           return slot.pageNum;
       return null;
     }, measureFirstVisiblePage = () => {
@@ -10546,7 +10775,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       for (let slot of pages.items) {
         if (!slot.elements || slot.kind !== "page")
           continue;
-        let distance = scrollerApi.slotViewportStartDistance(slot.elements, controls().direction);
+        let distance = scrollerApi.slotViewportStartDistance(slot.elements, direction);
         distance !== null && (!first || distance < first.distance) && (first = {
           distance,
           pageNum: slot.pageNum
@@ -10566,7 +10795,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
         dragStartPosition = null;
       },
       moveDrag(delta) {
-        return dragStartPosition === null ? !1 : (pagedMode() ? horizontalAxis() ? scrollerApi.moveToLeft(dragStartPosition.left - delta.dx) : moveToTop(dragStartPosition.top - delta.dy) : (moveToLeft(dragStartPosition.left - delta.dx), moveToTop(dragStartPosition.top - delta.dy)), !0);
+        return dragStartPosition === null ? !1 : (pagedMode ? horizontalAxis ? scrollerApi.moveToLeft(dragStartPosition.left - delta.dx) : moveToTop(dragStartPosition.top - delta.dy) : (moveToLeft(dragStartPosition.left - delta.dx), moveToTop(dragStartPosition.top - delta.dy)), !0);
       },
       moveToLeft,
       moveToTop,
@@ -10583,7 +10812,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           decay: VERTICAL_FLING_DECAY,
           maxFrameDelta: VERTICAL_FLING_MAX_FRAME_DELTA_MS,
           setScrollPosition: moveToTop,
-          canRun: () => !disposed && controls().navigationMode === "scroll" && !horizontalAxis(),
+          canRun: () => !disposed && verticalScrolling,
           onStop
         });
       },
@@ -10594,7 +10823,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           initialVelocity: -dragVelocityX * HORIZONTAL_FLING_VELOCITY_MULTIPLIER,
           maxVelocity: HORIZONTAL_FLING_MAX_VELOCITY,
           setScrollPosition: moveToLeft,
-          canRun: () => !disposed && controls().navigationMode === "scroll" && horizontalAxis(),
+          canRun: () => !disposed && horizontalScrolling,
           onStop
         });
       },
@@ -10615,16 +10844,16 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       },
       pageNumAtPoint
     }, followScroll = () => {
-      if (setFirstVisiblePage(measureFirstVisiblePage()), ctx.disabled() || ctx.scrollScale.adjusting() || zoomImage() || pagedMode() || programmatic) return;
+      if (setFirstVisiblePage(measureFirstVisiblePage()), ctx.disabled() || ctx.scrollScale.adjusting() || zoomImage() || pagedMode || programmatic) return;
       let page2 = centerPageNum();
       page2 !== null && page2 !== ctx.position.page() && props.onScrollPageChange(page2);
     }, onScroll = () => {
-      !pagedMode() && !ctx.scrollScale.adjusting() && !zoomImage() && (horizontalAxis() ? moveToLeft(scrollerApi.scrollLeft()) : moveToTop(scrollTop())), setScrollOffset(horizontalAxis() ? scrollerApi.scrollLeft() : scrollTop()), !programmatic && (!gestureDragging() && !flingAnimator.running() && (lastNativeScrollAt = performance.now()), initialSeekActive = !1, pagedMode() || props.onScrollActivity(horizontalAxis() ? "horizontal" : "vertical"), !(gestureDragging() || scrollFrame !== void 0) && (scrollFrame = window.requestAnimationFrame(() => untrack(() => {
+      !pagedMode && !ctx.scrollScale.adjusting() && !zoomImage() && (horizontalAxis ? moveToLeft(scrollerApi.scrollLeft()) : moveToTop(scrollTop())), setScrollOffset(horizontalAxis ? scrollerApi.scrollLeft() : scrollTop()), !programmatic && (!gestureDragging() && !flingAnimator.running() && (lastNativeScrollAt = performance.now()), initialSeekActive = !1, pagedMode || props.onScrollActivity(horizontalAxis ? "horizontal" : "vertical"), !(gestureDragging() || scrollFrame !== void 0) && (scrollFrame = window.requestAnimationFrame(() => untrack(() => {
         scrollFrame = void 0, followScroll();
       }))));
-    }, previousMode = "", previousDirection = "", previousPageLayout = "", previousViewportSize = null;
+    }, previousPageLayout = "", previousViewportSize = null;
     createEffect(() => {
-      let windowNumbers = ctx.loading.windowPages(), mode = controls().navigationMode, direction = controls().direction, layout = pageLayout(), viewportSize = size(), verticalScrolling = mode === "scroll" && direction === "ttb", horizontalScrolling = mode === "scroll" && direction !== "ttb", scrollAxis = verticalScrolling ? "vertical" : horizontalScrolling ? "horizontal" : null, retainWindow = scrollAxis !== null && props.retainScrollWindow === scrollAxis, oldTopSpacerHeight = verticalScrolling ? verticalTopSpacerHeight() : 0, oldLeadingSpacerWidth = horizontalScrolling ? horizontalLeadingSpacerWidth() : 0, nextVerticalSpacerExtent = verticalScrolling && (!retainWindow || verticalSpacerExtent === 1) ? verticalDefaultExtent() : verticalSpacerExtent, nextHorizontalSpacerExtent = horizontalScrolling && (!retainWindow || horizontalSpacerExtent === 1) ? horizontalDefaultExtent() : horizontalSpacerExtent, scrollWindowNumbers = mode === "scroll" ? windowNumbers.filter((pageNum) => pageNum >= 1 && (!ctx.source.totalPages || pageNum <= ctx.source.totalPages + 1)) : windowNumbers, numbers = retainWindow ? [.../* @__PURE__ */ new Set([...pages.items.map((slot) => slot.pageNum), ...scrollWindowNumbers])].sort((left, right) => left - right) : scrollWindowNumbers, anchorMoveRevision = moveRevision, windowChanged = pages.items.length !== numbers.length || pages.items.some((slot, index) => slot.pageNum !== numbers[index]), nativeScrollWindowChange = scrollAxis !== null && windowChanged && previousMode === mode && previousDirection === direction && previousPageLayout === layout && previousViewportSize?.width === viewportSize?.width && previousViewportSize?.height === viewportSize?.height, anchor2 = settleMove ? null : scrollerApi.centerAnchor(), oldOffset = anchor2 && nativeScrollWindowChange && horizontalAxis() ? horizontalAnchorOffset(pages.items, anchor2, oldLeadingSpacerWidth) : null, oldLeft = scrollerApi.scrollLeft(), oldVerticalOffset = anchor2 && nativeScrollWindowChange && verticalScrolling ? verticalAnchorOffset(pages.items, anchor2, oldTopSpacerHeight) : null, oldTop = scrollTop(), previous = new Map(pages.items.map((slot) => [slot.pageNum, slot])), previousSizes = pages.items.map((slot) => ({
+      let windowNumbers = ctx.loading.windowPages(), layout = pageLayout(), viewportSize = size(), retainWindow = scrollAxis !== null && props.retainScrollWindow === scrollAxis, oldTopSpacerHeight = verticalScrolling ? verticalTopSpacerHeight() : 0, oldLeadingSpacerWidth = horizontalScrolling ? horizontalLeadingSpacerWidth() : 0, nextVerticalSpacerExtent = verticalScrolling && (!retainWindow || verticalSpacerExtent === 1) ? verticalDefaultExtent() : verticalSpacerExtent, nextHorizontalSpacerExtent = horizontalScrolling && (!retainWindow || horizontalSpacerExtent === 1) ? horizontalDefaultExtent() : horizontalSpacerExtent, scrollWindowNumbers = scrolling ? windowNumbers.filter((pageNum) => pageNum >= 1 && (!ctx.source.totalPages || pageNum <= ctx.source.totalPages + 1)) : windowNumbers, numbers = retainWindow ? [.../* @__PURE__ */ new Set([...pages.items.map((slot) => slot.pageNum), ...scrollWindowNumbers])].sort((left, right) => left - right) : scrollWindowNumbers, anchorMoveRevision = moveRevision, windowChanged = pages.items.length !== numbers.length || pages.items.some((slot, index) => slot.pageNum !== numbers[index]), nativeScrollWindowChange = scrollAxis !== null && windowChanged && previousViewportSize?.width === viewportSize?.width && previousViewportSize?.height === viewportSize?.height, anchor2 = settleMove ? null : scrollerApi.centerAnchor(), oldOffset = anchor2 && nativeScrollWindowChange && horizontalAxis ? horizontalAnchorOffset(pages.items, anchor2, oldLeadingSpacerWidth) : null, oldLeft = scrollerApi.scrollLeft(), oldVerticalOffset = anchor2 && nativeScrollWindowChange && verticalScrolling ? verticalAnchorOffset(pages.items, anchor2, oldTopSpacerHeight) : null, oldTop = scrollTop(), previous = new Map(pages.items.map((slot) => [slot.pageNum, slot])), previousSizes = pages.items.map((slot) => ({
         page: slot.pageNum,
         width: slot.frameWidth,
         height: slot.frameHeight
@@ -10651,12 +10880,12 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       for (let slot of pages.items)
         retainWindow ? slot.frameWidth === 1 && slot.frameHeight === 1 && applySlotSize(slot) : applySlotSize(slot);
       let nextTopSpacerHeight = verticalScrolling ? verticalTopSpacerHeight(pages.items, nextVerticalSpacerExtent) : 0, nextLeadingSpacerWidth = horizontalScrolling ? horizontalLeadingSpacerWidth(pages.items, nextHorizontalSpacerExtent) : 0;
-      if (!(previousMode !== mode || previousDirection !== direction || previousPageLayout !== layout || previousViewportSize?.width !== viewportSize?.width || previousViewportSize?.height !== viewportSize?.height || oldTopSpacerHeight !== nextTopSpacerHeight || oldLeadingSpacerWidth !== nextLeadingSpacerWidth || previousSizes.length !== pages.items.length || pages.items.some((slot, index) => {
+      if (!(previousPageLayout !== layout || previousViewportSize?.width !== viewportSize?.width || previousViewportSize?.height !== viewportSize?.height || oldTopSpacerHeight !== nextTopSpacerHeight || oldLeadingSpacerWidth !== nextLeadingSpacerWidth || previousSizes.length !== pages.items.length || pages.items.some((slot, index) => {
         let old = previousSizes[index];
         return !old || old.page !== slot.pageNum || old.width !== slot.frameWidth || old.height !== slot.frameHeight;
       }))) return;
-      previousMode = mode, previousDirection = direction, previousPageLayout = layout, previousViewportSize = viewportSize, verticalSpacerExtent = nextVerticalSpacerExtent, horizontalSpacerExtent = nextHorizontalSpacerExtent, setSlots(pages.items.slice()), refresh();
-      let nextOffset = anchor2 && nativeScrollWindowChange && horizontalAxis() ? horizontalAnchorOffset(pages.items, anchor2, nextLeadingSpacerWidth) : null, nextVerticalOffset = anchor2 && nativeScrollWindowChange && verticalScrolling ? verticalAnchorOffset(pages.items, anchor2, nextTopSpacerHeight) : null, token = ++syncingRevision, horizontallyReanchored = oldOffset !== null && nextOffset !== null;
+      previousPageLayout = layout, previousViewportSize = viewportSize, verticalSpacerExtent = nextVerticalSpacerExtent, horizontalSpacerExtent = nextHorizontalSpacerExtent, setSlots(pages.items.slice()), refresh();
+      let nextOffset = anchor2 && nativeScrollWindowChange && horizontalAxis ? horizontalAnchorOffset(pages.items, anchor2, nextLeadingSpacerWidth) : null, nextVerticalOffset = anchor2 && nativeScrollWindowChange && verticalScrolling ? verticalAnchorOffset(pages.items, anchor2, nextTopSpacerHeight) : null, token = ++syncingRevision, horizontallyReanchored = oldOffset !== null && nextOffset !== null;
       if (horizontallyReanchored) {
         let nextLeft = oldLeft + nextOffset - oldOffset;
         Math.abs(nextLeft - oldLeft) >= 0.5 && (suppressScrollObservation(), moveToLeft(nextLeft));
@@ -10672,7 +10901,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }), createEffect(() => {
       zoomImage() && (initialSeekActive = !1);
     });
-    let stripStyle = () => (revision(), pagedMode() ? {} : horizontalAxis() ? {
+    let stripStyle = () => (revision(), pagedMode ? {} : horizontalAxis ? {
       height: `${Math.max(viewportHeight(), ...pages.items.map((slot) => slot.frameHeight))}px`,
       width: "max-content"
     } : {
@@ -10723,7 +10952,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       var _el$ = _tmpl$17(), _el$2 = _el$.firstChild, _el$3 = _el$2.firstChild, _el$4 = _el$3.firstChild, _el$5 = _el$4.nextSibling;
       return _el$2.addEventListener("wheel", (event) => gestures.wheel(event)), _el$2.addEventListener("scroll", onScroll), use((element) => {
         scroller = element, scrollerApi = createPagesScroller(element);
-      }, _el$2), insert(_el$3, createComponent(For, {
+      }, _el$2), setAttribute(_el$2, "data-navigation-mode", navigationMode), setAttribute(_el$2, "data-read-direction", direction), insert(_el$3, createComponent(For, {
         get each() {
           return slots();
         },
@@ -10733,27 +10962,25 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
             return revision();
           },
           get visualIndex() {
-            return memo(() => controls().direction === "rtl")() ? slots().length - 1 - slot.index : slot.index;
+            return direction === "rtl" ? slots().length - 1 - slot.index : slot.index;
           },
           get side() {
-            return memo(() => !pagedMode() || pageLayout() !== "double")() ? null : Math.abs(slot.pageNum - ctx.position.page()) % 2 === 0 == (controls().direction === "rtl") ? "right" : "left";
+            return memo(() => !pagedMode || pageLayout() !== "double")() ? null : Math.abs(slot.pageNum - ctx.position.page()) % 2 === 0 == (direction === "rtl") ? "right" : "left";
           }
         })
       }), null), createRenderEffect((_p$) => {
-        var _v$ = controls().navigationMode, _v$2 = controls().direction, _v$3 = pageLayout(), _v$4 = zoomImage() !== null, _v$5 = stripStyle(), _v$6 = `${renderedHorizontalLeadingSpacerWidth()}px`, _v$7 = `${renderedVerticalTopSpacerHeight()}px`;
-        return _v$ !== _p$.e && setAttribute(_el$2, "data-navigation-mode", _p$.e = _v$), _v$2 !== _p$.t && setAttribute(_el$2, "data-read-direction", _p$.t = _v$2), _v$3 !== _p$.a && setAttribute(_el$2, "data-page-layout", _p$.a = _v$3), _v$4 !== _p$.o && setAttribute(_el$2, "data-zoom-active", _p$.o = _v$4), _p$.i = style(_el$3, _v$5, _p$.i), _v$6 !== _p$.n && setStyleProperty(_el$4, "--reader-horizontal-spacer-width", _p$.n = _v$6), _v$7 !== _p$.s && setStyleProperty(_el$5, "--reader-vertical-spacer-height", _p$.s = _v$7), _p$;
+        var _v$ = pageLayout(), _v$2 = zoomImage() !== null, _v$3 = stripStyle(), _v$4 = `${renderedHorizontalLeadingSpacerWidth()}px`, _v$5 = `${renderedVerticalTopSpacerHeight()}px`;
+        return _v$ !== _p$.e && setAttribute(_el$2, "data-page-layout", _p$.e = _v$), _v$2 !== _p$.t && setAttribute(_el$2, "data-zoom-active", _p$.t = _v$2), _p$.a = style(_el$3, _v$3, _p$.a), _v$4 !== _p$.o && setStyleProperty(_el$4, "--reader-horizontal-spacer-width", _p$.o = _v$4), _v$5 !== _p$.i && setStyleProperty(_el$5, "--reader-vertical-spacer-height", _p$.i = _v$5), _p$;
       }, {
         e: void 0,
         t: void 0,
         a: void 0,
         o: void 0,
-        i: void 0,
-        n: void 0,
-        s: void 0
+        i: void 0
       }), _el$;
     })(), createComponent(Show, {
       get when() {
-        return memo(() => !pagedMode() && controls().direction === "ttb")() && (ctx.source.totalPages ?? 0) > 1;
+        return verticalScrolling && (ctx.source.totalPages ?? 0) > 1;
       },
       get children() {
         return createComponent(ReaderPositionBar, {
@@ -10798,8 +11025,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
           return props.slot.pageNum;
         }
       })), createRenderEffect((_p$) => {
-        var _v$8 = props.side, _v$9 = String(props.slot.pageNum), _v$0 = style2();
-        return _v$8 !== _p$.e && setAttribute(_el$6, "data-pair-side", _p$.e = _v$8), _v$9 !== _p$.t && setAttribute(_el$6, "data-ehpeek-page-num", _p$.t = _v$9), _p$.a = style(_el$6, _v$0, _p$.a), _p$;
+        var _v$6 = props.side, _v$7 = String(props.slot.pageNum), _v$8 = style2();
+        return _v$6 !== _p$.e && setAttribute(_el$6, "data-pair-side", _p$.e = _v$6), _v$7 !== _p$.t && setAttribute(_el$6, "data-ehpeek-page-num", _p$.t = _v$7), _p$.a = style(_el$6, _v$8, _p$.a), _p$;
       }, {
         e: void 0,
         t: void 0,
@@ -10807,19 +11034,19 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }), _el$6;
     })();
   }
-  var _tmpl$17, _tmpl$29, PAGE_SLOT_SPACING, FALLBACK_ASPECT_RATIO, HORIZONTAL_FLING_VELOCITY_MULTIPLIER, HORIZONTAL_FLING_MAX_VELOCITY, VERTICAL_FLING_VELOCITY_MULTIPLIER, VERTICAL_FLING_MAX_VELOCITY, VERTICAL_FLING_DECAY, VERTICAL_FLING_MAX_FRAME_DELTA_MS, NATIVE_SCROLL_TAP_GUARD_MS, init_chunk_IFEJ2BNL = __esm({
-    "../reader/dist/chunk-IFEJ2BNL.js"() {
+  var _tmpl$17, _tmpl$29, PAGE_SLOT_SPACING, FALLBACK_ASPECT_RATIO, HORIZONTAL_FLING_VELOCITY_MULTIPLIER, HORIZONTAL_FLING_MAX_VELOCITY, VERTICAL_FLING_VELOCITY_MULTIPLIER, VERTICAL_FLING_MAX_VELOCITY, VERTICAL_FLING_DECAY, VERTICAL_FLING_MAX_FRAME_DELTA_MS, NATIVE_SCROLL_TAP_GUARD_MS, init_chunk_FZ45KHUN = __esm({
+    "../reader/dist/chunk-FZ45KHUN.js"() {
       "use strict";
-      init_chunk_FUW3K55A();
-      init_chunk_NP6I7EK4();
+      init_chunk_DMP7P2DM();
+      init_chunk_F3VC7OD7();
       init_chunk_V7QAVQKV();
-      init_chunk_MLGDT3ZG();
-      init_chunk_F33WVP3N();
-      init_chunk_GUZXW3OF();
-      init_chunk_W6Q6Q5LD();
-      init_chunk_WH3QJFUT();
+      init_chunk_EBI6POPU();
+      init_chunk_SJF32CSQ();
+      init_chunk_VN73FYRK();
+      init_chunk_BOXBSVLI();
+      init_chunk_ITPJN3TZ();
       init_chunk_TRAUK5J2();
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       init_web();
       init_web();
       init_web();
@@ -10834,7 +11061,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-CFKOVVT2.js
+  // ../reader/dist/chunk-PSCYUFSS.js
   function Reader(props) {
     let source = untrack(() => props.source), settings2 = untrack(() => props.settings), [orientation, setOrientation] = createSignal(currentReaderOrientation()), [firstPageSeparate, setFirstPageSeparate] = createSignal(!1), initial = untrack(() => {
       let controls2 = settings2[`${orientation()}Controls`];
@@ -10922,8 +11149,13 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     function close() {
       closing() || refs.viewport()?.closeZoom() || props.onClose() && (cancelTurn(), cancelSeek(), setClosing(!0));
     }
-    let ctx = {
+    function openPreview() {
+      props.onOpenPreview?.(page2());
+    }
+    let tapEndToExit = untrack(() => props.tapEndToExit ?? !0), ctx = {
       source,
+      chapter: untrack(() => props.chapter),
+      tapEndToExit,
       settings: settings2,
       orientation,
       position,
@@ -10934,20 +11166,31 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       refs,
       customization: untrack(() => props.customization) ?? {},
       close,
-      openPreview: () => props.onOpenPreview(page2()),
+      openPreview: untrack(() => props.onOpenPreview) ? openPreview : void 0,
       finish: () => {
-        props.onEnd(), close();
+        if (props.onEnd(), props.chapter?.info().hasNext) {
+          props.chapter.goNext();
+          return;
+        }
+        tapEndToExit && close();
       }
     };
-    return createEffect(() => {
+    createEffect(() => {
       let current = page2(), resource = loading.page(current);
       seeking() || closing() || !notifyIntent() || !resource?.page || lastReported === current || (lastReported = current, untrack(() => {
         publisher.publish(current), props.onProgress(resource.page);
       }));
-    }), createEffect(on(controls, (next, previous) => {
-      previous && next.navigationMode === previous.navigationMode && next.pageLayout === previous.pageLayout && next.direction === previous.direction && next.firstPageSeparate === previous.firstPageSeparate || (cancelTurn(), controls().navigationMode !== "scroll" && scrollScale.apply(), batch(() => {
-        setNotifyIntent(!0), setPage(normalize(page2()));
-      }), refs.viewport()?.moveToPage(page2()));
+    });
+    let viewportKey = createMemo(() => {
+      let current = controls();
+      return `${props.fullscreenActive ? 1 : 0}|${orientation()}|${current.navigationMode}|${current.direction}|${current.pageLayout}|${current.firstPageSeparate ? 1 : 0}`;
+    });
+    return createEffect(on(viewportKey, () => {
+      window.clearTimeout(windowSettleTimer), setScrollWindowMode(null), cancelTurn(), controls().navigationMode !== "scroll" && scrollScale.apply();
+      let nextPage = normalize(page2());
+      nextPage !== page2() && batch(() => {
+        setNotifyIntent(!0), setPage(nextPage);
+      });
     }, {
       defer: !0
     })), createEffect(() => {
@@ -10988,21 +11231,29 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
               }
             })), _el$2;
           }
-        }), null), insert(_el$, createComponent(ReaderViewport, {
-          initPage: initial,
-          get retainScrollWindow() {
-            return scrollWindowMode();
+        }), null), insert(_el$, createComponent(Show, {
+          get when() {
+            return viewportKey();
           },
-          onScrollActivity: (axis) => {
-            setScrollWindowMode(axis), window.clearTimeout(windowSettleTimer), windowSettleTimer = window.setTimeout(() => setScrollWindowMode(null), SCROLL_WINDOW_SETTLE_MS);
-          },
-          onScrollPageChange: (number) => {
-            seeking() || closing() || (turnTarget = null, batch(() => {
-              setNotifyIntent(!0), setPage(number);
-            }));
-          },
-          onToggleToolbar: () => setToolbarOpen((value) => !value),
-          onHideToolbar: () => setToolbarOpen(!1)
+          keyed: !0,
+          children: (_key) => createComponent(ReaderViewport, {
+            get initPage() {
+              return untrack(() => normalize(page2()));
+            },
+            get retainScrollWindow() {
+              return scrollWindowMode();
+            },
+            onScrollActivity: (axis) => {
+              setScrollWindowMode(axis), window.clearTimeout(windowSettleTimer), windowSettleTimer = window.setTimeout(() => setScrollWindowMode(null), SCROLL_WINDOW_SETTLE_MS);
+            },
+            onScrollPageChange: (number) => {
+              seeking() || closing() || (turnTarget = null, batch(() => {
+                setNotifyIntent(!0), setPage(number);
+              }));
+            },
+            onToggleToolbar: () => setToolbarOpen((value) => !value),
+            onHideToolbar: () => setToolbarOpen(!1)
+          })
         }), null), insert(_el$, createComponent(ReaderScrollScaleControls, {}), null), createRenderEffect((_p$) => {
           var _v$ = controls().navigationMode, _v$2 = controls().pageLayout === "double" && firstPageSeparate() && page2() === 1 ? "single" : controls().pageLayout, _v$3 = controls().direction;
           return _v$ !== _p$.e && setAttribute(_el$, "data-navigation-mode", _p$.e = _v$), _v$2 !== _p$.t && setAttribute(_el$, "data-page-layout", _p$.t = _v$2), _v$3 !== _p$.a && setAttribute(_el$, "data-read-direction", _p$.a = _v$3), _p$;
@@ -11014,17 +11265,17 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     });
   }
-  var _tmpl$18, _tmpl$210, SCROLL_WINDOW_SETTLE_MS, init_chunk_CFKOVVT2 = __esm({
-    "../reader/dist/chunk-CFKOVVT2.js"() {
+  var _tmpl$18, _tmpl$210, SCROLL_WINDOW_SETTLE_MS, init_chunk_PSCYUFSS = __esm({
+    "../reader/dist/chunk-PSCYUFSS.js"() {
       "use strict";
-      init_chunk_I4HV7TJW();
+      init_chunk_3VB6WIGD();
       init_chunk_PBZTMYEM();
       init_chunk_FRCEUGG2();
-      init_chunk_CK6USHZG();
-      init_chunk_WWFOV7YA();
-      init_chunk_7DN2G2IN();
-      init_chunk_IFEJ2BNL();
-      init_chunk_GUZXW3OF();
+      init_chunk_TESHHK24();
+      init_chunk_XB3BJ5BU();
+      init_chunk_BCO3Z5VI();
+      init_chunk_FZ45KHUN();
+      init_chunk_VN73FYRK();
       init_chunk_TRAUK5J2();
       init_web();
       init_web();
@@ -11102,7 +11353,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-IECOMI6N.js
+  // ../reader/dist/chunk-REKF26EV.js
   function PreviewToolbar(props) {
     let ctx = useScrollPreviewContext(), texts = useReaderTexts(), crossCount = () => ctx.refs.viewport()?.crossCount() ?? 1, crossCountLimits = () => ctx.refs.viewport()?.crossCountLimits() ?? {
       min: 1,
@@ -11253,14 +11504,14 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }), _el$;
     })();
   }
-  var _tmpl$19, _tmpl$211, NEXT_DIRECTION, init_chunk_IECOMI6N = __esm({
-    "../reader/dist/chunk-IECOMI6N.js"() {
+  var _tmpl$19, _tmpl$211, NEXT_DIRECTION, init_chunk_REKF26EV = __esm({
+    "../reader/dist/chunk-REKF26EV.js"() {
       "use strict";
       init_chunk_ABQJ4E5U();
-      init_chunk_4Y6MOAXB();
-      init_chunk_UPVG5Y6S();
-      init_chunk_JXES5MWD();
-      init_chunk_E6UKP7HT();
+      init_chunk_ZRQMHZON();
+      init_chunk_HSVHJ5SK();
+      init_chunk_3BJYBSQD();
+      init_chunk_XNDMJWHI();
       init_web();
       init_web();
       init_web();
@@ -11277,7 +11528,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-WGECFBEU.js
+  // ../reader/dist/chunk-LQBXDLMW.js
   function PreviewGrid(props) {
     return (() => {
       var _el$ = _tmpl$20();
@@ -11336,7 +11587,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
             },
             get fallback() {
               return (() => {
-                var _el$9 = _tmpl$73();
+                var _el$9 = _tmpl$74();
                 return setAttribute(_el$9, "draggable", !1), createRenderEffect((_p$) => {
                   var _v$17 = loaded.thumbnail.url, _v$18 = loaded.thumbnail.width, _v$19 = loaded.thumbnail.height, _v$20 = `${loaded.thumbnail.height * imageScale()}px`, _v$21 = `${loaded.thumbnail.width * imageScale()}px`;
                   return _v$17 !== _p$.e && setAttribute(_el$9, "src", _p$.e = _v$17), _v$18 !== _p$.t && setAttribute(_el$9, "width", _p$.t = _v$18), _v$19 !== _p$.a && setAttribute(_el$9, "height", _p$.a = _v$19), _v$20 !== _p$.o && setStyleProperty(_el$9, "height", _p$.o = _v$20), _v$21 !== _p$.i && setStyleProperty(_el$9, "width", _p$.i = _v$21), _p$;
@@ -11398,11 +11649,11 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }), _el$2;
     })();
   }
-  var _tmpl$20, _tmpl$212, _tmpl$37, _tmpl$45, _tmpl$54, _tmpl$64, _tmpl$73, init_chunk_WGECFBEU = __esm({
-    "../reader/dist/chunk-WGECFBEU.js"() {
+  var _tmpl$20, _tmpl$212, _tmpl$37, _tmpl$45, _tmpl$54, _tmpl$64, _tmpl$74, init_chunk_LQBXDLMW = __esm({
+    "../reader/dist/chunk-LQBXDLMW.js"() {
       "use strict";
       init_chunk_ABQJ4E5U();
-      init_chunk_UPVG5Y6S();
+      init_chunk_HSVHJ5SK();
       init_web();
       init_web();
       init_web();
@@ -11412,12 +11663,12 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_web();
       init_web();
       init_solid();
-      _tmpl$20 = /* @__PURE__ */ template("<div class=ehpeek-preview-canvas>"), _tmpl$212 = /* @__PURE__ */ template("<div class=ehpeek-preview-slot><div class=ehpeek-preview-tile>"), _tmpl$37 = /* @__PURE__ */ template("<button type=button class=ehpeek-preview-placeholder><span>"), _tmpl$45 = /* @__PURE__ */ template("<span class=ehpeek-preview-image role=img style=transform-origin:center>"), _tmpl$54 = /* @__PURE__ */ template("<a class=ehpeek-preview-page-link>"), _tmpl$64 = /* @__PURE__ */ template("<span class=ehpeek-preview-highlight aria-hidden=true>"), _tmpl$73 = /* @__PURE__ */ template("<img class=ehpeek-preview-image alt decoding=async>");
+      _tmpl$20 = /* @__PURE__ */ template("<div class=ehpeek-preview-canvas>"), _tmpl$212 = /* @__PURE__ */ template("<div class=ehpeek-preview-slot><div class=ehpeek-preview-tile>"), _tmpl$37 = /* @__PURE__ */ template("<button type=button class=ehpeek-preview-placeholder><span>"), _tmpl$45 = /* @__PURE__ */ template("<span class=ehpeek-preview-image role=img style=transform-origin:center>"), _tmpl$54 = /* @__PURE__ */ template("<a class=ehpeek-preview-page-link>"), _tmpl$64 = /* @__PURE__ */ template("<span class=ehpeek-preview-highlight aria-hidden=true>"), _tmpl$74 = /* @__PURE__ */ template("<img class=ehpeek-preview-image alt decoding=async>");
       delegateEvents(["click"]);
     }
   });
 
-  // ../reader/dist/chunk-O4OUM2TM.js
+  // ../reader/dist/chunk-W7HKTQYI.js
   function layoutAspectRatio(aspectRatio) {
     return clamp(
       aspectRatio,
@@ -11625,15 +11876,15 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     let crossSize = horizontal ? viewportHeight : viewportWidth, maximumTileCrossSize = horizontal ? Math.min(viewportHeight, viewportWidth * aspectRatio) : Math.min(viewportWidth, viewportHeight / aspectRatio);
     return Math.max(1, Math.ceil((crossSize + gap) / (maximumTileCrossSize + gap)));
   }
-  var MAX_LAYOUT_ASPECT_RATIO, MAX_PREVIEW_CROSS_COUNT, init_chunk_O4OUM2TM = __esm({
-    "../reader/dist/chunk-O4OUM2TM.js"() {
+  var MAX_LAYOUT_ASPECT_RATIO, MAX_PREVIEW_CROSS_COUNT, init_chunk_W7HKTQYI = __esm({
+    "../reader/dist/chunk-W7HKTQYI.js"() {
       "use strict";
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       MAX_LAYOUT_ASPECT_RATIO = 3, MAX_PREVIEW_CROSS_COUNT = 12;
     }
   });
 
-  // ../reader/dist/chunk-YD563ASB.js
+  // ../reader/dist/chunk-KVTDVHLJ.js
   function PreviewPositionBar(props) {
     let ctx = useScrollPreviewContext(), texts = useReaderTexts(), horizontal = untrack(() => ctx.settings[0].direction !== "ttb");
     createEffect(() => {
@@ -11682,14 +11933,14 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     });
   }
-  var SCROLL_PIXEL_EPSILON, init_chunk_YD563ASB = __esm({
-    "../reader/dist/chunk-YD563ASB.js"() {
+  var SCROLL_PIXEL_EPSILON, init_chunk_KVTDVHLJ = __esm({
+    "../reader/dist/chunk-KVTDVHLJ.js"() {
       "use strict";
-      init_chunk_O4OUM2TM();
+      init_chunk_W7HKTQYI();
       init_chunk_ABQJ4E5U();
-      init_chunk_NU4SG75H();
-      init_chunk_JXES5MWD();
-      init_chunk_E6UKP7HT();
+      init_chunk_FMWISELY();
+      init_chunk_3BJYBSQD();
+      init_chunk_XNDMJWHI();
       init_web();
       init_web();
       init_solid();
@@ -11697,7 +11948,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-XNXFHHML.js
+  // ../reader/dist/chunk-6KVPUYXZ.js
   function createPreviewGestures(options) {
     let { preview } = options, horizontal = () => preview.settings[0].direction !== "ttb", enabled = () => preview.visible() && !preview.disabled(), [active, setActive] = createSignal(!1), [resizeAnchor, setResizeAnchor] = createSignal(null), fling = new ScrollFlingAnimator(), dragDirection = null, dragStartPosition = 0, pointerType = "mouse", lastNativeScrollAt = Number.NEGATIVE_INFINITY, cancelMotion = () => {
       fling.cancel();
@@ -11822,19 +12073,19 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     };
   }
-  var HORIZONTAL_FLING_VELOCITY_FACTOR, NATIVE_SCROLL_TAP_GUARD_MS2, init_chunk_XNXFHHML = __esm({
-    "../reader/dist/chunk-XNXFHHML.js"() {
+  var HORIZONTAL_FLING_VELOCITY_FACTOR, NATIVE_SCROLL_TAP_GUARD_MS2, init_chunk_6KVPUYXZ = __esm({
+    "../reader/dist/chunk-6KVPUYXZ.js"() {
       "use strict";
-      init_chunk_O4OUM2TM();
-      init_chunk_NP6I7EK4();
+      init_chunk_W7HKTQYI();
+      init_chunk_F3VC7OD7();
       init_chunk_V7QAVQKV();
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       init_solid();
       HORIZONTAL_FLING_VELOCITY_FACTOR = 1.6, NATIVE_SCROLL_TAP_GUARD_MS2 = 120;
     }
   });
 
-  // ../reader/dist/chunk-SEW7F2R2.js
+  // ../reader/dist/chunk-6TPGBNAN.js
   function PreviewViewport(props) {
     let ctx = useScrollPreviewContext();
     return createComponent(Show, {
@@ -11993,16 +12244,16 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }), _el$;
     })();
   }
-  var _tmpl$21, GRID_GAP, MAX_TILE_WIDTH, OVERSCAN_GROUPS, NATIVE_SCROLL_SETTLE_MS, init_chunk_SEW7F2R2 = __esm({
-    "../reader/dist/chunk-SEW7F2R2.js"() {
+  var _tmpl$21, GRID_GAP, MAX_TILE_WIDTH, OVERSCAN_GROUPS, NATIVE_SCROLL_SETTLE_MS, init_chunk_6TPGBNAN = __esm({
+    "../reader/dist/chunk-6TPGBNAN.js"() {
       "use strict";
-      init_chunk_WGECFBEU();
-      init_chunk_YD563ASB();
-      init_chunk_XNXFHHML();
-      init_chunk_O4OUM2TM();
+      init_chunk_LQBXDLMW();
+      init_chunk_KVTDVHLJ();
+      init_chunk_6KVPUYXZ();
+      init_chunk_W7HKTQYI();
       init_chunk_ABQJ4E5U();
       init_chunk_W6BYXZGJ();
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       init_web();
       init_web();
       init_web();
@@ -12016,7 +12267,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-DIPUDBVX.js
+  // ../reader/dist/chunk-6EM47HUN.js
   function DefaultScrollPreview(props) {
     return createComponent(ScrollPreview.Root, mergeProps(props, {
       get children() {
@@ -12103,16 +12354,16 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
   function normalizeOptionalPage(pageNum, totalPages) {
     return pageNum == null ? null : normalizePage(pageNum, totalPages);
   }
-  var _tmpl$30, ScrollPreview, init_chunk_DIPUDBVX = __esm({
-    "../reader/dist/chunk-DIPUDBVX.js"() {
+  var _tmpl$30, ScrollPreview, init_chunk_6EM47HUN = __esm({
+    "../reader/dist/chunk-6EM47HUN.js"() {
       "use strict";
       init_chunk_R253JGHC();
-      init_chunk_IECOMI6N();
-      init_chunk_SEW7F2R2();
+      init_chunk_REKF26EV();
+      init_chunk_6TPGBNAN();
       init_chunk_PBZTMYEM();
       init_chunk_FRCEUGG2();
       init_chunk_ABQJ4E5U();
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       init_web();
       init_web();
       init_web();
@@ -12380,7 +12631,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-DDSH64V2.js
+  // ../reader/dist/chunk-OA2ZFJ2O.js
   function ReadingPreview(props) {
     let texts = useReaderTexts(), cache = untrack(() => props.previewCache), embeddedDisabled = () => props.disabled || props.embeddedDisabled, decodeCache = new PreviewDecodeCache(64 * 1024 * 1024, 160);
     onCleanup(() => decodeCache.dispose());
@@ -12524,17 +12775,17 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     })];
   }
-  var _tmpl$31, _tmpl$213, _tmpl$38, init_chunk_DDSH64V2 = __esm({
-    "../reader/dist/chunk-DDSH64V2.js"() {
+  var _tmpl$31, _tmpl$213, _tmpl$38, init_chunk_OA2ZFJ2O = __esm({
+    "../reader/dist/chunk-OA2ZFJ2O.js"() {
       "use strict";
-      init_chunk_M65F42KE();
-      init_chunk_DIPUDBVX();
+      init_chunk_VVL2PR7U();
+      init_chunk_6EM47HUN();
       init_chunk_5OWZ2GGT();
       init_chunk_PBZTMYEM();
       init_chunk_FRCEUGG2();
-      init_chunk_ENSDPUNG();
+      init_chunk_NFD6PL3V();
       init_chunk_6JKLIWFA();
-      init_chunk_JXES5MWD();
+      init_chunk_3BJYBSQD();
       init_web();
       init_web();
       init_web();
@@ -12545,7 +12796,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-25OOXIQ6.js
+  // ../reader/dist/chunk-TFGZUXXP.js
   function createPreviewCache(source) {
     let items = new Map(
       source.initialPreviewItems.map((item) => [item.pageNum, item])
@@ -12578,21 +12829,29 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       dispose: () => controller.abort()
     };
   }
-  var BATCH_SIZE, init_chunk_25OOXIQ6 = __esm({
-    "../reader/dist/chunk-25OOXIQ6.js"() {
+  var BATCH_SIZE, init_chunk_TFGZUXXP = __esm({
+    "../reader/dist/chunk-TFGZUXXP.js"() {
       "use strict";
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       init_solid();
       BATCH_SIZE = 40;
     }
   });
 
   // ../reader/dist/ReadingView.js
+  function assertValidSource(source) {
+    if (!Number.isSafeInteger(source.totalPages) || source.totalPages < 1)
+      throw new RangeError("A reader needs a positive, finite number of pages.");
+  }
   function ReadingView(props) {
     let options = untrack(() => props.options);
-    if (!Number.isSafeInteger(options.source.totalPages) || options.source.totalPages < 1)
-      throw new RangeError("A reader needs a positive, finite number of pages.");
-    let host = options.host ?? createOverlayHost(document.body, options.uiScale, options.texts), settings2 = createReaderSettings(options.settings, options.onSettingChange), cache = createPreviewCache(options.source), [progress, setProgress] = createSignal(options.initialProgress ?? null), [readerActions, setReaderActions] = createSignal(null), [previewProgress, setPreviewProgress] = createSignal(null), [fullscreenActive, setFullscreenActive] = createSignal(host.fullscreen.active()), onError = options.onError ?? ((error) => console.error("[reader]", error)), previewRoot, [readerView, setReaderView] = createSignal(null), [preview, setPreview] = createSignal(null), disposed = !1, closing = Promise.resolve(), pendingBack = null, previewReturnPage = options.source.initialPageNum, historyDepth = () => +(readerView() !== null) + +(preview() !== null), stopHistory = options.history?.subscribe((depth) => {
+    assertValidSource(options.source);
+    let previewEnabled = options.preview !== !1, host = options.host ?? createOverlayHost(document.body, options.uiScale, options.texts), settings2 = createReaderSettings(options.settings, options.onSettingChange, options.onSettingsChange), [activeChapter, setActiveChapter] = createSignal({
+      id: 0,
+      source: options.source,
+      cache: previewEnabled ? createPreviewCache(options.source) : null,
+      info: options.chapters?.initial ?? null
+    }), [chapterLoading, setChapterLoading] = createSignal(null), [progress, setProgress] = createSignal(options.initialProgress ?? null), [readerActions, setReaderActions] = createSignal(null), [previewProgress, setPreviewProgress] = createSignal(null), [fullscreenActive, setFullscreenActive] = createSignal(host.fullscreen.active()), onError = options.onError ?? ((error) => console.error("[reader]", error)), previewRoot, [readerView, setReaderView] = createSignal(null), [preview, setPreview] = createSignal(null), disposed = !1, chapterLoadController = null, chapterMountPage = null, closing = Promise.resolve(), pendingBack = null, previewReturnPage = options.source.initialPageNum, historyDepth = () => +(readerView() !== null) + +(preview() !== null), stopHistory = options.history?.subscribe((depth) => {
       let notifyReturn = pendingBack?.notifyReturn ?? !0;
       closing = closing.then(() => untrack(() => {
         if (depth < historyDepth()) return removeViews(depth < 1, notifyReturn);
@@ -12602,7 +12861,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }) ?? (() => {
     });
     async function removeViews(closeReader, notifyReturn) {
-      disposed || (preview() && (setPreview(null), notifyReturn && (!closeReader || !readerView()) && options.onPreviewClosed?.(previewReturnPage)), closeReader && readerView() && (setReaderView(null), options.onReaderMount?.(!1), await exitFullscreen(), disposed || await options.onReaderClosed?.()));
+      disposed || (preview() && (setPreview(null), notifyReturn && (!closeReader || !readerView()) && options.onPreviewClosed?.(previewReturnPage)), closeReader && readerView() && (chapterLoadController?.abort(), chapterLoadController = null, setChapterLoading(null), setReaderView(null), options.onReaderMount?.(!1), await exitFullscreen(), disposed || await options.onReaderClosed?.()));
     }
     function closeViews(closeReader, notifyReturn) {
       if (disposed) return Promise.resolve();
@@ -12671,7 +12930,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       },
       openReader: mountReader,
       openPreview(pageNum, mode) {
-        disposed || (previewReturnPage = pageNum, preview() || options.history?.push(historyDepth() + 1, "preview"), setPreview({
+        disposed || !previewEnabled || (previewReturnPage = pageNum, preview() || options.history?.push(historyDepth() + 1, "preview"), setPreview({
           mode,
           pageNum
         }));
@@ -12686,7 +12945,9 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       if (!reader || !target) return;
       let syncer = new ReadProgressSyncer(reader.progress, target);
       onCleanup(() => syncer.dispose());
-    }), createEffect(() => applyUiScale(host.uiScale(), previewRoot)), createEffect(() => {
+    }), createEffect(() => {
+      previewRoot && applyUiScale(host.uiScale(), previewRoot);
+    }), createEffect(() => {
       props.embeddedDirection !== void 0 && settings2.embeddedPreviewDirection.set(props.embeddedDirection), props.leftHandedControls !== void 0 && settings2.leftHandedControls.set(props.leftHandedControls);
     });
     function publishProgress(page2) {
@@ -12720,6 +12981,40 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     function toggleFullscreen() {
       (host.fullscreen.active() ? exitFullscreen() : host.fullscreen.enter()).catch(onError);
     }
+    async function switchChapter(direction) {
+      let chapters = options.chapters;
+      if (disposed || !chapters || chapterLoading() !== null) return !1;
+      let current = untrack(activeChapter);
+      if (direction === "prev" ? !current.info?.hasPrev : !current.info?.hasNext) return !1;
+      let controller = new AbortController();
+      chapterLoadController = controller, setChapterLoading(direction);
+      try {
+        let next = await chapters.loadChapter(direction, controller.signal);
+        if (disposed || controller.signal.aborted || !next) return !1;
+        assertValidSource(next.source);
+        let nextPage = next.initialPageNum ?? (direction === "prev" ? next.source.totalPages : next.source.initialPageNum), nextCache = previewEnabled ? createPreviewCache(next.source) : null;
+        return current.cache?.dispose(), chapterMountPage = nextPage, previewReturnPage = nextPage, setProgress(nextPage), setActiveChapter({
+          id: current.id + 1,
+          source: next.source,
+          cache: nextCache,
+          info: next.chapter
+        }), chapters.onChapterChanged?.(next.chapter), !0;
+      } catch (error) {
+        return !disposed && !controller.signal.aborted && onError(error), !1;
+      } finally {
+        chapterLoadController === controller && (chapterLoadController = null, setChapterLoading(null));
+      }
+    }
+    let chapterControl = options.chapters ? {
+      info: () => activeChapter().info,
+      loading: chapterLoading,
+      goPrev: () => {
+        switchChapter("prev");
+      },
+      goNext: () => {
+        switchChapter("next");
+      }
+    } : void 0;
     function ReaderOverlay(view) {
       let container = untrack(() => view.placement?.container), [bounds, setBounds] = createSignal(null), updateBounds = () => setBounds(fullscreenActive() ? null : container?.bounds() ?? null);
       createEffect(updateBounds), onCleanup(lockPageScroll()), onCleanup(lockPageThemeColor("#070707")), container && onCleanup(container.listen({
@@ -12727,33 +13022,44 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       })), onCleanup(() => setReaderActions(null));
       let element = (() => {
         var _el$ = _tmpl$39();
-        return _el$.classList.toggle("ehpeek-reader-panel", container !== void 0), insert(_el$, createComponent(Reader, {
-          get disabled() {
-            return props.disabled || preview() !== null;
+        return _el$.classList.toggle("ehpeek-reader-panel", container !== void 0), insert(_el$, createComponent(Show, {
+          get when() {
+            return activeChapter();
           },
-          ref: setReaderActions,
-          onClose: () => navi.back(),
-          onProgress: publishProgress,
-          onEnd: () => options.onEnd?.(),
-          onOpenPreview: (pageNum) => navi.openPreview(pageNum, !0),
-          onToggleFullscreen: toggleFullscreen,
-          settings: settings2,
-          get customization() {
-            return {
-              ...options.customization,
-              onOpenOriginalPage: options.customization?.onOpenOriginalPage ? (url, page2) => {
-                exitFullscreen().then(() => options.customization?.onOpenOriginalPage?.(url, page2)).catch(onError);
-              } : void 0
-            };
-          },
-          get fullscreenActive() {
-            return fullscreenActive();
-          },
-          get initPage() {
-            return view.pageNum;
-          },
-          get source() {
-            return options.source;
+          keyed: !0,
+          children: (chapter) => {
+            let initPage = chapterMountPage ?? view.pageNum;
+            return chapterMountPage = null, createComponent(Reader, {
+              get disabled() {
+                return props.disabled || preview() !== null;
+              },
+              ref: setReaderActions,
+              onClose: () => navi.back(),
+              onProgress: publishProgress,
+              onEnd: () => options.onEnd?.(),
+              onOpenPreview: previewEnabled ? (pageNum) => navi.openPreview(pageNum, !0) : void 0,
+              onToggleFullscreen: toggleFullscreen,
+              settings: settings2,
+              get customization() {
+                return {
+                  ...options.customization,
+                  onOpenOriginalPage: options.customization?.onOpenOriginalPage ? (url, page2) => {
+                    exitFullscreen().then(() => options.customization?.onOpenOriginalPage?.(url, page2)).catch(onError);
+                  } : void 0
+                };
+              },
+              get fullscreenActive() {
+                return fullscreenActive();
+              },
+              get tapEndToExit() {
+                return options.tapEndToExit;
+              },
+              initPage,
+              get source() {
+                return chapter.source;
+              },
+              chapter: chapterControl
+            });
           }
         })), createRenderEffect((_$p) => style(_el$, {
           ...bounds() ? {
@@ -12773,7 +13079,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }), element;
     }
     onCleanup(() => {
-      disposed = !0, stopFullscreen(), stopHistory(), pendingBack?.resolve(), pendingBack = null, pendingMount?.resolve(), pendingMount = null, options.onReaderMount?.(!1), cache.dispose(), props.instanceRef?.(null), (async () => {
+      disposed = !0, chapterLoadController?.abort(), chapterLoadController = null, stopFullscreen(), stopHistory(), pendingBack?.resolve(), pendingBack = null, pendingMount?.resolve(), pendingMount = null, options.onReaderMount?.(!1), untrack(activeChapter).cache?.dispose(), props.instanceRef?.(null), (async () => {
         await opening?.catch(onError), await exitFullscreen();
       })().catch(onError).finally(() => {
         options.host || host.element.remove();
@@ -12782,71 +13088,88 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     let instance = {
       settings: settings2,
       progress,
+      chapter: () => activeChapter().info,
       get activeView() {
         let top = topPanel();
         return top === "overlay-preview" || top === "embedded-preview" ? "preview" : top;
       },
-      open: (pageNum = options.source.initialPageNum, fullscreen = !1) => openReader(pageNum, fullscreen),
-      openPreview: (pageNum = progress() ?? options.source.initialPageNum) => navi.openPreview(pageNum)
+      open: (pageNum = untrack(activeChapter).source.initialPageNum, fullscreen = !1) => openReader(pageNum, fullscreen),
+      openPreview: (pageNum = progress() ?? untrack(activeChapter).source.initialPageNum) => {
+        previewEnabled && navi.openPreview(pageNum);
+      },
+      switchChapter
     };
-    return onMount(() => props.instanceRef?.(instance)), createComponent(OverlayHostProvider, {
+    return onMount(() => {
+      props.instanceRef?.(instance), options.autoOpen && openReader(options.initialProgress ?? untrack(activeChapter).source.initialPageNum, options.fullscreenOnOpen ?? !1).catch(onError);
+    }), createComponent(OverlayHostProvider, {
       host,
       get children() {
-        return [(() => {
-          var _el$2 = _tmpl$214(), _ref$ = previewRoot;
-          return typeof _ref$ == "function" ? use(_ref$, _el$2) : previewRoot = _el$2, insert(_el$2, createComponent(ReadingPreview, {
-            get disabled() {
-              return props.disabled ?? !1;
-            },
-            get embeddedDisabled() {
-              return embeddedPreviewDisabled();
-            },
-            get openState() {
-              return preview();
-            },
-            progressRef: (port) => {
-              setPreviewProgress(port);
-              let page2 = progress();
-              page2 !== null && port?.setProgress(page2);
-            },
-            get initialProgress() {
-              return options.initialProgress;
-            },
-            get embeddedDirection() {
-              return settings2.embeddedPreviewDirection.value();
-            },
-            get fillEmbeddedContainer() {
-              return props.fillPreviewContainer ?? (() => !1);
-            },
-            get leftHandedControls() {
-              return settings2.leftHandedControls.value;
-            },
-            onReturnPageChange: (pageNum) => {
-              previewReturnPage = pageNum;
-            },
-            onClose: (pageNum) => {
-              previewReturnPage = pageNum, navi.back();
-            },
-            onOpenOverlay: (pageNum) => navi.openPreview(pageNum),
-            onSelectPage: (page2) => {
-              openReader(page2, !0).catch(onError);
-            },
-            onLoadError: onError,
-            get onEmbeddedDirectionChange() {
-              return settings2.embeddedPreviewDirection.set;
-            },
-            get onReadDirectionChange() {
-              return settings2.previewDirection.set;
-            },
-            previewCache: cache,
-            get readDirection() {
-              return settings2.previewDirection.value();
-            },
-            get replaceOriginalPreview() {
-              return props.embeddedPreview ?? !1;
-            }
-          })), _el$2;
-        })(), createComponent(Show, {
+        return [createComponent(Show, {
+          when: previewEnabled,
+          get children() {
+            var _el$2 = _tmpl$214(), _ref$ = previewRoot;
+            return typeof _ref$ == "function" ? use(_ref$, _el$2) : previewRoot = _el$2, insert(_el$2, createComponent(Show, {
+              get when() {
+                return activeChapter();
+              },
+              keyed: !0,
+              children: (chapter) => createComponent(ReadingPreview, {
+                get disabled() {
+                  return props.disabled ?? !1;
+                },
+                get embeddedDisabled() {
+                  return embeddedPreviewDisabled();
+                },
+                get openState() {
+                  return preview();
+                },
+                progressRef: (port) => {
+                  setPreviewProgress(port);
+                  let page2 = progress();
+                  page2 !== null && port?.setProgress(page2);
+                },
+                get initialProgress() {
+                  return options.initialProgress;
+                },
+                get embeddedDirection() {
+                  return settings2.embeddedPreviewDirection.value();
+                },
+                get fillEmbeddedContainer() {
+                  return props.fillPreviewContainer ?? (() => !1);
+                },
+                get leftHandedControls() {
+                  return settings2.leftHandedControls.value;
+                },
+                onReturnPageChange: (pageNum) => {
+                  previewReturnPage = pageNum;
+                },
+                onClose: (pageNum) => {
+                  previewReturnPage = pageNum, navi.back();
+                },
+                onOpenOverlay: (pageNum) => navi.openPreview(pageNum),
+                onSelectPage: (page2) => {
+                  openReader(page2, !0).catch(onError);
+                },
+                onLoadError: onError,
+                get onEmbeddedDirectionChange() {
+                  return settings2.embeddedPreviewDirection.set;
+                },
+                get onReadDirectionChange() {
+                  return settings2.previewDirection.set;
+                },
+                get previewCache() {
+                  return chapter.cache;
+                },
+                get readDirection() {
+                  return settings2.previewDirection.value();
+                },
+                get replaceOriginalPreview() {
+                  return props.embeddedPreview ?? !1;
+                }
+              })
+            })), _el$2;
+          }
+        }), createComponent(Show, {
           get when() {
             return readerView();
           },
@@ -12871,51 +13194,51 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     "../reader/dist/ReadingView.js"() {
       "use strict";
       init_chunk_JM34DFW3();
-      init_chunk_CFKOVVT2();
-      init_chunk_I4HV7TJW();
-      init_chunk_DDSH64V2();
-      init_chunk_M65F42KE();
-      init_chunk_DIPUDBVX();
+      init_chunk_PSCYUFSS();
+      init_chunk_3VB6WIGD();
+      init_chunk_OA2ZFJ2O();
+      init_chunk_VVL2PR7U();
+      init_chunk_6EM47HUN();
       init_chunk_R253JGHC();
-      init_chunk_25OOXIQ6();
+      init_chunk_TFGZUXXP();
       init_chunk_5OWZ2GGT();
-      init_chunk_IECOMI6N();
-      init_chunk_SEW7F2R2();
-      init_chunk_WGECFBEU();
-      init_chunk_YD563ASB();
-      init_chunk_XNXFHHML();
-      init_chunk_O4OUM2TM();
+      init_chunk_REKF26EV();
+      init_chunk_6TPGBNAN();
+      init_chunk_LQBXDLMW();
+      init_chunk_KVTDVHLJ();
+      init_chunk_6KVPUYXZ();
+      init_chunk_W7HKTQYI();
       init_chunk_PBZTMYEM();
       init_chunk_FRCEUGG2();
       init_chunk_ABQJ4E5U();
-      init_chunk_CK6USHZG();
-      init_chunk_WWFOV7YA();
-      init_chunk_7DN2G2IN();
+      init_chunk_TESHHK24();
+      init_chunk_XB3BJ5BU();
+      init_chunk_BCO3Z5VI();
       init_chunk_QXLQXDIQ();
-      init_chunk_PV2I4MKV();
-      init_chunk_QUSU3A2M();
-      init_chunk_I2UURCWR();
-      init_chunk_ENSDPUNG();
+      init_chunk_TLWRFHQU();
+      init_chunk_6MFXPJAU();
+      init_chunk_Z3GO5VFH();
+      init_chunk_NFD6PL3V();
       init_chunk_A6WI3YS4();
       init_chunk_6JKLIWFA();
       init_chunk_UVKXFJHK();
-      init_chunk_4Y6MOAXB();
-      init_chunk_IFEJ2BNL();
-      init_chunk_FUW3K55A();
-      init_chunk_NP6I7EK4();
+      init_chunk_ZRQMHZON();
+      init_chunk_FZ45KHUN();
+      init_chunk_DMP7P2DM();
+      init_chunk_F3VC7OD7();
       init_chunk_V7QAVQKV();
-      init_chunk_MLGDT3ZG();
-      init_chunk_F33WVP3N();
-      init_chunk_NU4SG75H();
-      init_chunk_GUZXW3OF();
-      init_chunk_UPVG5Y6S();
+      init_chunk_EBI6POPU();
+      init_chunk_SJF32CSQ();
+      init_chunk_FMWISELY();
+      init_chunk_VN73FYRK();
+      init_chunk_HSVHJ5SK();
       init_chunk_W6BYXZGJ();
-      init_chunk_JXES5MWD();
-      init_chunk_VWKAYSAY();
-      init_chunk_W6Q6Q5LD();
-      init_chunk_WH3QJFUT();
+      init_chunk_3BJYBSQD();
+      init_chunk_EMRZMIBK();
+      init_chunk_BOXBSVLI();
+      init_chunk_ITPJN3TZ();
       init_chunk_TRAUK5J2();
-      init_chunk_E6UKP7HT();
+      init_chunk_XNDMJWHI();
       init_chunk_PKBMQBKP();
       init_web();
       init_web();
@@ -13011,7 +13334,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
               },
               get fallback() {
                 return (() => {
-                  var _el$11 = _tmpl$74();
+                  var _el$11 = _tmpl$75();
                   return insert(_el$11, pageIndex + 1), _el$11;
                 })();
               },
@@ -13053,7 +13376,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     let distance = Math.abs(dx), direction = dx > 0 ? 1 : -1, pages = Math.floor((distance / DRAG_PIXEL_STEP) ** 1.35);
     return direction * pages;
   }
-  var _tmpl$40, _tmpl$215, _tmpl$310, _tmpl$46, _tmpl$55, _tmpl$65, _tmpl$74, DRAG_PIXEL_STEP, PAGE_BAR_LINK_CLASS, PAGE_BAR_CURRENT_COLOR_CLASS, PAGE_BAR_DISABLED_COLOR_CLASS, init_ScrollPageBar = __esm({
+  var _tmpl$40, _tmpl$215, _tmpl$310, _tmpl$46, _tmpl$55, _tmpl$65, _tmpl$75, DRAG_PIXEL_STEP, PAGE_BAR_LINK_CLASS, PAGE_BAR_CURRENT_COLOR_CLASS, PAGE_BAR_DISABLED_COLOR_CLASS, init_ScrollPageBar = __esm({
     "src/components/Enhance/ScrollPageBar.tsx"() {
       "use strict";
       init_web();
@@ -13067,7 +13390,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_solid();
       init_helpers();
       init_PointerGesture();
-      _tmpl$40 = /* @__PURE__ */ template('<div class="w-full ui-mb-xs text-center textsize-sm">'), _tmpl$215 = /* @__PURE__ */ template('<a class="flex !ui-hit-w-sm !ui-hit-h-sm items-center justify-center box-border !p-0 ui-rounded-sm !border textsize-sm font-inherit no-underline hover:no-underline active:no-underline !border-transparent !bg-transparent !text-[var(--color-site-text)] visited:!text-[var(--color-site-text)] hover:!bg-[var(--color-site-item-hover)] hover:!text-[var(--color-site-text)] active:!text-[var(--color-site-text)]">'), _tmpl$310 = /* @__PURE__ */ template('<td class="!ui-hit-w-sm !ui-hit-h-sm !p-0 ui-rounded-sm cursor-pointer text-center align-middle select-none">'), _tmpl$46 = /* @__PURE__ */ template("<span>"), _tmpl$55 = /* @__PURE__ */ template('<td class="!ui-hit-w-sm !ui-hit-h-sm !p-0 ui-rounded-sm cursor-pointer text-center align-middle select-none cursor-default"><span class="flex !ui-hit-w-sm !ui-hit-h-sm items-center justify-center box-border !p-0 ui-rounded-sm !border textsize-sm font-inherit no-underline hover:no-underline active:no-underline !border-transparent !bg-transparent !text-[var(--color-site-text)] visited:!text-[var(--color-site-text)] hover:!bg-[var(--color-site-item-hover)] hover:!text-[var(--color-site-text)] active:!text-[var(--color-site-text)] invisible">'), _tmpl$65 = /* @__PURE__ */ template('<div class=touch-pan-y><table class="border-separate border-spacing-[var(--ui-space-xs)]"><tbody><tr>'), _tmpl$74 = /* @__PURE__ */ template('<span class="flex !ui-hit-w-sm !ui-hit-h-sm items-center justify-center box-border !p-0 ui-rounded-sm !border textsize-sm font-inherit no-underline hover:no-underline active:no-underline !border-transparent !bg-[color-mix(in_srgb,var(--color-site-page)_82%,black)] !text-[var(--color-site-text)]"aria-current=page>'), DRAG_PIXEL_STEP = 18, PAGE_BAR_LINK_CLASS = "flex !ui-hit-w-sm !ui-hit-h-sm items-center justify-center box-border !p-0 ui-rounded-sm !border textsize-sm font-inherit no-underline hover:no-underline active:no-underline", PAGE_BAR_CURRENT_COLOR_CLASS = "!border-transparent !bg-[color-mix(in_srgb,var(--color-site-page)_82%,black)] !text-[var(--color-site-text)]", PAGE_BAR_DISABLED_COLOR_CLASS = "!border-transparent !bg-[color-mix(in_srgb,var(--color-site-page)_82%,black)] !text-[var(--color-site-text)] opacity-40 cursor-default";
+      _tmpl$40 = /* @__PURE__ */ template('<div class="w-full ui-mb-xs text-center textsize-sm">'), _tmpl$215 = /* @__PURE__ */ template('<a class="flex !ui-hit-w-sm !ui-hit-h-sm items-center justify-center box-border !p-0 ui-rounded-sm !border textsize-sm font-inherit no-underline hover:no-underline active:no-underline !border-transparent !bg-transparent !text-[var(--color-site-text)] visited:!text-[var(--color-site-text)] hover:!bg-[var(--color-site-item-hover)] hover:!text-[var(--color-site-text)] active:!text-[var(--color-site-text)]">'), _tmpl$310 = /* @__PURE__ */ template('<td class="!ui-hit-w-sm !ui-hit-h-sm !p-0 ui-rounded-sm cursor-pointer text-center align-middle select-none">'), _tmpl$46 = /* @__PURE__ */ template("<span>"), _tmpl$55 = /* @__PURE__ */ template('<td class="!ui-hit-w-sm !ui-hit-h-sm !p-0 ui-rounded-sm cursor-pointer text-center align-middle select-none cursor-default"><span class="flex !ui-hit-w-sm !ui-hit-h-sm items-center justify-center box-border !p-0 ui-rounded-sm !border textsize-sm font-inherit no-underline hover:no-underline active:no-underline !border-transparent !bg-transparent !text-[var(--color-site-text)] visited:!text-[var(--color-site-text)] hover:!bg-[var(--color-site-item-hover)] hover:!text-[var(--color-site-text)] active:!text-[var(--color-site-text)] invisible">'), _tmpl$65 = /* @__PURE__ */ template('<div class=touch-pan-y><table class="border-separate border-spacing-[var(--ui-space-xs)]"><tbody><tr>'), _tmpl$75 = /* @__PURE__ */ template('<span class="flex !ui-hit-w-sm !ui-hit-h-sm items-center justify-center box-border !p-0 ui-rounded-sm !border textsize-sm font-inherit no-underline hover:no-underline active:no-underline !border-transparent !bg-[color-mix(in_srgb,var(--color-site-page)_82%,black)] !text-[var(--color-site-text)]"aria-current=page>'), DRAG_PIXEL_STEP = 18, PAGE_BAR_LINK_CLASS = "flex !ui-hit-w-sm !ui-hit-h-sm items-center justify-center box-border !p-0 ui-rounded-sm !border textsize-sm font-inherit no-underline hover:no-underline active:no-underline", PAGE_BAR_CURRENT_COLOR_CLASS = "!border-transparent !bg-[color-mix(in_srgb,var(--color-site-page)_82%,black)] !text-[var(--color-site-text)]", PAGE_BAR_DISABLED_COLOR_CLASS = "!border-transparent !bg-[color-mix(in_srgb,var(--color-site-page)_82%,black)] !text-[var(--color-site-text)] opacity-40 cursor-default";
       delegateEvents(["click"]);
     }
   });
@@ -13509,7 +13832,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }), null), insert(_el$0, () => navigation(!0), null), insert(_el$0, (() => {
         var _c$3 = memo(() => items().length === 0);
         return () => _c$3() && (() => {
-          var _el$1 = _tmpl$75();
+          var _el$1 = _tmpl$76();
           return insert(_el$1, () => activeTexts.history.empty), _el$1;
         })();
       })(), null), insert(_el$0, (() => {
@@ -13525,7 +13848,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       })(), null), _el$0;
     })();
   }
-  var _tmpl$41, _tmpl$216, _tmpl$311, _tmpl$47, _tmpl$56, _tmpl$66, _tmpl$75, init_ReadHistory = __esm({
+  var _tmpl$41, _tmpl$216, _tmpl$311, _tmpl$47, _tmpl$56, _tmpl$66, _tmpl$76, init_ReadHistory = __esm({
     "src/components/Enhance/ReadHistory.tsx"() {
       "use strict";
       init_web();
@@ -13542,7 +13865,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_i18n2();
       init_PageSwipe();
       init_ScrollPageBar();
-      _tmpl$41 = /* @__PURE__ */ template('<nav class="flex flex-col items-center ui-gap-sm border-0 border-y border-solid ehp-color-site-border-subtle-b ui-p-md">'), _tmpl$216 = /* @__PURE__ */ template('<span class="text-center textsize-md font-600 ehp-color-site-text"><span class=block>'), _tmpl$311 = /* @__PURE__ */ template('<div class="flex flex-wrap items-center justify-center ui-gap-sm"><input class=hidden type=file accept=application/json,.json><button type=button class="ui-hit-min-h-xs ui-px-sm ui-rounded-sm border-0 bg-transparent ehp-color-site-text textsize-md font-600 cursor-pointer [touch-action:manipulation] hover:bg-[var(--color-site-item-hover)]"></button><button type=button class="ui-hit-min-h-xs ui-px-sm ui-rounded-sm border-0 bg-transparent ehp-color-site-text textsize-md font-600 cursor-pointer [touch-action:manipulation] hover:bg-[var(--color-site-item-hover)]">'), _tmpl$47 = /* @__PURE__ */ template('<button type=button class="ui-hit-min-h-xs ui-px-sm ui-rounded-sm border-0 bg-transparent ehp-color-site-text textsize-md font-600 cursor-pointer [touch-action:manipulation] hover:bg-[var(--color-site-item-hover)]">'), _tmpl$56 = /* @__PURE__ */ template('<span class="textsize-sm ehp-color-site-text opacity-75">'), _tmpl$66 = /* @__PURE__ */ template("<div>"), _tmpl$75 = /* @__PURE__ */ template('<div class="ui-p-xl text-center textsize-md ehp-color-site-text opacity-72">');
+      _tmpl$41 = /* @__PURE__ */ template('<nav class="flex flex-col items-center ui-gap-sm border-0 border-y border-solid ehp-color-site-border-subtle-b ui-p-md">'), _tmpl$216 = /* @__PURE__ */ template('<span class="text-center textsize-md font-600 ehp-color-site-text"><span class=block>'), _tmpl$311 = /* @__PURE__ */ template('<div class="flex flex-wrap items-center justify-center ui-gap-sm"><input class=hidden type=file accept=application/json,.json><button type=button class="ui-hit-min-h-xs ui-px-sm ui-rounded-sm border-0 bg-transparent ehp-color-site-text textsize-md font-600 cursor-pointer [touch-action:manipulation] hover:bg-[var(--color-site-item-hover)]"></button><button type=button class="ui-hit-min-h-xs ui-px-sm ui-rounded-sm border-0 bg-transparent ehp-color-site-text textsize-md font-600 cursor-pointer [touch-action:manipulation] hover:bg-[var(--color-site-item-hover)]">'), _tmpl$47 = /* @__PURE__ */ template('<button type=button class="ui-hit-min-h-xs ui-px-sm ui-rounded-sm border-0 bg-transparent ehp-color-site-text textsize-md font-600 cursor-pointer [touch-action:manipulation] hover:bg-[var(--color-site-item-hover)]">'), _tmpl$56 = /* @__PURE__ */ template('<span class="textsize-sm ehp-color-site-text opacity-75">'), _tmpl$66 = /* @__PURE__ */ template("<div>"), _tmpl$76 = /* @__PURE__ */ template('<div class="ui-p-xl text-center textsize-md ehp-color-site-text opacity-72">');
       delegateEvents(["click"]);
     }
   });
@@ -13796,7 +14119,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
                 }
               }), null), _el$13;
             })(), (() => {
-              var _el$15 = _tmpl$76(), _el$16 = _el$15.firstChild, _el$17 = _el$16.nextSibling, _el$18 = _el$17.nextSibling;
+              var _el$15 = _tmpl$77(), _el$16 = _el$15.firstChild, _el$17 = _el$16.nextSibling, _el$18 = _el$17.nextSibling;
               return _el$16.$$click = (event) => {
                 event.stopPropagation(), props.onApply({
                   ...draft
@@ -13852,7 +14175,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
   }
   function EnhancementSettings(props) {
     return (() => {
-      var _el$22 = _tmpl$1();
+      var _el$22 = _tmpl$110();
       return insert(_el$22, createComponent(SwitchButton, {
         get checked() {
           return props.draft.enhanceSearchGridsEnabled;
@@ -13943,7 +14266,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
   function ReaderOptionsSettings(props) {
     let [moreOptionsOpen, setMoreOptionsOpen] = createSignal(!1);
     return (() => {
-      var _el$23 = _tmpl$102(), _el$24 = _el$23.firstChild, _el$25 = _el$24.firstChild, _el$26 = _el$25.nextSibling;
+      var _el$23 = _tmpl$103(), _el$24 = _el$23.firstChild, _el$25 = _el$24.firstChild, _el$26 = _el$25.nextSibling;
       return insert(_el$23, createComponent(Show, {
         get when() {
           return !moreOptionsOpen();
@@ -14072,8 +14395,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
   function AboutSettings(props) {
     let [helpOpen, setHelpOpen] = createSignal(!1), [licensesOpen, setLicensesOpen] = createSignal(!1);
     return [(() => {
-      var _el$27 = _tmpl$112(), _el$28 = _el$27.firstChild, _el$29 = _el$28.nextSibling, _el$30 = _el$29.firstChild, _el$31 = _el$29.nextSibling, _el$32 = _el$31.firstChild, _el$33 = _el$31.nextSibling, _el$34 = _el$33.firstChild, _el$35 = _el$34.nextSibling;
-      return insert(_el$28, "EhPeek"), insert(_el$29, "260912.1746", null), _el$31.$$click = () => setHelpOpen(!0), insert(_el$32, () => activeTexts.help.title), _el$33.$$click = () => setLicensesOpen(!0), insert(_el$34, () => activeTexts.settings.licenses), insert(_el$35, createComponent(Icon2, {
+      var _el$27 = _tmpl$113(), _el$28 = _el$27.firstChild, _el$29 = _el$28.nextSibling, _el$30 = _el$29.firstChild, _el$31 = _el$29.nextSibling, _el$32 = _el$31.firstChild, _el$33 = _el$31.nextSibling, _el$34 = _el$33.firstChild, _el$35 = _el$34.nextSibling;
+      return insert(_el$28, "EhPeek"), insert(_el$29, "261227.1800", null), _el$31.$$click = () => setHelpOpen(!0), insert(_el$32, () => activeTexts.help.title), _el$33.$$click = () => setLicensesOpen(!0), insert(_el$34, () => activeTexts.settings.licenses), insert(_el$35, createComponent(Icon2, {
         name: "chevron-right",
         size: "var(--ui-icon-size-sm)"
       })), createRenderEffect(() => _el$27.hidden = !props.active), _el$27;
@@ -14118,7 +14441,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     })];
   }
-  var _tmpl$49, _tmpl$218, _tmpl$312, _tmpl$410, _tmpl$57, _tmpl$67, _tmpl$76, _tmpl$83, _tmpl$93, _tmpl$02, _tmpl$1, _tmpl$102, _tmpl$112, _tmpl$122, SETTINGS_SECTIONS, SETTINGS_DOT_CLASS, UI_SCALE_OPTIONS, TWO_COLUMNS_READER_MODE_OPTIONS, LICENSES, init_SettingsMenu = __esm({
+  var _tmpl$49, _tmpl$218, _tmpl$312, _tmpl$410, _tmpl$57, _tmpl$67, _tmpl$77, _tmpl$83, _tmpl$93, _tmpl$02, _tmpl$110, _tmpl$103, _tmpl$113, _tmpl$122, SETTINGS_SECTIONS, SETTINGS_DOT_CLASS, UI_SCALE_OPTIONS, TWO_COLUMNS_READER_MODE_OPTIONS, LICENSES, init_SettingsMenu = __esm({
     "src/components/SettingsMenu.tsx"() {
       "use strict";
       init_web();
@@ -14134,7 +14457,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_i18n2();
       init_ui2();
       init_Widgets();
-      _tmpl$49 = /* @__PURE__ */ template('<p class="box-border w-full m-0 ui-px-md ui-pb-md text-left whitespace-normal [overflow-wrap:anywhere] [contain:inline-size] [font-size:var(--ui-font-size-sm)] leading-[1.35] opacity-75">'), _tmpl$218 = /* @__PURE__ */ template('<div class="border-0 border-b ehp-color-site-border-subtle-b"><div class="flex items-stretch"><button type=button class="flex min-w-0 flex-1 min-h-[var(--ui-control-size-lg)] items-center justify-between ui-gap-md ui-py-sm ui-pl-md ui-pr-sm ui-rounded-xs border-0 !bg-transparent hover:!bg-[var(--color-site-item-hover)] active:!bg-[var(--color-site-item-hover)] ehp-color-site-text font-inherit text-left [font-size:var(--ui-font-size-md)] cursor-pointer [-webkit-tap-highlight-color:transparent]"><span></span><span class="flex flex-none items-center ui-gap-sm"><span class="[font-size:var(--ui-font-size-sm)] opacity-70"></span><span></span></span></button><button type=button class="flex flex-none w-[var(--ui-control-size-sm)] min-h-[var(--ui-control-size-lg)] items-center justify-center p-0 ui-rounded-xs border-0 !bg-transparent hover:!bg-[var(--color-site-item-hover)] active:!bg-[var(--color-site-item-hover)] ehp-color-site-text cursor-pointer font-inherit [font-size:var(--ui-font-size-md)] font-700 [-webkit-tap-highlight-color:transparent]"><span class="flex w-[var(--ui-icon-size-md)] h-[var(--ui-icon-size-md)] items-center justify-center rounded-full border border-[var(--color-site-border-subtle)] leading-none">?'), _tmpl$312 = /* @__PURE__ */ template('<label class="flex box-border w-full min-h-[var(--ui-control-size-lg)] items-center justify-between ui-gap-md ui-px-md border-0 border-b ehp-color-site-border-subtle-b ehp-color-site-text text-left [font-size:var(--ui-font-size-md)] cursor-pointer"><span></span><select class="box-border min-h-[var(--ui-control-size-sm)] min-w-[calc(var(--ui-control-size-xl)*2)] ui-px-sm ui-rounded-xs border ehp-color-site-border bg-[var(--color-site-surface)] ehp-color-site-text font-inherit [font-size:var(--ui-font-size-sm)] cursor-pointer">'), _tmpl$410 = /* @__PURE__ */ template("<option>"), _tmpl$57 = /* @__PURE__ */ template('<div class="grid grid-cols-4 flex-none ui-gap-xs ui-mb-sm ui-rounded-md border ehp-color-site-border overflow-hidden"role=tablist>'), _tmpl$67 = /* @__PURE__ */ template('<div class="min-h-0 overflow-x-hidden overflow-y-auto overscroll-contain"><h2 class="m-0 ui-px-md ui-py-sm border-0 border-b ehp-color-site-border-subtle-b [font-size:var(--ui-font-size-md)] font-700">'), _tmpl$76 = /* @__PURE__ */ template('<div class="grid grid-cols-3 flex-none ui-gap-sm ui-mt-md ui-pt-md border-0 border-t border-t-[var(--color-site-border-subtle)]"><button type=button class="block w-full min-h-[var(--ui-control-size-md)] ui-py-xs ui-px-md ui-rounded-md border cursor-pointer font-inherit text-center [font-size:var(--ui-font-size-md)] font-700 leading-[1.1] transition-[filter,transform,box-shadow] duration-120 active:scale-98 border-[var(--color-site-accent)] bg-[var(--color-site-accent)] text-[var(--color-site-surface)] shadow-[0_2px_8px_var(--color-shadow-panel)] hover:brightness-108"></button><button type=button class="block w-full min-h-[var(--ui-control-size-md)] ui-py-xs ui-px-md ui-rounded-md border cursor-pointer font-inherit text-center [font-size:var(--ui-font-size-md)] font-700 leading-[1.1] transition-[filter,transform,box-shadow] duration-120 active:scale-98 border-[var(--color-site-border-subtle)] bg-[var(--color-site-surface)] text-[var(--color-site-text)] hover:bg-[var(--color-site-item-hover)]"></button><button type=button class="block w-full min-h-[var(--ui-control-size-md)] ui-py-xs ui-px-md ui-rounded-md border cursor-pointer font-inherit text-center [font-size:var(--ui-font-size-md)] font-700 leading-[1.1] transition-[filter,transform,box-shadow] duration-120 active:scale-98 border-[var(--color-site-border-subtle)] bg-[var(--color-site-surface)] text-[var(--color-site-text)] hover:bg-[var(--color-site-item-hover)]">'), _tmpl$83 = /* @__PURE__ */ template("<button type=button role=tab>"), _tmpl$93 = /* @__PURE__ */ template('<a class="flex w-full min-h-[var(--ui-control-size-lg)] items-center ui-gap-md ui-px-md border-0 border-b ehp-color-site-border-subtle-b !bg-transparent hover:!bg-[var(--color-site-item-hover)] ehp-color-site-text no-underline text-left [font-size:var(--ui-font-size-md)] cursor-pointer">'), _tmpl$02 = /* @__PURE__ */ template("<div id=ehpeek-settings-panel-general data-ehpeek-settings-tab=general role=tabpanel>"), _tmpl$1 = /* @__PURE__ */ template("<div id=ehpeek-settings-panel-enhance data-ehpeek-settings-tab=enhance role=tabpanel>"), _tmpl$102 = /* @__PURE__ */ template('<div id=ehpeek-settings-panel-options data-ehpeek-settings-tab=options role=tabpanel><button type=button class="flex w-full min-h-[var(--ui-control-size-lg)] items-center justify-between ui-gap-md ui-px-md border-0 border-b ehp-color-site-border-subtle-b !bg-transparent hover:!bg-[var(--color-site-item-hover)] ehp-color-site-text font-inherit text-left [font-size:var(--ui-font-size-md)] cursor-pointer"><span></span><span class="flex flex-none transition-transform duration-120"aria-hidden=true>'), _tmpl$112 = /* @__PURE__ */ template('<div id=ehpeek-settings-panel-about data-ehpeek-settings-tab=about role=tabpanel><div class="flex w-full min-h-[var(--ui-control-size-lg)] items-center ui-px-md border-0 border-b ehp-color-site-border-subtle-b ehp-color-site-text [font-size:var(--ui-font-size-md)] font-700"></div><a class="flex w-full min-h-[var(--ui-control-size-lg)] items-center overflow-hidden text-ellipsis whitespace-nowrap ui-px-md border-0 border-b ehp-color-site-border-subtle-b ehp-color-site-text no-underline [font-size:var(--ui-font-size-md)] font-700 hover:bg-[var(--color-site-item-hover)]"href=https://github.com/yamipot/ehpeek target=_blank rel="noopener noreferrer">v</a><button type=button class="flex w-full min-h-[var(--ui-control-size-lg)] items-center ui-gap-md ui-px-md border-0 border-b ehp-color-site-border-subtle-b !bg-transparent hover:!bg-[var(--color-site-item-hover)] ehp-color-site-text font-inherit text-left [font-size:var(--ui-font-size-md)] cursor-pointer"><span></span></button><button type=button class="flex w-full min-h-[var(--ui-control-size-lg)] items-center justify-between ui-gap-md ui-px-md border-0 border-b ehp-color-site-border-subtle-b !bg-transparent hover:!bg-[var(--color-site-item-hover)] ehp-color-site-text font-inherit text-left [font-size:var(--ui-font-size-md)] cursor-pointer"><span></span><span class="flex flex-none"aria-hidden=true>'), _tmpl$122 = /* @__PURE__ */ template('<a class="flex min-h-[var(--ui-control-size-lg)] items-center justify-between ui-gap-md ui-px-md ui-py-sm border-0 border-b last:border-b-0 ehp-color-site-border-subtle-b !bg-transparent hover:!bg-[var(--color-site-item-hover)] ehp-color-site-text no-underline text-left"target=_blank rel="noopener noreferrer"><span class="min-w-0 [font-size:var(--ui-font-size-md)] font-700"></span><span class="flex flex-none items-center ui-gap-sm [font-size:var(--ui-font-size-sm)]">'), SETTINGS_SECTIONS = [["general", activeTexts.settings.general, "book-open"], ["enhance", activeTexts.settings.enhance, "sparkles"], ["options", activeTexts.settings.options, "settings"], ["about", activeTexts.settings.about, "info"]], SETTINGS_DOT_CLASS = "block flex-none ui-w-md ui-h-md rounded-full", UI_SCALE_OPTIONS = UI_SCALE_NAMES.map((value) => ({
+      _tmpl$49 = /* @__PURE__ */ template('<p class="box-border w-full m-0 ui-px-md ui-pb-md text-left whitespace-normal [overflow-wrap:anywhere] [contain:inline-size] [font-size:var(--ui-font-size-sm)] leading-[1.35] opacity-75">'), _tmpl$218 = /* @__PURE__ */ template('<div class="border-0 border-b ehp-color-site-border-subtle-b"><div class="flex items-stretch"><button type=button class="flex min-w-0 flex-1 min-h-[var(--ui-control-size-lg)] items-center justify-between ui-gap-md ui-py-sm ui-pl-md ui-pr-sm ui-rounded-xs border-0 !bg-transparent hover:!bg-[var(--color-site-item-hover)] active:!bg-[var(--color-site-item-hover)] ehp-color-site-text font-inherit text-left [font-size:var(--ui-font-size-md)] cursor-pointer [-webkit-tap-highlight-color:transparent]"><span></span><span class="flex flex-none items-center ui-gap-sm"><span class="[font-size:var(--ui-font-size-sm)] opacity-70"></span><span></span></span></button><button type=button class="flex flex-none w-[var(--ui-control-size-sm)] min-h-[var(--ui-control-size-lg)] items-center justify-center p-0 ui-rounded-xs border-0 !bg-transparent hover:!bg-[var(--color-site-item-hover)] active:!bg-[var(--color-site-item-hover)] ehp-color-site-text cursor-pointer font-inherit [font-size:var(--ui-font-size-md)] font-700 [-webkit-tap-highlight-color:transparent]"><span class="flex w-[var(--ui-icon-size-md)] h-[var(--ui-icon-size-md)] items-center justify-center rounded-full border border-[var(--color-site-border-subtle)] leading-none">?'), _tmpl$312 = /* @__PURE__ */ template('<label class="flex box-border w-full min-h-[var(--ui-control-size-lg)] items-center justify-between ui-gap-md ui-px-md border-0 border-b ehp-color-site-border-subtle-b ehp-color-site-text text-left [font-size:var(--ui-font-size-md)] cursor-pointer"><span></span><select class="box-border min-h-[var(--ui-control-size-sm)] min-w-[calc(var(--ui-control-size-xl)*2)] ui-px-sm ui-rounded-xs border ehp-color-site-border bg-[var(--color-site-surface)] ehp-color-site-text font-inherit [font-size:var(--ui-font-size-sm)] cursor-pointer">'), _tmpl$410 = /* @__PURE__ */ template("<option>"), _tmpl$57 = /* @__PURE__ */ template('<div class="grid grid-cols-4 flex-none ui-gap-xs ui-mb-sm ui-rounded-md border ehp-color-site-border overflow-hidden"role=tablist>'), _tmpl$67 = /* @__PURE__ */ template('<div class="min-h-0 overflow-x-hidden overflow-y-auto overscroll-contain"><h2 class="m-0 ui-px-md ui-py-sm border-0 border-b ehp-color-site-border-subtle-b [font-size:var(--ui-font-size-md)] font-700">'), _tmpl$77 = /* @__PURE__ */ template('<div class="grid grid-cols-3 flex-none ui-gap-sm ui-mt-md ui-pt-md border-0 border-t border-t-[var(--color-site-border-subtle)]"><button type=button class="block w-full min-h-[var(--ui-control-size-md)] ui-py-xs ui-px-md ui-rounded-md border cursor-pointer font-inherit text-center [font-size:var(--ui-font-size-md)] font-700 leading-[1.1] transition-[filter,transform,box-shadow] duration-120 active:scale-98 border-[var(--color-site-accent)] bg-[var(--color-site-accent)] text-[var(--color-site-surface)] shadow-[0_2px_8px_var(--color-shadow-panel)] hover:brightness-108"></button><button type=button class="block w-full min-h-[var(--ui-control-size-md)] ui-py-xs ui-px-md ui-rounded-md border cursor-pointer font-inherit text-center [font-size:var(--ui-font-size-md)] font-700 leading-[1.1] transition-[filter,transform,box-shadow] duration-120 active:scale-98 border-[var(--color-site-border-subtle)] bg-[var(--color-site-surface)] text-[var(--color-site-text)] hover:bg-[var(--color-site-item-hover)]"></button><button type=button class="block w-full min-h-[var(--ui-control-size-md)] ui-py-xs ui-px-md ui-rounded-md border cursor-pointer font-inherit text-center [font-size:var(--ui-font-size-md)] font-700 leading-[1.1] transition-[filter,transform,box-shadow] duration-120 active:scale-98 border-[var(--color-site-border-subtle)] bg-[var(--color-site-surface)] text-[var(--color-site-text)] hover:bg-[var(--color-site-item-hover)]">'), _tmpl$83 = /* @__PURE__ */ template("<button type=button role=tab>"), _tmpl$93 = /* @__PURE__ */ template('<a class="flex w-full min-h-[var(--ui-control-size-lg)] items-center ui-gap-md ui-px-md border-0 border-b ehp-color-site-border-subtle-b !bg-transparent hover:!bg-[var(--color-site-item-hover)] ehp-color-site-text no-underline text-left [font-size:var(--ui-font-size-md)] cursor-pointer">'), _tmpl$02 = /* @__PURE__ */ template("<div id=ehpeek-settings-panel-general data-ehpeek-settings-tab=general role=tabpanel>"), _tmpl$110 = /* @__PURE__ */ template("<div id=ehpeek-settings-panel-enhance data-ehpeek-settings-tab=enhance role=tabpanel>"), _tmpl$103 = /* @__PURE__ */ template('<div id=ehpeek-settings-panel-options data-ehpeek-settings-tab=options role=tabpanel><button type=button class="flex w-full min-h-[var(--ui-control-size-lg)] items-center justify-between ui-gap-md ui-px-md border-0 border-b ehp-color-site-border-subtle-b !bg-transparent hover:!bg-[var(--color-site-item-hover)] ehp-color-site-text font-inherit text-left [font-size:var(--ui-font-size-md)] cursor-pointer"><span></span><span class="flex flex-none transition-transform duration-120"aria-hidden=true>'), _tmpl$113 = /* @__PURE__ */ template('<div id=ehpeek-settings-panel-about data-ehpeek-settings-tab=about role=tabpanel><div class="flex w-full min-h-[var(--ui-control-size-lg)] items-center ui-px-md border-0 border-b ehp-color-site-border-subtle-b ehp-color-site-text [font-size:var(--ui-font-size-md)] font-700"></div><a class="flex w-full min-h-[var(--ui-control-size-lg)] items-center overflow-hidden text-ellipsis whitespace-nowrap ui-px-md border-0 border-b ehp-color-site-border-subtle-b ehp-color-site-text no-underline [font-size:var(--ui-font-size-md)] font-700 hover:bg-[var(--color-site-item-hover)]"href=https://github.com/yamipot/ehpeek target=_blank rel="noopener noreferrer">v</a><button type=button class="flex w-full min-h-[var(--ui-control-size-lg)] items-center ui-gap-md ui-px-md border-0 border-b ehp-color-site-border-subtle-b !bg-transparent hover:!bg-[var(--color-site-item-hover)] ehp-color-site-text font-inherit text-left [font-size:var(--ui-font-size-md)] cursor-pointer"><span></span></button><button type=button class="flex w-full min-h-[var(--ui-control-size-lg)] items-center justify-between ui-gap-md ui-px-md border-0 border-b ehp-color-site-border-subtle-b !bg-transparent hover:!bg-[var(--color-site-item-hover)] ehp-color-site-text font-inherit text-left [font-size:var(--ui-font-size-md)] cursor-pointer"><span></span><span class="flex flex-none"aria-hidden=true>'), _tmpl$122 = /* @__PURE__ */ template('<a class="flex min-h-[var(--ui-control-size-lg)] items-center justify-between ui-gap-md ui-px-md ui-py-sm border-0 border-b last:border-b-0 ehp-color-site-border-subtle-b !bg-transparent hover:!bg-[var(--color-site-item-hover)] ehp-color-site-text no-underline text-left"target=_blank rel="noopener noreferrer"><span class="min-w-0 [font-size:var(--ui-font-size-md)] font-700"></span><span class="flex flex-none items-center ui-gap-sm [font-size:var(--ui-font-size-sm)]">'), SETTINGS_SECTIONS = [["general", activeTexts.settings.general, "book-open"], ["enhance", activeTexts.settings.enhance, "sparkles"], ["options", activeTexts.settings.options, "settings"], ["about", activeTexts.settings.about, "info"]], SETTINGS_DOT_CLASS = "block flex-none ui-w-md ui-h-md rounded-full", UI_SCALE_OPTIONS = UI_SCALE_NAMES.map((value) => ({
         label: String(uiScaleLevel(value)),
         value
       })), TWO_COLUMNS_READER_MODE_OPTIONS = [{
@@ -14520,7 +14843,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }), null), insert(_el$11, (() => {
         var _c$2 = memo(() => !!(tagGroups().length > 0 || hasNewTag()));
         return () => _c$2() && (() => {
-          var _el$17 = _tmpl$77(), _el$18 = _el$17.firstChild, _el$19 = _el$18.firstChild, _el$20 = _el$19.nextSibling;
+          var _el$17 = _tmpl$78(), _el$18 = _el$17.firstChild, _el$19 = _el$18.firstChild, _el$20 = _el$19.nextSibling;
           return _el$17.addEventListener("dragstart", (event) => event.preventDefault()), _el$18.$$click = () => {
             setTagging((enabled) => !enabled);
           }, insert(_el$19, () => activeTexts.gallery.tagging), insert(_el$17, createComponent(Show, {
@@ -14614,7 +14937,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     };
     return [rating && (() => {
-      var _el$29 = _tmpl$110(), _el$30 = _el$29.firstChild, _el$31 = _el$30.firstChild, _el$32 = _el$31.nextSibling, _el$33 = _el$30.nextSibling, _el$34 = _el$33.firstChild;
+      var _el$29 = _tmpl$111(), _el$30 = _el$29.firstChild, _el$31 = _el$30.firstChild, _el$32 = _el$31.nextSibling, _el$33 = _el$30.nextSibling, _el$34 = _el$33.firstChild;
       return _el$29.$$pointerdown = (event) => {
         ratingPointerType = event.pointerType, event.pointerType !== "mouse" && setRatingPreview(null);
       }, _el$29.addEventListener("pointercancel", () => {
@@ -14642,7 +14965,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       })), insert(_el$34, ratingLabel), insert(_el$33, (() => {
         var _c$3 = memo(() => !!ratingCount());
         return () => _c$3() && (() => {
-          var _el$35 = _tmpl$103();
+          var _el$35 = _tmpl$104();
           return insert(_el$35, ratingCount), _el$35;
         })();
       })(), null), createRenderEffect((_p$) => {
@@ -14718,7 +15041,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
   function TouchGalleryActionsMenu(props) {
     let [open, setOpen] = createSignal(!1), root;
     return (() => {
-      var _el$36 = _tmpl$113(), _el$37 = _el$36.firstChild, _ref$ = root;
+      var _el$36 = _tmpl$114(), _el$37 = _el$36.firstChild, _ref$ = root;
       return typeof _ref$ == "function" ? use(_ref$, _el$36) : root = _el$36, _el$37.$$click = (event) => {
         event.stopPropagation(), setOpen((value) => !value);
       }, insert(_el$37, createComponent(Icon2, {
@@ -15234,7 +15557,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }), _el$81;
     })();
   }
-  var _tmpl$58, _tmpl$219, _tmpl$313, _tmpl$411, _tmpl$59, _tmpl$68, _tmpl$77, _tmpl$84, _tmpl$94, _tmpl$03, _tmpl$110, _tmpl$103, _tmpl$113, _tmpl$123, _tmpl$132, _tmpl$142, _tmpl$152, _tmpl$162, _tmpl$172, _tmpl$182, _tmpl$192, _tmpl$202, _tmpl$2110, _tmpl$222, _tmpl$232, _tmpl$242, _tmpl$252, _tmpl$262, _tmpl$272, RATING_STAR_INDEXES, GALLERY_FAVORITE_ICON_SIZE, TAG_NAMESPACE_PREFIXES, init_GalleryInfoPanel = __esm({
+  var _tmpl$58, _tmpl$219, _tmpl$313, _tmpl$411, _tmpl$59, _tmpl$68, _tmpl$78, _tmpl$84, _tmpl$94, _tmpl$03, _tmpl$111, _tmpl$104, _tmpl$114, _tmpl$123, _tmpl$132, _tmpl$142, _tmpl$152, _tmpl$162, _tmpl$172, _tmpl$182, _tmpl$192, _tmpl$202, _tmpl$2110, _tmpl$222, _tmpl$232, _tmpl$242, _tmpl$252, _tmpl$262, _tmpl$272, RATING_STAR_INDEXES, GALLERY_FAVORITE_ICON_SIZE, TAG_NAMESPACE_PREFIXES, init_GalleryInfoPanel = __esm({
     "src/components/TouchUI/GalleryInfoPanel.tsx"() {
       "use strict";
       init_web();
@@ -15258,7 +15581,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       init_BackToTop();
       init_Widgets();
       init_ExternalDom();
-      _tmpl$58 = /* @__PURE__ */ template("<div>"), _tmpl$219 = /* @__PURE__ */ template('<section class="flex box-border w-full flex-col ui-mb-sm ehp-color-site-text font-sans"><div class="ehpeek-touch-gallery-summary-container relative grid min-h-[clamp(130px,21vh,170px)] ui-pt-sm safe-pr-sm safe-pl-sm ehp-color-site-surface ehp-color-site-text"><div><div class="ehpeek-touch-gallery-summary-details flex self-stretch min-w-0 flex-col items-start ui-gap-xs pt-1px"><div class="flex min-w-0 w-full flex-none flex-col ui-gap-xs items-start pb-2px"><div class="line-clamp-4 flex-none overflow-hidden [font-size:var(--ui-font-size-lg)] font-400 leading-[1.16] text-left break-anywhere"></div><div class="line-clamp-3 flex-none overflow-hidden opacity-82 textsize-md leading-[1.2] text-left break-anywhere"></div></div><div class="flex min-w-0 max-w-full flex-none items-center ui-gap-sm"><a class="box-border flex-none whitespace-nowrap ui-rounded-xs border border-solid ui-py-xs ui-px-xs text-center textsize-md font-700 leading-[1.1] uppercase no-underline hover:no-underline active:no-underline"></a></div></div><div class="ehpeek-touch-gallery-primary-actions relative z-1 grid grid-cols-[1fr_1fr] min-h-[var(--ui-control-size-xl)] overflow-visible ui-rounded-xs bg-[var(--color-site-elevated)] shadow-[0_2px_10px_var(--color-shadow-panel)]"><div class="contents [direction:ltr]"></div><div class="flex min-w-0 border-0 border-solid border-[var(--color-site-page)] [direction:ltr]"></div></div></div></div><div class="flex flex-col ui-gap-sm ui-pt-md safe-pr-sm ui-pb-sm safe-pl-sm ehp-color-site-page ehp-color-site-text"><div class="grid grid-cols-[repeat(3,minmax(0,1fr))] ui-gap-y-sm ui-gap-x-sm items-center [font-size:var(--ui-font-size-lg)] leading-[1.2] text-center">'), _tmpl$313 = /* @__PURE__ */ template('<div class="ehpeek-touch-gallery-summary-cover flex self-center justify-self-stretch w-full max-h-full aspect-[2/3] items-center justify-center overflow-hidden rounded-3px">'), _tmpl$411 = /* @__PURE__ */ template('<a class="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap opacity-82 textsize-md font-700 leading-[1.1] no-underline hover:underline active:underline">'), _tmpl$59 = /* @__PURE__ */ template('<div class="line-clamp-2 min-w-0 overflow-hidden whitespace-normal break-normal">'), _tmpl$68 = /* @__PURE__ */ template('<div class="grid min-w-0 w-full grid-cols-[max-content_minmax(0,1fr)] items-start ui-gap-x-xs ui-gap-y-sm">'), _tmpl$77 = /* @__PURE__ */ template('<div class="flex flex-col pt-2px"><button type=button><span></span><span aria-hidden=true>'), _tmpl$84 = /* @__PURE__ */ template('<button type=button class="relative inline-flex self-center max-w-full overflow-hidden p-0 border-0 bg-transparent cursor-pointer select-none [touch-action:manipulation] [-webkit-tap-highlight-color:transparent] focus-visible:ui-rounded-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-site-accent)] focus-visible:outline-offset-3px"><span class="flex gap-1px pointer-events-none text-[var(--color-muted)] opacity-40"aria-hidden=true></span><span aria-hidden=true>'), _tmpl$94 = /* @__PURE__ */ template('<div class="text-center textsize-md font-700"aria-live=polite>'), _tmpl$03 = /* @__PURE__ */ template('<div class="grid grid-cols-2 ui-gap-sm ui-pt-md border-0 border-t border-t-[var(--color-site-border-subtle)]"><button type=button class="flex w-full min-h-[var(--ui-control-size-md)] items-center justify-center ui-py-xs ui-px-md ui-rounded-md border cursor-pointer font-inherit text-center textsize-md font-700 leading-[1.1] transition-[filter,transform,box-shadow] duration-120 active:scale-98 disabled:opacity-50 disabled:cursor-default border-[var(--color-site-accent)] bg-[var(--color-site-accent)] text-[var(--color-site-surface)] shadow-[0_2px_8px_var(--color-shadow-panel)] hover:brightness-108"></button><button type=button class="flex w-full min-h-[var(--ui-control-size-md)] items-center justify-center ui-py-xs ui-px-md ui-rounded-md border cursor-pointer font-inherit text-center textsize-md font-700 leading-[1.1] transition-[filter,transform,box-shadow] duration-120 active:scale-98 disabled:opacity-50 disabled:cursor-default border-[var(--color-site-border-subtle)] bg-[var(--color-site-surface)] text-[var(--color-site-text)] hover:bg-[var(--color-site-item-hover)]">'), _tmpl$110 = /* @__PURE__ */ template('<button type=button class="flex w-[65%] max-w-full flex-none self-end flex-col items-end ui-gap-xs mt-auto p-0 border-0 bg-transparent ehp-color-site-text font-inherit text-right cursor-pointer select-none [touch-action:manipulation] [-webkit-tap-highlight-color:transparent] focus-visible:ui-rounded-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-site-accent)] focus-visible:outline-offset-3px"><div class="relative inline-flex [&amp;_.ehpeek-icon]:w-[var(--ui-icon-size-lg)] [&amp;_.ehpeek-icon]:h-[var(--ui-icon-size-lg)]"><span class="flex gap-1px text-[var(--color-muted)] opacity-40"aria-hidden=true></span><span aria-hidden=true></span></div><div class="flex items-center justify-end ui-gap-xs text-[var(--color-muted)] [font-size:var(--ui-font-size-lg)] leading-[1.15] whitespace-nowrap"><span aria-live=polite>'), _tmpl$103 = /* @__PURE__ */ template('<span class="flex-none ui-pl-xs border-0 border-l border-[var(--color-site-border-subtle)] opacity-75">'), _tmpl$113 = /* @__PURE__ */ template('<div class="relative flex min-w-0 items-center justify-center"><button type=button class="inline-flex w-[var(--ui-control-size-md)] h-[var(--ui-control-size-md)] items-center justify-center border-0 bg-transparent ehp-color-site-text"aria-haspopup=menu>'), _tmpl$123 = /* @__PURE__ */ template('<section class=contents><div class="box-border min-h-[var(--ui-control-size-sm)] whitespace-nowrap ui-rounded-xl bg-[var(--color-site-elevated)] ui-py-xs ui-px-md text-center lowercase ehp-color-site-accent textsize-md font-600"></div><div class="flex flex-wrap ui-gap-xs">'), _tmpl$132 = /* @__PURE__ */ template('<a class="ehpeek-touch-gallery-tag inline-flex flex-none box-border max-w-full min-h-[var(--ui-control-size-sm)] items-center overflow-hidden text-ellipsis whitespace-nowrap appearance-none m-0 py-0 ui-rounded-xl border border-[var(--color-site-border-subtle)] bg-[var(--color-site-surface)] ui-px-lg ehp-color-site-text font-inherit font-700 textsize-md cursor-pointer select-text no-underline transition-[border-color,background-color,color] duration-120 hover:border-[var(--color-site-border)] hover:bg-[var(--color-site-accent-hover)] hover:ehp-color-site-accent">'), _tmpl$142 = /* @__PURE__ */ template('<div role=dialog aria-modal=true><div class="box-border flex w-full max-w-[calc(var(--ui-control-size-xl)*5.25)] max-h-[calc(100dvh-(var(--ui-space-lg)*2))] flex-col overflow-x-hidden overflow-y-auto overscroll-contain whitespace-nowrap border ehp-color-site-border ui-rounded-md ehp-color-site-elevated shadow-xl"role=menu>'), _tmpl$152 = /* @__PURE__ */ template("<button type=button role=menuitem><span>"), _tmpl$162 = /* @__PURE__ */ template('<div class="absolute top-full left-0 right-0 z-2 ui-mt-xs max-h-240px overflow-y-auto overscroll-contain ui-rounded-md border ehp-color-site-border ehp-color-site-elevated shadow-xl"role=listbox>'), _tmpl$172 = /* @__PURE__ */ template('<div class="flex flex-col ui-gap-sm ehp-color-site-text textsize-md font-600"><span></span><div class=relative><button type=button class="flex box-border w-full min-h-[var(--ui-control-size-md)] items-center justify-between ui-gap-md ui-rounded-md border ehp-color-site-border !bg-transparent hover:!bg-[var(--color-site-item-hover)] active:!bg-[var(--color-site-item-hover)] ehp-color-site-text ui-px-md font-inherit text-left textsize-md cursor-pointer"aria-haspopup=listbox><span class="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap"></span><span class=flex-none aria-hidden=true>'), _tmpl$182 = /* @__PURE__ */ template('<div class="flex flex-col ui-gap-sm ehp-color-site-text textsize-md font-600"><span></span><div class="overflow-hidden ui-rounded-md border ehp-color-site-border"role=radiogroup>'), _tmpl$192 = /* @__PURE__ */ template('<div class="grid grid-cols-2 ui-gap-md"><button type=button class="flex w-full min-h-[var(--ui-control-size-md)] items-center justify-center ui-py-xs ui-px-md ui-rounded-md border cursor-pointer font-inherit text-center textsize-md font-700 leading-[1.1] transition-[filter,transform,box-shadow] duration-120 active:scale-98 disabled:opacity-50 disabled:cursor-default border-[var(--color-site-border-subtle)] bg-[var(--color-site-surface)] text-[var(--color-site-text)] hover:bg-[var(--color-site-item-hover)]"></button><button type=button class="flex w-full min-h-[var(--ui-control-size-md)] items-center justify-center ui-py-xs ui-px-md ui-rounded-md border cursor-pointer font-inherit text-center textsize-md font-700 leading-[1.1] transition-[filter,transform,box-shadow] duration-120 active:scale-98 disabled:opacity-50 disabled:cursor-default ui-gap-md border-[var(--color-site-accent)] bg-[var(--color-site-accent)] text-[var(--color-site-surface)] shadow-[0_2px_8px_var(--color-shadow-panel)] hover:brightness-108"><span>'), _tmpl$202 = /* @__PURE__ */ template("<button type=button role=option><span>"), _tmpl$2110 = /* @__PURE__ */ template("<button type=button role=radio><span>"), _tmpl$222 = /* @__PURE__ */ template('<span class="contents [&amp;_*]:!bg-transparent [&amp;_*]:!text-inherit"translate=no>'), _tmpl$232 = /* @__PURE__ */ template('<div class="flex flex-col ui-gap-md ui-pt-lg ui-px-lg"><textarea class="box-border min-h-[calc(var(--ui-control-size-xl)*3)] w-full resize-y ui-rounded-md border ehp-color-site-border bg-[var(--color-site-surface)] ui-p-md ehp-color-site-text font-inherit textsize-md leading-[1.4]"></textarea><div class="grid grid-cols-1 ui-gap-md"><button type=button class="min-h-[var(--ui-control-size-md)] ui-rounded-md border border-[var(--color-site-accent)] bg-[var(--color-site-accent)] text-[var(--color-site-surface)] font-inherit textsize-md font-700">'), _tmpl$242 = /* @__PURE__ */ template('<div class="relative z-2 min-w-0"><button type=button class="flex min-w-0 w-full h-full ui-hit-min-h-xl flex-col items-center justify-center ui-gap-xs ui-py-md ui-px-lg border-0 bg-transparent ehp-color-site-text text-center uppercase [touch-action:manipulation] [font-size:var(--ui-font-size-lg)] font-700 normal-case"aria-haspopup=menu><span class="block leading-[1.15]"></span><span class="block opacity-78 normal-case"aria-hidden=true>'), _tmpl$252 = /* @__PURE__ */ template('<button type=button class="flex box-border w-full ui-hit-min-h-md items-center ui-gap-md ui-py-xs ui-px-lg border-0 border-b ehp-color-site-border-subtle-b bg-transparent ehp-color-site-text font-inherit textsize-md leading-[1.2] text-left cursor-pointer"><span class="flex-none ehp-color-site-text"aria-hidden=true></span><span>'), _tmpl$262 = /* @__PURE__ */ template('<div class="flex box-border w-full ui-hit-min-h-md items-center ui-gap-md ui-py-xs ui-px-lg border-0 border-b ehp-color-site-border-subtle-b bg-transparent ehp-color-site-text font-inherit textsize-md leading-[1.2] text-left">'), _tmpl$272 = /* @__PURE__ */ template('<button type=button class="flex box-border w-full ui-hit-min-h-md items-center ui-gap-md ui-py-xs ui-px-lg border-0 border-b ehp-color-site-border-subtle-b bg-transparent ehp-color-site-text font-inherit textsize-md leading-[1.2] text-left cursor-pointer"><span class="flex-none ehp-color-site-text"aria-hidden=true></span><span></span><span aria-hidden=true>'), RATING_STAR_INDEXES = [0, 1, 2, 3, 4], GALLERY_FAVORITE_ICON_SIZE = "var(--ui-icon-size-lg)", TAG_NAMESPACE_PREFIXES = {
+      _tmpl$58 = /* @__PURE__ */ template("<div>"), _tmpl$219 = /* @__PURE__ */ template('<section class="flex box-border w-full flex-col ui-mb-sm ehp-color-site-text font-sans"><div class="ehpeek-touch-gallery-summary-container relative grid min-h-[clamp(130px,21vh,170px)] ui-pt-sm safe-pr-sm safe-pl-sm ehp-color-site-surface ehp-color-site-text"><div><div class="ehpeek-touch-gallery-summary-details flex self-stretch min-w-0 flex-col items-start ui-gap-xs pt-1px"><div class="flex min-w-0 w-full flex-none flex-col ui-gap-xs items-start pb-2px"><div class="line-clamp-4 flex-none overflow-hidden [font-size:var(--ui-font-size-lg)] font-400 leading-[1.16] text-left break-anywhere"></div><div class="line-clamp-3 flex-none overflow-hidden opacity-82 textsize-md leading-[1.2] text-left break-anywhere"></div></div><div class="flex min-w-0 max-w-full flex-none items-center ui-gap-sm"><a class="box-border flex-none whitespace-nowrap ui-rounded-xs border border-solid ui-py-xs ui-px-xs text-center textsize-md font-700 leading-[1.1] uppercase no-underline hover:no-underline active:no-underline"></a></div></div><div class="ehpeek-touch-gallery-primary-actions relative z-1 grid grid-cols-[1fr_1fr] min-h-[var(--ui-control-size-xl)] overflow-visible ui-rounded-xs bg-[var(--color-site-elevated)] shadow-[0_2px_10px_var(--color-shadow-panel)]"><div class="contents [direction:ltr]"></div><div class="flex min-w-0 border-0 border-solid border-[var(--color-site-page)] [direction:ltr]"></div></div></div></div><div class="flex flex-col ui-gap-sm ui-pt-md safe-pr-sm ui-pb-sm safe-pl-sm ehp-color-site-page ehp-color-site-text"><div class="grid grid-cols-[repeat(3,minmax(0,1fr))] ui-gap-y-sm ui-gap-x-sm items-center [font-size:var(--ui-font-size-lg)] leading-[1.2] text-center">'), _tmpl$313 = /* @__PURE__ */ template('<div class="ehpeek-touch-gallery-summary-cover flex self-center justify-self-stretch w-full max-h-full aspect-[2/3] items-center justify-center overflow-hidden rounded-3px">'), _tmpl$411 = /* @__PURE__ */ template('<a class="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap opacity-82 textsize-md font-700 leading-[1.1] no-underline hover:underline active:underline">'), _tmpl$59 = /* @__PURE__ */ template('<div class="line-clamp-2 min-w-0 overflow-hidden whitespace-normal break-normal">'), _tmpl$68 = /* @__PURE__ */ template('<div class="grid min-w-0 w-full grid-cols-[max-content_minmax(0,1fr)] items-start ui-gap-x-xs ui-gap-y-sm">'), _tmpl$78 = /* @__PURE__ */ template('<div class="flex flex-col pt-2px"><button type=button><span></span><span aria-hidden=true>'), _tmpl$84 = /* @__PURE__ */ template('<button type=button class="relative inline-flex self-center max-w-full overflow-hidden p-0 border-0 bg-transparent cursor-pointer select-none [touch-action:manipulation] [-webkit-tap-highlight-color:transparent] focus-visible:ui-rounded-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-site-accent)] focus-visible:outline-offset-3px"><span class="flex gap-1px pointer-events-none text-[var(--color-muted)] opacity-40"aria-hidden=true></span><span aria-hidden=true>'), _tmpl$94 = /* @__PURE__ */ template('<div class="text-center textsize-md font-700"aria-live=polite>'), _tmpl$03 = /* @__PURE__ */ template('<div class="grid grid-cols-2 ui-gap-sm ui-pt-md border-0 border-t border-t-[var(--color-site-border-subtle)]"><button type=button class="flex w-full min-h-[var(--ui-control-size-md)] items-center justify-center ui-py-xs ui-px-md ui-rounded-md border cursor-pointer font-inherit text-center textsize-md font-700 leading-[1.1] transition-[filter,transform,box-shadow] duration-120 active:scale-98 disabled:opacity-50 disabled:cursor-default border-[var(--color-site-accent)] bg-[var(--color-site-accent)] text-[var(--color-site-surface)] shadow-[0_2px_8px_var(--color-shadow-panel)] hover:brightness-108"></button><button type=button class="flex w-full min-h-[var(--ui-control-size-md)] items-center justify-center ui-py-xs ui-px-md ui-rounded-md border cursor-pointer font-inherit text-center textsize-md font-700 leading-[1.1] transition-[filter,transform,box-shadow] duration-120 active:scale-98 disabled:opacity-50 disabled:cursor-default border-[var(--color-site-border-subtle)] bg-[var(--color-site-surface)] text-[var(--color-site-text)] hover:bg-[var(--color-site-item-hover)]">'), _tmpl$111 = /* @__PURE__ */ template('<button type=button class="flex w-[65%] max-w-full flex-none self-end flex-col items-end ui-gap-xs mt-auto p-0 border-0 bg-transparent ehp-color-site-text font-inherit text-right cursor-pointer select-none [touch-action:manipulation] [-webkit-tap-highlight-color:transparent] focus-visible:ui-rounded-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-site-accent)] focus-visible:outline-offset-3px"><div class="relative inline-flex [&amp;_.ehpeek-icon]:w-[var(--ui-icon-size-lg)] [&amp;_.ehpeek-icon]:h-[var(--ui-icon-size-lg)]"><span class="flex gap-1px text-[var(--color-muted)] opacity-40"aria-hidden=true></span><span aria-hidden=true></span></div><div class="flex items-center justify-end ui-gap-xs text-[var(--color-muted)] [font-size:var(--ui-font-size-lg)] leading-[1.15] whitespace-nowrap"><span aria-live=polite>'), _tmpl$104 = /* @__PURE__ */ template('<span class="flex-none ui-pl-xs border-0 border-l border-[var(--color-site-border-subtle)] opacity-75">'), _tmpl$114 = /* @__PURE__ */ template('<div class="relative flex min-w-0 items-center justify-center"><button type=button class="inline-flex w-[var(--ui-control-size-md)] h-[var(--ui-control-size-md)] items-center justify-center border-0 bg-transparent ehp-color-site-text"aria-haspopup=menu>'), _tmpl$123 = /* @__PURE__ */ template('<section class=contents><div class="box-border min-h-[var(--ui-control-size-sm)] whitespace-nowrap ui-rounded-xl bg-[var(--color-site-elevated)] ui-py-xs ui-px-md text-center lowercase ehp-color-site-accent textsize-md font-600"></div><div class="flex flex-wrap ui-gap-xs">'), _tmpl$132 = /* @__PURE__ */ template('<a class="ehpeek-touch-gallery-tag inline-flex flex-none box-border max-w-full min-h-[var(--ui-control-size-sm)] items-center overflow-hidden text-ellipsis whitespace-nowrap appearance-none m-0 py-0 ui-rounded-xl border border-[var(--color-site-border-subtle)] bg-[var(--color-site-surface)] ui-px-lg ehp-color-site-text font-inherit font-700 textsize-md cursor-pointer select-text no-underline transition-[border-color,background-color,color] duration-120 hover:border-[var(--color-site-border)] hover:bg-[var(--color-site-accent-hover)] hover:ehp-color-site-accent">'), _tmpl$142 = /* @__PURE__ */ template('<div role=dialog aria-modal=true><div class="box-border flex w-full max-w-[calc(var(--ui-control-size-xl)*5.25)] max-h-[calc(100dvh-(var(--ui-space-lg)*2))] flex-col overflow-x-hidden overflow-y-auto overscroll-contain whitespace-nowrap border ehp-color-site-border ui-rounded-md ehp-color-site-elevated shadow-xl"role=menu>'), _tmpl$152 = /* @__PURE__ */ template("<button type=button role=menuitem><span>"), _tmpl$162 = /* @__PURE__ */ template('<div class="absolute top-full left-0 right-0 z-2 ui-mt-xs max-h-240px overflow-y-auto overscroll-contain ui-rounded-md border ehp-color-site-border ehp-color-site-elevated shadow-xl"role=listbox>'), _tmpl$172 = /* @__PURE__ */ template('<div class="flex flex-col ui-gap-sm ehp-color-site-text textsize-md font-600"><span></span><div class=relative><button type=button class="flex box-border w-full min-h-[var(--ui-control-size-md)] items-center justify-between ui-gap-md ui-rounded-md border ehp-color-site-border !bg-transparent hover:!bg-[var(--color-site-item-hover)] active:!bg-[var(--color-site-item-hover)] ehp-color-site-text ui-px-md font-inherit text-left textsize-md cursor-pointer"aria-haspopup=listbox><span class="min-w-0 overflow-hidden text-ellipsis whitespace-nowrap"></span><span class=flex-none aria-hidden=true>'), _tmpl$182 = /* @__PURE__ */ template('<div class="flex flex-col ui-gap-sm ehp-color-site-text textsize-md font-600"><span></span><div class="overflow-hidden ui-rounded-md border ehp-color-site-border"role=radiogroup>'), _tmpl$192 = /* @__PURE__ */ template('<div class="grid grid-cols-2 ui-gap-md"><button type=button class="flex w-full min-h-[var(--ui-control-size-md)] items-center justify-center ui-py-xs ui-px-md ui-rounded-md border cursor-pointer font-inherit text-center textsize-md font-700 leading-[1.1] transition-[filter,transform,box-shadow] duration-120 active:scale-98 disabled:opacity-50 disabled:cursor-default border-[var(--color-site-border-subtle)] bg-[var(--color-site-surface)] text-[var(--color-site-text)] hover:bg-[var(--color-site-item-hover)]"></button><button type=button class="flex w-full min-h-[var(--ui-control-size-md)] items-center justify-center ui-py-xs ui-px-md ui-rounded-md border cursor-pointer font-inherit text-center textsize-md font-700 leading-[1.1] transition-[filter,transform,box-shadow] duration-120 active:scale-98 disabled:opacity-50 disabled:cursor-default ui-gap-md border-[var(--color-site-accent)] bg-[var(--color-site-accent)] text-[var(--color-site-surface)] shadow-[0_2px_8px_var(--color-shadow-panel)] hover:brightness-108"><span>'), _tmpl$202 = /* @__PURE__ */ template("<button type=button role=option><span>"), _tmpl$2110 = /* @__PURE__ */ template("<button type=button role=radio><span>"), _tmpl$222 = /* @__PURE__ */ template('<span class="contents [&amp;_*]:!bg-transparent [&amp;_*]:!text-inherit"translate=no>'), _tmpl$232 = /* @__PURE__ */ template('<div class="flex flex-col ui-gap-md ui-pt-lg ui-px-lg"><textarea class="box-border min-h-[calc(var(--ui-control-size-xl)*3)] w-full resize-y ui-rounded-md border ehp-color-site-border bg-[var(--color-site-surface)] ui-p-md ehp-color-site-text font-inherit textsize-md leading-[1.4]"></textarea><div class="grid grid-cols-1 ui-gap-md"><button type=button class="min-h-[var(--ui-control-size-md)] ui-rounded-md border border-[var(--color-site-accent)] bg-[var(--color-site-accent)] text-[var(--color-site-surface)] font-inherit textsize-md font-700">'), _tmpl$242 = /* @__PURE__ */ template('<div class="relative z-2 min-w-0"><button type=button class="flex min-w-0 w-full h-full ui-hit-min-h-xl flex-col items-center justify-center ui-gap-xs ui-py-md ui-px-lg border-0 bg-transparent ehp-color-site-text text-center uppercase [touch-action:manipulation] [font-size:var(--ui-font-size-lg)] font-700 normal-case"aria-haspopup=menu><span class="block leading-[1.15]"></span><span class="block opacity-78 normal-case"aria-hidden=true>'), _tmpl$252 = /* @__PURE__ */ template('<button type=button class="flex box-border w-full ui-hit-min-h-md items-center ui-gap-md ui-py-xs ui-px-lg border-0 border-b ehp-color-site-border-subtle-b bg-transparent ehp-color-site-text font-inherit textsize-md leading-[1.2] text-left cursor-pointer"><span class="flex-none ehp-color-site-text"aria-hidden=true></span><span>'), _tmpl$262 = /* @__PURE__ */ template('<div class="flex box-border w-full ui-hit-min-h-md items-center ui-gap-md ui-py-xs ui-px-lg border-0 border-b ehp-color-site-border-subtle-b bg-transparent ehp-color-site-text font-inherit textsize-md leading-[1.2] text-left">'), _tmpl$272 = /* @__PURE__ */ template('<button type=button class="flex box-border w-full ui-hit-min-h-md items-center ui-gap-md ui-py-xs ui-px-lg border-0 border-b ehp-color-site-border-subtle-b bg-transparent ehp-color-site-text font-inherit textsize-md leading-[1.2] text-left cursor-pointer"><span class="flex-none ehp-color-site-text"aria-hidden=true></span><span></span><span aria-hidden=true>'), RATING_STAR_INDEXES = [0, 1, 2, 3, 4], GALLERY_FAVORITE_ICON_SIZE = "var(--ui-icon-size-lg)", TAG_NAMESPACE_PREFIXES = {
         artist: "a",
         character: "c",
         cosplayer: "cos",
@@ -17745,6 +18068,7 @@ html:has(#ehpeek-ui-state.ehpeek-pointer-mouse)
       scrollTtbScale: state.reader.scrollTtbScale.value,
       scrollHorizontalScale: state.reader.scrollHorizontalScale.value,
       leftHandedControls: state.app.leftHandedControls.value,
+      statusBarMode: state.reader.statusBarMode.value,
       previewDirection: state.gallery.scrollPreviewDirection.value
     };
   }
@@ -17754,6 +18078,7 @@ html:has(#ehpeek-ui-state.ehpeek-pointer-mouse)
       landscapeControls: (controls) => saveControls(state.reader.landscapeControls, controls),
       scrollTtbScale: (scale) => state.reader.scrollTtbScale.set(scale),
       scrollHorizontalScale: (scale) => state.reader.scrollHorizontalScale.set(scale),
+      statusBarMode: (mode) => state.reader.statusBarMode.set(mode),
       previewDirection: (direction) => state.gallery.scrollPreviewDirection.set(direction),
       embeddedPreviewDirection: onEmbeddedDirectionChange
     };
@@ -18522,7 +18847,7 @@ html:has(#ehpeek-ui-state.ehpeek-pointer-mouse)
       return;
     let label = `EhPeek ${activeTexts.settings.readerLabel}`;
     mount.mount(() => (() => {
-      var _el$7 = _tmpl$78();
+      var _el$7 = _tmpl$79();
       return insert(_el$7, createComponent(LauncherButton, {
         icon: "book-open",
         label,
@@ -18701,7 +19026,7 @@ html:has(#ehpeek-ui-state.ehpeek-pointer-mouse)
     }
     injectPage(page2, inject);
   }
-  var _tmpl$70, _tmpl$224, _tmpl$317, _tmpl$414, _tmpl$511, _tmpl$610, _tmpl$78, gState, columns, overlayHost, PRESS_MIN_VISIBLE_MS, PRESS_MOVE_TOLERANCE_PX, UI_INTERACTION_SELECTOR, UI_PRESSABLE_SELECTOR, isDisabledInteraction, pressedInteraction, pressedClearTimer, pendingPress, clearPressedInteraction, showPressedInteraction, releasePressedInteraction, historyRouteActive, init_App = __esm({
+  var _tmpl$70, _tmpl$224, _tmpl$317, _tmpl$414, _tmpl$511, _tmpl$610, _tmpl$79, gState, columns, overlayHost, PRESS_MIN_VISIBLE_MS, PRESS_MOVE_TOLERANCE_PX, UI_INTERACTION_SELECTOR, UI_PRESSABLE_SELECTOR, isDisabledInteraction, pressedInteraction, pressedClearTimer, pendingPress, clearPressedInteraction, showPressedInteraction, releasePressedInteraction, historyRouteActive, init_App = __esm({
     "src/App/index.tsx"() {
       "use strict";
       init_web();
@@ -18741,7 +19066,7 @@ html:has(#ehpeek-ui-state.ehpeek-pointer-mouse)
       init_ui2();
       init_Settings();
       init_GalleryColumns();
-      _tmpl$70 = /* @__PURE__ */ template('<span class="inline-block ml-auto opacity-72 [font-size:0.9em] font-600 whitespace-nowrap">'), _tmpl$224 = /* @__PURE__ */ template('<button type=button class="flex box-border w-full max-w-full min-h-sm items-center gap-sm py-sm px-xs border-0 bg-transparent text-[var(--color-site-accent)] hover:bg-[var(--color-site-accent-hover)] shadow-none cursor-pointer text-left font-inherit [font-size:1.05em] font-700 leading-[1.2]">'), _tmpl$317 = /* @__PURE__ */ template('<span class="block ehp-color-site-accent [font-size:var(--ui-font-size-sm)] font-600 opacity-78 normal-case">'), _tmpl$414 = /* @__PURE__ */ template('<button type=button class="flex min-w-0 w-full h-full ui-hit-min-h-xl flex-col items-center justify-center ui-gap-xs ui-py-md ui-px-lg border-0 bg-transparent ehp-color-site-accent text-center uppercase [touch-action:manipulation] [font-size:var(--ui-font-size-lg)] font-700">'), _tmpl$511 = /* @__PURE__ */ template("<a href=#>"), _tmpl$610 = /* @__PURE__ */ template("<div>"), _tmpl$78 = /* @__PURE__ */ template('<div class="flex w-full justify-center ui-my-sm">'), gState = (() => {
+      _tmpl$70 = /* @__PURE__ */ template('<span class="inline-block ml-auto opacity-72 [font-size:0.9em] font-600 whitespace-nowrap">'), _tmpl$224 = /* @__PURE__ */ template('<button type=button class="flex box-border w-full max-w-full min-h-sm items-center gap-sm py-sm px-xs border-0 bg-transparent text-[var(--color-site-accent)] hover:bg-[var(--color-site-accent-hover)] shadow-none cursor-pointer text-left font-inherit [font-size:1.05em] font-700 leading-[1.2]">'), _tmpl$317 = /* @__PURE__ */ template('<span class="block ehp-color-site-accent [font-size:var(--ui-font-size-sm)] font-600 opacity-78 normal-case">'), _tmpl$414 = /* @__PURE__ */ template('<button type=button class="flex min-w-0 w-full h-full ui-hit-min-h-xl flex-col items-center justify-center ui-gap-xs ui-py-md ui-px-lg border-0 bg-transparent ehp-color-site-accent text-center uppercase [touch-action:manipulation] [font-size:var(--ui-font-size-lg)] font-700">'), _tmpl$511 = /* @__PURE__ */ template("<a href=#>"), _tmpl$610 = /* @__PURE__ */ template("<div>"), _tmpl$79 = /* @__PURE__ */ template('<div class="flex w-full justify-center ui-my-sm">'), gState = (() => {
         let settings2 = settingsMenuState(), [leftHandedControls, setLeftHandedControls2] = createSignal(state.app.leftHandedControls.value), [settingsMenuOpen, setSettingsMenuOpen] = createSignal(!1), [uiScale, setUiScale] = createSignal(currentUiScale());
         return {
           leftHandedControls,
@@ -18860,6 +19185,8 @@ lucide-solid/dist/esm/icons/minimize.mjs:
 lucide-solid/dist/esm/icons/move-horizontal.mjs:
 lucide-solid/dist/esm/icons/move-vertical.mjs:
 lucide-solid/dist/esm/icons/palette.mjs:
+lucide-solid/dist/esm/icons/panel-top.mjs:
+lucide-solid/dist/esm/icons/panel-top-dashed.mjs:
 lucide-solid/dist/esm/icons/pencil.mjs:
 lucide-solid/dist/esm/icons/play.mjs:
 lucide-solid/dist/esm/icons/refresh-cw.mjs:
