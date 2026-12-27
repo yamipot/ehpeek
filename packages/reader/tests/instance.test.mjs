@@ -1051,3 +1051,23 @@ test("closing and reopening reader reconnects progress without remounting previe
   assert.equal(fixture.previewMounts, 1);
   assert.equal(fixture.mounts, 2);
 });
+
+test("preview toggle disables ReadingPreview mounting, openPreview and Reader preview action", async t => {
+  const env = setup(t);
+  const { instance } = env.start({ preview: false });
+  assert.equal(fixture.previewMounts, 0);
+  instance.openPreview(3);
+  assert.equal(instance.activeView, null);
+  await instance.open(2);
+  assert.equal(fixture.readerProps.onOpenPreview, undefined);
+  assert.equal(fixture.previewMounts, 0);
+});
+
+test("autoOpen opens the reader on mount without external ref coordination", async t => {
+  const env = setup(t);
+  const { instance } = env.start({ autoOpen: true, preview: false });
+  await settle();
+  assert.equal(instance.activeView, "reader");
+  assert.equal(fixture.mounts, 1);
+  assert.equal(fixture.readerProps.initPage, 1);
+});

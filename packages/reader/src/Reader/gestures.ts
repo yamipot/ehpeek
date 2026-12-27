@@ -116,7 +116,7 @@ export function createReaderGestures(options: {
     pagedMode() ||
     event.pointerType === "mouse";
   const isPreviewSwipe = (info: PointerDragEnd): boolean => {
-    if (!pagedMode()) {
+    if (!pagedMode() || !ctx.openPreview) {
       return false;
     }
     return controls().direction === "ttb"
@@ -216,7 +216,7 @@ export function createReaderGestures(options: {
       if (isPreviewSwipe(info)) {
         // Preview disables Reader and cancels motion, so alignment must finish before coverage.
         void viewport.moveToPage(ctx.position.page()).then(completed => {
-          if (completed) ctx.openPreview();
+          if (completed) ctx.openPreview?.();
         });
         return;
       }

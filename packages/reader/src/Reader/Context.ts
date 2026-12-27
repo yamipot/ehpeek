@@ -31,8 +31,8 @@ export interface ReaderContext {
   };
   /** Dismiss image zoom first, otherwise ask the host to close Reader. */
   close(): void;
-  /** Open Preview at the displayed reading page. */
-  openPreview(): void;
+  /** Open Preview at the displayed reading page; omitted when Preview is disabled. */
+  openPreview?: () => void;
   /** Report end-screen activation and request closure. */
   finish(): void;
 }

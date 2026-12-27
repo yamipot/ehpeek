@@ -150,14 +150,18 @@ export function ReaderToolbar(props: ReaderToolbarProps) {
         onWheel={stopEvent}
       >
         <div class="ehpeek-reader-floating-actions">
-          <Button
-            class={READER_FLOATING_ICON_ACTION_CLASS}
-            aria-label={texts.gallery.scrollPreview}
-            title={texts.gallery.scrollPreview}
-            onClick={() => ctx.openPreview()}
-          >
-            <Icon name="grid" size={READER_ICON_SIZE} />
-          </Button>
+          <Show when={ctx.openPreview}>
+            {(openPreview) => (
+              <Button
+                class={READER_FLOATING_ICON_ACTION_CLASS}
+                aria-label={texts.gallery.scrollPreview}
+                title={texts.gallery.scrollPreview}
+                onClick={() => openPreview()()}
+              >
+                <Icon name="grid" size={READER_ICON_SIZE} />
+              </Button>
+            )}
+          </Show>
           <Button
             class={READER_FLOATING_ICON_ACTION_CLASS}
             disabled={!FULLSCREEN_SUPPORTED}

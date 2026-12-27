@@ -134,6 +134,10 @@ export type ReaderSettingsState = {
 
 export type ReadingViewOptions = {
   source: ContentSource;
+  /** Enable Scroll Preview UI and gestures; defaults to true. */
+  preview?: boolean;
+  /** Open the reader immediately after mount without waiting for an external ref effect. */
+  autoOpen?: boolean;
   /** Initial preferences; use instance.settings for later changes. */
   settings?: Partial<ReaderSettings>;
   /** Reports changed values per key, including programmatic and prop-driven updates. */

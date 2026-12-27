@@ -16,19 +16,20 @@ export function ReadingView(props: ReadingViewProps) {
   if (!Number.isSafeInteger(options.source.totalPages) || options.source.totalPages < 1) {
     throw new RangeError("A reader needs a positive, finite number of pages.");
   }
+  const previewEnabled = options.preview !== false;
   const host = options.host ?? createOverlayHost(document.body, options.uiScale, options.texts);
   const settings = createReaderSettings(
     options.settings,
     options.onSettingChange,
     options.onSettingsChange,
   );
-  const cache = createPreviewCache(options.source);
+  const cache = previewEnabled ? createPreviewCache(options.source) : null;
   const [progress, setProgress] = createSignal(options.initialProgress ?? null);
   const [readerActions, setReaderActions] = createSignal<ReaderRef | null>(null);
   const [previewProgress, setPreviewProgress] = createSignal<ReadProgressPort | null>(null);
   const [fullscreenActive, setFullscreenActive] = createSignal(host.fullscreen.active());
   const onError = options.onError ?? ((error: unknown) => console.error("[reader]", error));
-  let previewRoot!: HTMLDivElement;
+  let previewRoot: HTMLDivElement | undefined;
 
   type ReaderOpenState = { pageNum: number; placement: ReaderPlacement | null };
   const [readerView, setReaderView] = createSignal<ReaderOpenState | null>(null);
@@ -142,7 +143,7 @@ export function ReadingView(props: ReadingViewProps) {
     },
     openReader: mountReader,
     openPreview(pageNum, mode) {
-      if (disposed) return;
+      if (disposed || !previewEnabled) return;
       previewReturnPage = pageNum;
       if (!preview()) options.history?.push(historyDepth() + 1, "preview");
       setPreview({ mode, pageNum });
@@ -160,7 +161,9 @@ export function ReadingView(props: ReadingViewProps) {
     const syncer = new ReadProgressSyncer(reader.progress, target);
     onCleanup(() => syncer.dispose());
   });
-  createEffect(() => applyUiScale(host.uiScale(), previewRoot));
+  createEffect(() => {
+    if (previewRoot) applyUiScale(host.uiScale(), previewRoot);
+  });
   createEffect(() => {
     if (props.embeddedDirection !== undefined)
       settings.embeddedPreviewDirection.set(props.embeddedDirection);
@@ -242,7 +245,7 @@ export function ReadingView(props: ReadingViewProps) {
           onClose={() => navi.back()}
           onProgress={publishProgress}
           onEnd={() => options.onEnd?.()}
-          onOpenPreview={pageNum => navi.openPreview(pageNum, true)}
+          onOpenPreview={previewEnabled ? (pageNum => navi.openPreview(pageNum, true)) : undefined}
           onToggleFullscreen={toggleFullscreen}
           settings={settings}
           customization={{
@@ -276,7 +279,7 @@ export function ReadingView(props: ReadingViewProps) {
     pendingMount?.resolve();
     pendingMount = null;
     options.onReaderMount?.(false);
-    cache.dispose();
+    cache?.dispose();
     props.instanceRef?.(null);
     void (async () => {
       await opening?.catch(onError);
@@ -294,41 +297,53 @@ export function ReadingView(props: ReadingViewProps) {
       return top === "overlay-preview" || top === "embedded-preview" ? "preview" : top;
     },
     open: (pageNum = options.source.initialPageNum, fullscreen = false) => openReader(pageNum, fullscreen),
-    openPreview: (pageNum = progress() ?? options.source.initialPageNum) => navi.openPreview(pageNum),
+    openPreview: (pageNum = progress() ?? options.source.initialPageNum) => {
+      if (previewEnabled) navi.openPreview(pageNum);
+    },
   };
-  onMount(() => props.instanceRef?.(instance));
+  onMount(() => {
+    props.instanceRef?.(instance);
+    if (options.autoOpen) {
+      void openReader(
+        options.initialProgress ?? options.source.initialPageNum,
+        options.fullscreenOnOpen ?? false,
+      ).catch(onError);
+    }
+  });
 
   return (
     <OverlayHostProvider host={host}>
-      <div ref={previewRoot} class="ehpeek-ui-root ehpeek-reading-view">
-        <ReadingPreview
-          disabled={props.disabled ?? false}
-          embeddedDisabled={embeddedPreviewDisabled()}
-          openState={preview()}
-          progressRef={(port) => {
-            setPreviewProgress(port);
-            const page = progress();
-            if (page !== null) port?.setProgress(page);
-          }}
-          initialProgress={options.initialProgress}
-          embeddedDirection={settings.embeddedPreviewDirection.value()}
-          fillEmbeddedContainer={props.fillPreviewContainer ?? (() => false)}
-          leftHandedControls={settings.leftHandedControls.value}
-          onReturnPageChange={(pageNum) => { previewReturnPage = pageNum; }}
-          onClose={(pageNum) => {
-            previewReturnPage = pageNum;
-            navi.back();
-          }}
-          onOpenOverlay={pageNum => navi.openPreview(pageNum)}
-          onSelectPage={page => { void openReader(page, true).catch(onError); }}
-          onLoadError={onError}
-          onEmbeddedDirectionChange={settings.embeddedPreviewDirection.set}
-          onReadDirectionChange={settings.previewDirection.set}
-          previewCache={cache}
-          readDirection={settings.previewDirection.value()}
-          replaceOriginalPreview={props.embeddedPreview ?? false}
-        />
-      </div>
+      <Show when={previewEnabled}>
+        <div ref={previewRoot} class="ehpeek-ui-root ehpeek-reading-view">
+          <ReadingPreview
+            disabled={props.disabled ?? false}
+            embeddedDisabled={embeddedPreviewDisabled()}
+            openState={preview()}
+            progressRef={(port) => {
+              setPreviewProgress(port);
+              const page = progress();
+              if (page !== null) port?.setProgress(page);
+            }}
+            initialProgress={options.initialProgress}
+            embeddedDirection={settings.embeddedPreviewDirection.value()}
+            fillEmbeddedContainer={props.fillPreviewContainer ?? (() => false)}
+            leftHandedControls={settings.leftHandedControls.value}
+            onReturnPageChange={(pageNum) => { previewReturnPage = pageNum; }}
+            onClose={(pageNum) => {
+              previewReturnPage = pageNum;
+              navi.back();
+            }}
+            onOpenOverlay={pageNum => navi.openPreview(pageNum)}
+            onSelectPage={page => { void openReader(page, true).catch(onError); }}
+            onLoadError={onError}
+            onEmbeddedDirectionChange={settings.embeddedPreviewDirection.set}
+            onReadDirectionChange={settings.previewDirection.set}
+            previewCache={cache!}
+            readDirection={settings.previewDirection.value()}
+            replaceOriginalPreview={props.embeddedPreview ?? false}
+          />
+        </div>
+      </Show>
       <Show when={readerView()} keyed>{(view) => (
         <ErrorBoundary fallback={(error) => {
           if (pendingMount) pendingMount.reject(error);

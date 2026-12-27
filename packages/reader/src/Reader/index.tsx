@@ -50,8 +50,8 @@ export interface ReaderProps {
   onProgress(page: ReaderPage): void;
   /** Activating the end screen reports completion before requesting closure. */
   onEnd(): void;
-  /** Request Preview at the current reading page. */
-  onOpenPreview(pageNum: number): void;
+  /** Request Preview at the current reading page; omitted when Preview is disabled. */
+  onOpenPreview?: (pageNum: number) => void;
   /** Request a browser fullscreen change; the host owns that lifecycle. */
   onToggleFullscreen(): void;
 }
@@ -229,11 +229,14 @@ export function Reader(props: ReaderProps) {
       setClosing(true);
     }
   }
+  function openPreview(): void {
+    props.onOpenPreview?.(page());
+  }
   const ctx: ReaderContext = {
     source, settings, orientation, position, loading, scrollScale, firstPageSeparate: [firstPageSeparate, setFirstPageSeparate], disabled, refs,
     customization: untrack(() => props.customization) ?? {},
     close,
-    openPreview: () => props.onOpenPreview(page()),
+    openPreview: untrack(() => props.onOpenPreview) ? openPreview : undefined,
     finish: () => { props.onEnd(); close(); },
   };
 
