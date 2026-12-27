@@ -337,6 +337,7 @@ export function ReadingView(props: ReadingViewProps) {
                   : undefined,
               }}
               fullscreenActive={fullscreenActive()}
+              tapEndToExit={options.tapEndToExit}
               initPage={initPage}
               source={chapter.source}
               chapter={chapterControl}

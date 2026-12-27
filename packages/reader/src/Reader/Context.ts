@@ -22,6 +22,7 @@ export interface ReaderChapterControl {
 export interface ReaderContext {
   source: ContentSource;
   chapter?: ReaderChapterControl;
+  tapEndToExit: boolean;
   settings: ReaderSettingsState;
   /** Selects portrait or landscape preferences as the screen rotates. */
   orientation: Accessor<ReaderOrientation>;

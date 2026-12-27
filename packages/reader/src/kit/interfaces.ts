@@ -165,6 +165,8 @@ export type ReadingViewOptions = {
   preview?: boolean;
   /** Open the reader immediately after mount without waiting for an external ref effect. */
   autoOpen?: boolean;
+  /** Exit the reader when tapping the end screen with no next chapter; defaults to true. */
+  tapEndToExit?: boolean;
   /** Optional chapter switching; enables chapter controls and end-of-chapter continuation. */
   chapters?: ChapterNavigation;
   /** Initial preferences; use instance.settings for later changes. */

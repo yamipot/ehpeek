@@ -38,6 +38,8 @@ export interface ReaderProps {
   disabled?: boolean;
   /** Controls the fullscreen button and clock; layout uses the actual container size. */
   fullscreenActive: boolean;
+  /** Exit the reader when tapping the end screen with no next chapter; defaults to true. */
+  tapEndToExit?: boolean;
   /** Number of neighboring pages retained on each side of the reading page. */
   renderWindowSize?: number;
   /** Number of pages to prefetch ahead of the visible reading range. */
@@ -234,8 +236,9 @@ export function Reader(props: ReaderProps) {
   function openPreview(): void {
     props.onOpenPreview?.(page());
   }
+  const tapEndToExit = untrack(() => props.tapEndToExit ?? true);
   const ctx: ReaderContext = {
-    source, chapter: untrack(() => props.chapter), settings, orientation, position, loading, scrollScale, firstPageSeparate: [firstPageSeparate, setFirstPageSeparate], disabled, refs,
+    source, chapter: untrack(() => props.chapter), tapEndToExit, settings, orientation, position, loading, scrollScale, firstPageSeparate: [firstPageSeparate, setFirstPageSeparate], disabled, refs,
     customization: untrack(() => props.customization) ?? {},
     close,
     openPreview: untrack(() => props.onOpenPreview) ? openPreview : undefined,
@@ -245,7 +248,7 @@ export function Reader(props: ReaderProps) {
         props.chapter.goNext();
         return;
       }
-      close();
+      if (tapEndToExit) close();
     },
   };
 

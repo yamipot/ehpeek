@@ -128,7 +128,7 @@ export function createReaderGestures(options: {
   const runSingleTap = (info: PointerDragEnd, event: PointerEvent | MouseEvent): void => {
     if (zoomImage() !== null) {
       event.preventDefault();
-    } else if (viewport.isHitEndPage(info)) {
+    } else if (viewport.isHitEndPage(info) && (ctx.tapEndToExit || ctx.chapter?.info().hasNext)) {
       suppressTrailingClick();
       ctx.finish();
     } else {

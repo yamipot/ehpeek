@@ -23,7 +23,7 @@ export function ReaderPageView(props: ReaderPageViewProps) {
   const text = () => kind() === "end"
     ? (chapterLoadingNext() ? texts.reader.loadingChapter
       : hasNextChapter() ? texts.reader.nextChapterPrompt
-      : texts.reader.end)
+      : ctx.tapEndToExit ? texts.reader.end : texts.reader.endReached)
     : kind() === "blank" ? "" : String(props.pageNum);
   const image = () => resource()?.element;
   const stop = (event: Event) => { event.preventDefault(); event.stopPropagation(); };
