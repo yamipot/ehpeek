@@ -68,11 +68,23 @@ type PageSlot = {
 
 export function ReaderViewport(props: ReaderViewportProps) {
   const ctx = useReaderContext();
-  const controls = () => getReaderControls(ctx);
-  const pageLayout = () => controls().pageLayout === "double" && controls().firstPageSeparate && ctx.position.page() === 1 ? "single" : controls().pageLayout;
-  const pagedMode = () => controls().navigationMode === "paged";
+  // Mode, direction, layout setting and fullscreen are fixed per mount; Reader remounts Viewport when they change.
+  const initialControls = untrack(() => getReaderControls(ctx));
+  const navigationMode = initialControls.navigationMode;
+  const direction = initialControls.direction;
+  const configuredPageLayout = initialControls.pageLayout;
+  const firstPageSeparate = initialControls.firstPageSeparate;
+  const pagedMode = navigationMode === "paged";
+  const scrolling = !pagedMode;
+  const horizontalAxis = direction !== "ttb";
+  const verticalScrolling = scrolling && !horizontalAxis;
+  const horizontalScrolling = scrolling && horizontalAxis;
+  const scrollAxis = verticalScrolling ? "vertical" : horizontalScrolling ? "horizontal" : null;
+  const pageLayout = () =>
+    configuredPageLayout === "double" && firstPageSeparate && ctx.position.page() === 1
+      ? "single"
+      : configuredPageLayout;
   const initPageNum = untrack(() => props.initPage);
-  const horizontalAxis = () => controls().direction !== "ttb";
   const [slots, setSlots] = createSignal<PageSlot[]>([]);
   const [revision, setRevision] = createSignal(0);
   const [size, setSize] = createSignal<ReaderViewportSize | null>(null);
@@ -106,7 +118,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
     anchor: ViewportCenterAnchor,
     leadingSpacerWidth: number,
   ): number | null => {
-    const orderedSlots = controls().direction === "rtl" ? pageSlots.slice().reverse() : pageSlots;
+    const orderedSlots = direction === "rtl" ? pageSlots.slice().reverse() : pageSlots;
     let offset = leadingSpacerWidth;
     for (const slot of orderedSlots) {
       const extent = slot.frameWidth + PAGE_SLOT_SPACING;
@@ -133,14 +145,13 @@ export function ReaderViewport(props: ReaderViewportProps) {
     return null;
   };
   const frameSize = (slot: PageSlot, pageAspectRatio = aspectRatio(slot.pageNum)) => {
-    const scrolling = controls().navigationMode === "scroll";
     const reference = scrolling ? ctx.scrollScale.referenceImageSize() : null;
     return pageFrameSize({
       aspectRatio: pageAspectRatio,
       contentPage: slot.kind === "page",
       viewportWidth: viewportWidth(),
       viewportHeight: viewportHeight(),
-      navigationMode: controls().navigationMode,
+      navigationMode,
       pageLayout: pageLayout(),
       sizeScale: scrolling ? ctx.scrollScale.value() : null,
       reference,
@@ -149,7 +160,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
         : scrolling
           ? ctx.loading.page(props.initPage)?.page?.aspectRatio ?? FALLBACK_ASPECT_RATIO
           : FALLBACK_ASPECT_RATIO,
-      horizontal: scrolling && horizontalAxis(),
+      horizontal: horizontalScrolling,
     });
   };
   const applySlotSize = (slot: PageSlot, pageAspectRatio?: number) => {
@@ -183,7 +194,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
   let horizontalSpacerExtent = 1;
   const horizontalLeadingSpacerWidth = (pageSlots = pages.items, extent = horizontalSpacerExtent) => {
     if (pageSlots.length === 0) return 0;
-    if (controls().direction === "rtl") {
+    if (direction === "rtl") {
       return ctx.source.totalPages
         ? Math.max(0, ctx.source.totalPages + 1 - pageSlots[pageSlots.length - 1]!.pageNum) * extent
         : 0;
@@ -196,7 +207,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
   };
   const pageOffset = (pageNum: number) => {
     const elements = slotFor(pageNum)?.elements;
-    return elements ? scrollerApi.slotOffset(elements, controls().navigationMode, controls().direction, pageLayout()) : null;
+    return elements ? scrollerApi.slotOffset(elements, navigationMode, direction, pageLayout()) : null;
   };
   const verticalScrollBoundsForElements = (
     firstElements: SlotElements | null | undefined,
@@ -225,7 +236,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
     return bounds;
   };
   const verticalScrollBounds = (): ScrollBounds | null => {
-    if (controls().navigationMode !== "scroll" || horizontalAxis()) {
+    if (!verticalScrolling) {
       return null;
     }
 
@@ -238,13 +249,13 @@ export function ReaderViewport(props: ReaderViewportProps) {
     scrollerApi.moveToTop(nextScrollTop, verticalScrollBounds());
   };
   const horizontalScrollBounds = (): ScrollBounds | null => {
-    if (controls().navigationMode !== "scroll" || !horizontalAxis()) {
+    if (!horizontalScrolling) {
       return null;
     }
     const firstElements = slotFor(1)?.elements;
     const endElements = ctx.source.totalPages ? slotFor(ctx.source.totalPages + 1)?.elements : null;
     const bounds: ScrollBounds = {};
-    if (controls().direction === "rtl") {
+    if (direction === "rtl") {
       if (firstElements) {
         bounds.max = scrollerApi.slotLeft(firstElements) +
           firstElements.node.getBoundingClientRect().width - viewportWidth();
@@ -332,8 +343,8 @@ export function ReaderViewport(props: ReaderViewportProps) {
         if (delta === null) { settleMove = null; resolve(false); return; }
         programmatic = true;
         window.cancelAnimationFrame(programmaticFrame ?? 0);
-        if (horizontalAxis()) horizontalAnimator.scrollTo(scroller, scrollerApi.scrollLeft() + delta, motion, complete);
-        else if (pagedMode()) verticalAnimator.scrollTo(scroller, scrollTop() + delta, motion, complete);
+        if (horizontalAxis) horizontalAnimator.scrollTo(scroller, scrollerApi.scrollLeft() + delta, motion, complete);
+        else if (pagedMode) verticalAnimator.scrollTo(scroller, scrollTop() + delta, motion, complete);
         else { moveToTop(scrollTop() + delta); complete(); }
       }));
     });
@@ -344,7 +355,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
   );
   const centerPageNum = (): number | null => {
       for (const slot of pages.items) {
-        if (slot.elements && slot.kind !== "blank" && scrollerApi.slotContainsViewportTarget(slot.elements, controls().direction)) {
+        if (slot.elements && slot.kind !== "blank" && scrollerApi.slotContainsViewportTarget(slot.elements, direction)) {
           return slot.pageNum;
         }
       }
@@ -359,7 +370,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
         }
         const distance = scrollerApi.slotViewportStartDistance(
           slot.elements,
-          controls().direction,
+          direction,
         );
         if (distance !== null && (!first || distance < first.distance)) {
           first = { distance, pageNum: slot.pageNum };
@@ -388,10 +399,10 @@ export function ReaderViewport(props: ReaderViewportProps) {
         return false;
       }
 
-      if (!pagedMode()) {
+      if (!pagedMode) {
         moveToLeft(dragStartPosition.left - delta.dx);
         moveToTop(dragStartPosition.top - delta.dy);
-      } else if (horizontalAxis()) {
+      } else if (horizontalAxis) {
         scrollerApi.moveToLeft(dragStartPosition.left - delta.dx);
       } else {
         moveToTop(dragStartPosition.top - delta.dy);
@@ -413,7 +424,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
         decay: VERTICAL_FLING_DECAY,
         maxFrameDelta: VERTICAL_FLING_MAX_FRAME_DELTA_MS,
         setScrollPosition: moveToTop,
-        canRun: () => !disposed && controls().navigationMode === "scroll" && !horizontalAxis(),
+        canRun: () => !disposed && verticalScrolling,
         onStop,
       });
     },
@@ -424,7 +435,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
         initialVelocity: -dragVelocityX * HORIZONTAL_FLING_VELOCITY_MULTIPLIER,
         maxVelocity: HORIZONTAL_FLING_MAX_VELOCITY,
         setScrollPosition: moveToLeft,
-        canRun: () => !disposed && controls().navigationMode === "scroll" && horizontalAxis(),
+        canRun: () => !disposed && horizontalScrolling,
         onStop,
       });
     },
@@ -461,21 +472,21 @@ export function ReaderViewport(props: ReaderViewportProps) {
 
   const followScroll = () => {
     setFirstVisiblePage(measureFirstVisiblePage());
-    if (ctx.disabled() || ctx.scrollScale.adjusting() || zoomImage() || pagedMode() || programmatic) return;
+    if (ctx.disabled() || ctx.scrollScale.adjusting() || zoomImage() || pagedMode || programmatic) return;
     const page = centerPageNum();
     if (page !== null && page !== ctx.position.page()) props.onScrollPageChange(page);
   };
   const onScroll = () => {
     // Native scrolling bypasses gesture bounds; window padding is not a reading destination.
-    if (!pagedMode() && !ctx.scrollScale.adjusting() && !zoomImage()) {
-      if (horizontalAxis()) moveToLeft(scrollerApi.scrollLeft());
+    if (!pagedMode && !ctx.scrollScale.adjusting() && !zoomImage()) {
+      if (horizontalAxis) moveToLeft(scrollerApi.scrollLeft());
       else moveToTop(scrollTop());
     }
-    setScrollOffset(horizontalAxis() ? scrollerApi.scrollLeft() : scrollTop());
+    setScrollOffset(horizontalAxis ? scrollerApi.scrollLeft() : scrollTop());
     if (programmatic) return;
     if (!gestureDragging() && !flingAnimator.running()) lastNativeScrollAt = performance.now();
     initialSeekActive = false;
-    if (!pagedMode()) props.onScrollActivity(horizontalAxis() ? "horizontal" : "vertical");
+    if (!pagedMode) props.onScrollActivity(horizontalAxis ? "horizontal" : "vertical");
     if (gestureDragging() || scrollFrame !== undefined) return;
     scrollFrame = window.requestAnimationFrame(() => untrack(() => {
       scrollFrame = undefined;
@@ -484,19 +495,12 @@ export function ReaderViewport(props: ReaderViewportProps) {
   };
 
   // Frame identity survives window changes; loading owns the image lifetime independently.
-  let previousMode = "";
-  let previousDirection = "";
   let previousPageLayout = "";
   let previousViewportSize: ReaderViewportSize | null = null;
   createEffect(() => {
     const windowNumbers = ctx.loading.windowPages();
-    const mode = controls().navigationMode;
-    const direction = controls().direction;
     const layout = pageLayout();
     const viewportSize = size();
-    const verticalScrolling = mode === "scroll" && direction === "ttb";
-    const horizontalScrolling = mode === "scroll" && direction !== "ttb";
-    const scrollAxis = verticalScrolling ? "vertical" : horizontalScrolling ? "horizontal" : null;
     const retainWindow = scrollAxis !== null && props.retainScrollWindow === scrollAxis;
     const oldTopSpacerHeight = verticalScrolling ? verticalTopSpacerHeight() : 0;
     const oldLeadingSpacerWidth = horizontalScrolling ? horizontalLeadingSpacerWidth() : 0;
@@ -506,7 +510,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
     const nextHorizontalSpacerExtent = horizontalScrolling && (!retainWindow || horizontalSpacerExtent === 1)
       ? horizontalDefaultExtent()
       : horizontalSpacerExtent;
-    const scrollWindowNumbers = mode === "scroll"
+    const scrollWindowNumbers = scrolling
       ? windowNumbers.filter(pageNum => pageNum >= 1 && (!ctx.source.totalPages || pageNum <= ctx.source.totalPages + 1))
       : windowNumbers;
     const numbers = retainWindow
@@ -516,10 +520,9 @@ export function ReaderViewport(props: ReaderViewportProps) {
     const windowChanged = pages.items.length !== numbers.length ||
       pages.items.some((slot, index) => slot.pageNum !== numbers[index]);
     const nativeScrollWindowChange = scrollAxis !== null && windowChanged &&
-      previousMode === mode && previousDirection === direction && previousPageLayout === layout &&
       previousViewportSize?.width === viewportSize?.width && previousViewportSize?.height === viewportSize?.height;
     const anchor = settleMove ? null : scrollerApi.centerAnchor();
-    const oldOffset = anchor && nativeScrollWindowChange && horizontalAxis()
+    const oldOffset = anchor && nativeScrollWindowChange && horizontalAxis
       ? horizontalAnchorOffset(pages.items, anchor, oldLeadingSpacerWidth)
       : null;
     const oldLeft = scrollerApi.scrollLeft();
@@ -567,7 +570,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
     const nextLeadingSpacerWidth = horizontalScrolling
       ? horizontalLeadingSpacerWidth(pages.items, nextHorizontalSpacerExtent)
       : 0;
-    const changed = previousMode !== mode || previousDirection !== direction || previousPageLayout !== layout ||
+    const changed = previousPageLayout !== layout ||
       previousViewportSize?.width !== viewportSize?.width || previousViewportSize?.height !== viewportSize?.height ||
       oldTopSpacerHeight !== nextTopSpacerHeight || oldLeadingSpacerWidth !== nextLeadingSpacerWidth ||
       previousSizes.length !== pages.items.length || pages.items.some((slot, index) => {
@@ -576,15 +579,13 @@ export function ReaderViewport(props: ReaderViewportProps) {
       });
     // Loading/error changes repaint Page, but must not interrupt a scroll with unchanged geometry.
     if (!changed) return;
-    previousMode = mode;
-    previousDirection = direction;
     previousPageLayout = layout;
     previousViewportSize = viewportSize;
     verticalSpacerExtent = nextVerticalSpacerExtent;
     horizontalSpacerExtent = nextHorizontalSpacerExtent;
     setSlots(pages.items.slice());
     refresh();
-    const nextOffset = anchor && nativeScrollWindowChange && horizontalAxis()
+    const nextOffset = anchor && nativeScrollWindowChange && horizontalAxis
       ? horizontalAnchorOffset(pages.items, anchor, nextLeadingSpacerWidth)
       : null;
     const nextVerticalOffset = anchor && nativeScrollWindowChange && verticalScrolling
@@ -628,8 +629,8 @@ export function ReaderViewport(props: ReaderViewportProps) {
   createEffect(() => { if (zoomImage()) initialSeekActive = false; });
   const stripStyle = () => {
     revision();
-    if (pagedMode()) return {};
-    return horizontalAxis()
+    if (pagedMode) return {};
+    return horizontalAxis
       ? { height: `${Math.max(viewportHeight(), ...pages.items.map(slot => slot.frameHeight))}px`, width: "max-content" }
       : { width: `${Math.max(viewportWidth(), ...pages.items.map(slot => slot.frameWidth))}px` };
   };
@@ -675,7 +676,7 @@ export function ReaderViewport(props: ReaderViewportProps) {
     <div class="ehpeek-reader-canvas">
       <div ref={element => { scroller = element; scrollerApi = createPagesScroller(element); }}
         class="ehpeek-reader-scroller"
-        data-navigation-mode={controls().navigationMode} data-read-direction={controls().direction}
+        data-navigation-mode={navigationMode} data-read-direction={direction}
         data-page-layout={pageLayout()} data-zoom-active={zoomImage() !== null} tabIndex={-1}
         onScroll={onScroll} onWheel={event => gestures.wheel(event)}>
         <main class="ehpeek-reader-page-strip" style={stripStyle()}>
@@ -684,13 +685,13 @@ export function ReaderViewport(props: ReaderViewportProps) {
           <div class="ehpeek-reader-vertical-spacer" aria-hidden="true"
             style={{ "--reader-vertical-spacer-height": `${renderedVerticalTopSpacerHeight()}px` }} />
           <For each={slots()}>{slot => <PageFrame slot={slot} revision={revision()}
-            visualIndex={controls().direction === "rtl" ? slots().length - 1 - slot.index : slot.index}
-            side={!pagedMode() || pageLayout() !== "double" ? null
-              : (Math.abs(slot.pageNum - ctx.position.page()) % 2 === 0) === (controls().direction === "rtl") ? "right" : "left"} />}</For>
+            visualIndex={direction === "rtl" ? slots().length - 1 - slot.index : slot.index}
+            side={!pagedMode || pageLayout() !== "double" ? null
+              : (Math.abs(slot.pageNum - ctx.position.page()) % 2 === 0) === (direction === "rtl") ? "right" : "left"} />}</For>
         </main>
       </div>
     </div>
-    <Show when={!pagedMode() && controls().direction === "ttb" && (ctx.source.totalPages ?? 0) > 1}>
+    <Show when={verticalScrolling && (ctx.source.totalPages ?? 0) > 1}>
       <ReaderPositionBar scrollOffset={scrollOffset()} viewportLength={viewportHeight()} narrow={viewportWidth() < window.innerWidth} />
     </Show>
   </>;

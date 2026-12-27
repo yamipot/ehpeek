@@ -262,18 +262,19 @@ export function Reader(props: ReaderProps) {
       props.onProgress(resource.page!);
     });
   });
-  createEffect(on(controls, (next, previous) => {
-    if (previous && next.navigationMode === previous.navigationMode && next.pageLayout === previous.pageLayout &&
-      next.direction === previous.direction && next.firstPageSeparate === previous.firstPageSeparate) return;
-    cancelTurn();
-    if (controls().navigationMode !== "scroll") scrollScale.apply();
-    batch(() => { setNotifyIntent(true); setPage(normalize(page())); });
-    void refs.viewport()?.moveToPage(page());
-  }, { defer: true }));
-  createEffect(on(() => props.fullscreenActive, () => {
+  const viewportKey = createMemo(() => {
+    const current = controls();
+    return `${props.fullscreenActive ? 1 : 0}|${orientation()}|${current.navigationMode}|${current.direction}|${current.pageLayout}|${current.firstPageSeparate ? 1 : 0}`;
+  });
+  createEffect(on(viewportKey, () => {
     window.clearTimeout(windowSettleTimer);
     setScrollWindowMode(null);
     cancelTurn();
+    if (controls().navigationMode !== "scroll") scrollScale.apply();
+    const nextPage = normalize(page());
+    if (nextPage !== page()) {
+      batch(() => { setNotifyIntent(true); setPage(nextPage); });
+    }
   }, { defer: true }));
   createEffect(() => {
     if (!disabled()) return;
@@ -311,8 +312,8 @@ export function Reader(props: ReaderProps) {
           <ReaderToolbar open={toolbarOpen()} fullscreenActive={props.fullscreenActive} onToggleFullscreen={props.onToggleFullscreen} />
         </header>
       </Show>
-      <Show when={props.fullscreenActive ? "fullscreen" : "normal"} keyed>{(_mode) => (
-        <ReaderViewport initPage={untrack(page)} retainScrollWindow={scrollWindowMode()}
+      <Show when={viewportKey()} keyed>{(_key) => (
+        <ReaderViewport initPage={untrack(() => normalize(page()))} retainScrollWindow={scrollWindowMode()}
           onScrollActivity={(axis) => {
             setScrollWindowMode(axis);
             window.clearTimeout(windowSettleTimer);
