@@ -17,7 +17,11 @@ export function ReadingView(props: ReadingViewProps) {
     throw new RangeError("A reader needs a positive, finite number of pages.");
   }
   const host = options.host ?? createOverlayHost(document.body, options.uiScale, options.texts);
-  const settings = createReaderSettings(options.settings, options.onSettingChange);
+  const settings = createReaderSettings(
+    options.settings,
+    options.onSettingChange,
+    options.onSettingsChange,
+  );
   const cache = createPreviewCache(options.source);
   const [progress, setProgress] = createSignal(options.initialProgress ?? null);
   const [readerActions, setReaderActions] = createSignal<ReaderRef | null>(null);

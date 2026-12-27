@@ -187,6 +187,19 @@ test("orientation fields notify snapshots without changing other preferences", (
   assert.equal(settings.scrollTtbScale.value(), null);
 });
 
+test("full-snapshot settings callback fires on any real change and skips no-op writes", () => {
+  const snapshots = [];
+  const settings = createReaderSettings({}, {}, snapshot => snapshots.push(snapshot));
+  settings.leftHandedControls.set(false);
+  assert.equal(snapshots.length, 0);
+  settings.leftHandedControls.set(true);
+  settings.portraitControls.navigationMode.set("paged");
+  assert.equal(snapshots.length, 2);
+  assert.equal(snapshots[0].leftHandedControls, true);
+  assert.equal(snapshots[0].portraitControls.navigationMode, "scroll");
+  assert.equal(snapshots[1].portraitControls.navigationMode, "paged");
+});
+
 test("thumbnail cache requests logical pages, deduplicates and aborts on dispose", async () => {
   const requests = [];
   let release;

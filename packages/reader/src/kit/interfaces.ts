@@ -136,8 +136,10 @@ export type ReadingViewOptions = {
   source: ContentSource;
   /** Initial preferences; use instance.settings for later changes. */
   settings?: Partial<ReaderSettings>;
-  /** Reports changed values, including programmatic and prop-driven updates. */
+  /** Reports changed values per key, including programmatic and prop-driven updates. */
   onSettingChange?: SettingCallbacks;
+  /** Reports the full settings snapshot whenever any setting changes. */
+  onSettingsChange?: (settings: ReaderSettings) => void;
   /** Injected hosts remain caller-owned; otherwise ReadingView creates and removes its host. */
   host?: OverlayHost;
   texts?: ReaderTexts;
