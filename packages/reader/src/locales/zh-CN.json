@@ -52,7 +52,9 @@
     "prevChapter": "上一章",
     "nextChapter": "下一章",
     "nextChapterPrompt": "点击进入下一章",
-    "loadingChapter": "正在加载章节..."
+    "loadingChapter": "正在加载章节...",
+    "statusBarAlwaysShow": "状态栏：始终显示",
+    "statusBarHide": "状态栏：隐藏"
   },
   "help": {
     "title": "帮助",

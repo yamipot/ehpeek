@@ -52,7 +52,9 @@
     "prevChapter": "Prev",
     "nextChapter": "Next",
     "nextChapterPrompt": "Tap to read next chapter",
-    "loadingChapter": "Loading chapter..."
+    "loadingChapter": "Loading chapter...",
+    "statusBarAlwaysShow": "Status bar: Always show",
+    "statusBarHide": "Status bar: Hide"
   },
   "help": {
     "title": "Help",

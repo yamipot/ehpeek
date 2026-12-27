@@ -24,6 +24,7 @@ const DEFAULT_SCALARS: ScalarReaderSettings = {
   scrollTtbScale: "fill",
   scrollHorizontalScale: "fill",
   leftHandedControls: false,
+  statusBarMode: "always",
   previewDirection: "ttb",
   embeddedPreviewDirection: "rtl",
 };

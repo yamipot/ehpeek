@@ -603,6 +603,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-floating-button:enabled:hover {
 }
 .ehpeek-reader-chapter-sep { opacity: 0.65; }
 .ehpeek-reader-fullscreen-status { display: flex; align-items: center; gap: var(--ui-space-sm); }
+.ehpeek-reader-page-number[hidden],
+.ehpeek-reader-fullscreen-status[hidden] { display: none; }
 .ehpeek-reader-tools[data-left-handed="true"] .ehpeek-reader-toolbar {
   left: max(8px, env(safe-area-inset-left, 0px));
   right: auto;

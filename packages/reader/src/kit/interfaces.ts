@@ -90,6 +90,7 @@ export type ReadDirection = "ltr" | "rtl" | "ttb";
 export type PageLayout = "single" | "double";
 export type RightTapAction = "previous" | "next";
 export type ReaderScrollSizeScale = number | "fill" | "one-to-one" | null;
+export type ReaderStatusBarMode = "always" | "hide";
 export type ReaderOrientation = "portrait" | "landscape";
 export type OrientationSettings = {
   navigationMode: NavigationMode;
@@ -104,6 +105,7 @@ export type ReaderSettings = {
   scrollTtbScale: ReaderScrollSizeScale;
   scrollHorizontalScale: ReaderScrollSizeScale;
   leftHandedControls: boolean;
+  statusBarMode: ReaderStatusBarMode;
   previewDirection: ReadDirection;
   embeddedPreviewDirection: ReadDirection;
 };
@@ -128,6 +130,7 @@ export type ReaderSettingsState = {
   scrollTtbScale: SettingItem<ReaderScrollSizeScale>;
   scrollHorizontalScale: SettingItem<ReaderScrollSizeScale>;
   leftHandedControls: SettingItem<boolean>;
+  statusBarMode: SettingItem<ReaderStatusBarMode>;
   previewDirection: SettingItem<ReadDirection>;
   embeddedPreviewDirection: SettingItem<ReadDirection>;
 };

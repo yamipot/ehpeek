@@ -25,6 +25,8 @@ import Minimize from "lucide-solid/icons/minimize";
 import MoveHorizontal from "lucide-solid/icons/move-horizontal";
 import MoveVertical from "lucide-solid/icons/move-vertical";
 import Palette from "lucide-solid/icons/palette";
+import PanelTop from "lucide-solid/icons/panel-top";
+import PanelTopDashed from "lucide-solid/icons/panel-top-dashed";
 import Pencil from "lucide-solid/icons/pencil";
 import Play from "lucide-solid/icons/play";
 import RefreshCw from "lucide-solid/icons/refresh-cw";
@@ -69,6 +71,8 @@ export type IconName =
   | "menu"
   | "page"
   | "palette"
+  | "panel-top"
+  | "panel-top-dashed"
   | "panda-peek"
   | "pages"
   | "play"
@@ -148,6 +152,8 @@ const LUCIDE_ICONS: Record<LucideIconName, LucideIcon> = {
   menu: EllipsisVertical,
   page: File,
   palette: Palette,
+  "panel-top": PanelTop,
+  "panel-top-dashed": PanelTopDashed,
   pages: Columns2,
   play: Play,
   refresh: RefreshCw,

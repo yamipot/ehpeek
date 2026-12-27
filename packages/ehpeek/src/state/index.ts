@@ -9,7 +9,7 @@ import {
 
 import type {
   NavigationMode, ReadDirection, PageLayout, RightTapAction,
-  ReaderScrollSizeScale, ReaderOrientation,
+  ReaderScrollSizeScale, ReaderStatusBarMode, ReaderOrientation,
 } from "@ehpeek/reader/interfaces";
 export type { ReadDirection } from "@ehpeek/reader/interfaces";
 export type TwoColumnsReaderMode =
@@ -96,6 +96,11 @@ export const state = {
     scrollHorizontalScale: persisted<ReaderScrollSizeScale>(
       "ehpeek:reader:scroll-horizontal-scale",
       "fill",
+    ).preload(),
+    statusBarMode: persisted<ReaderStatusBarMode>(
+      "ehpeek:reader:status-bar-mode",
+      "always",
+      enumCodec<ReaderStatusBarMode>(["always", "hide"]),
     ).preload(),
   },
   gallery: {

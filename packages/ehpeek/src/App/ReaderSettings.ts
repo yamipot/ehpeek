@@ -34,6 +34,7 @@ export function readerSettings(): Partial<ReaderSettings> {
     scrollTtbScale: state.reader.scrollTtbScale.value,
     scrollHorizontalScale: state.reader.scrollHorizontalScale.value,
     leftHandedControls: state.app.leftHandedControls.value,
+    statusBarMode: state.reader.statusBarMode.value,
     previewDirection: state.gallery.scrollPreviewDirection.value,
   };
 }
@@ -48,6 +49,7 @@ export function readerSettingCallbacks(
     scrollTtbScale: (scale) => state.reader.scrollTtbScale.set(scale),
     scrollHorizontalScale: (scale) =>
       state.reader.scrollHorizontalScale.set(scale),
+    statusBarMode: (mode) => state.reader.statusBarMode.set(mode),
     previewDirection: (direction) =>
       state.gallery.scrollPreviewDirection.set(direction),
     embeddedPreviewDirection: onEmbeddedDirectionChange,

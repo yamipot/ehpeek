@@ -52,7 +52,9 @@
     "prevChapter": "前の話",
     "nextChapter": "次の話",
     "nextChapterPrompt": "タップして次の話を読む",
-    "loadingChapter": "チャプターを読み込み中..."
+    "loadingChapter": "チャプターを読み込み中...",
+    "statusBarAlwaysShow": "ステータスバー：常に表示",
+    "statusBarHide": "ステータスバー：非表示"
   },
   "help": {
     "title": "ヘルプ",

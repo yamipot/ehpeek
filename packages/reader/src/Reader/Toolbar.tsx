@@ -1,5 +1,5 @@
 import { createEffect, createSignal, For, onCleanup, onMount, Show } from "solid-js";
-import type { NavigationMode, PageLayout, ReadDirection, ReaderCustomization } from "../kit/interfaces";
+import type { NavigationMode, PageLayout, ReadDirection, ReaderCustomization, ReaderStatusBarMode } from "../kit/interfaces";
 import { useReaderTexts, type ReaderTexts } from "../kit/i18n";
 import { stopEvent } from "../kit/helpers";
 import { Button } from "../kit/Widgets/Button";
@@ -83,6 +83,8 @@ export function ReaderToolbar(props: ReaderToolbarProps) {
   };
   const texts = useReaderTexts();
   const leftHandedControls = () => ctx.settings.leftHandedControls.value();
+  const statusBarMode = () => ctx.settings.statusBarMode.value();
+  const statusVisible = () => props.open || statusBarMode() === "always";
   const [helpOpen, setHelpOpen] = createSignal(false);
   const [moreOpen, setMoreOpen] = createSignal(false);
   const [controlChange, setControlChange] = createSignal<string | null>(null);
@@ -122,7 +124,7 @@ export function ReaderToolbar(props: ReaderToolbarProps) {
     observer.observe(pageNumber);
     window.addEventListener("resize", updateFullscreenToolbarTop);
     createEffect(() => {
-      if (props.fullscreenActive) {
+      if (props.fullscreenActive && statusVisible()) {
         queueMicrotask(updateFullscreenToolbarTop);
       } else {
         updateFullscreenToolbarTop();
@@ -364,6 +366,19 @@ export function ReaderToolbar(props: ReaderToolbarProps) {
               >
                 <Icon name="viewport" size={READER_ICON_SIZE} />
               </Button>
+              <Button
+                class={READER_TOOLBAR_BUTTON_CLASS}
+                aria-pressed={statusBarMode() === "always"}
+                aria-label={statusBarMode() === "always" ? texts.reader.statusBarAlwaysShow : texts.reader.statusBarHide}
+                title={statusBarMode() === "always" ? texts.reader.statusBarAlwaysShow : texts.reader.statusBarHide}
+                onClick={() => {
+                  const next: ReaderStatusBarMode = statusBarMode() === "always" ? "hide" : "always";
+                  ctx.settings.statusBarMode.set(next);
+                  showControlChange(next === "always" ? texts.reader.statusBarAlwaysShow : texts.reader.statusBarHide);
+                }}
+              >
+                <Icon name={statusBarMode() === "always" ? "panel-top" : "panel-top-dashed"} size={READER_ICON_SIZE} />
+              </Button>
             </div>
           </Show>
         </div>
@@ -371,7 +386,7 @@ export function ReaderToolbar(props: ReaderToolbarProps) {
       <div
         ref={pageNumber}
         class="ehpeek-reader-page-number"
-        hidden={controls().navigationMode === "scroll" && !props.open && !props.fullscreenActive}
+        hidden={!statusVisible()}
       >
         <Show when={ctx.chapter?.info().title?.trim()}>
           {(title) => (
@@ -396,6 +411,7 @@ export function ReaderToolbar(props: ReaderToolbarProps) {
           ref={fullscreenStatus}
           class="ehpeek-reader-fullscreen-status"
           role="status"
+          hidden={!statusVisible()}
         >
           <span>{fullscreenTime()}</span>
         </div>
