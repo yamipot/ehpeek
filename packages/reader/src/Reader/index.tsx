@@ -270,6 +270,11 @@ export function Reader(props: ReaderProps) {
     batch(() => { setNotifyIntent(true); setPage(normalize(page())); });
     void refs.viewport()?.moveToPage(page());
   }, { defer: true }));
+  createEffect(on(() => props.fullscreenActive, () => {
+    window.clearTimeout(windowSettleTimer);
+    setScrollWindowMode(null);
+    cancelTurn();
+  }, { defer: true }));
   createEffect(() => {
     if (!disabled()) return;
     untrack(() => { cancelTurn(); cancelSeek(); setNotifyIntent(false); });
@@ -306,19 +311,21 @@ export function Reader(props: ReaderProps) {
           <ReaderToolbar open={toolbarOpen()} fullscreenActive={props.fullscreenActive} onToggleFullscreen={props.onToggleFullscreen} />
         </header>
       </Show>
-      <ReaderViewport initPage={initial} retainScrollWindow={scrollWindowMode()}
-        onScrollActivity={(axis) => {
-          setScrollWindowMode(axis);
-          window.clearTimeout(windowSettleTimer);
-          windowSettleTimer = window.setTimeout(() => setScrollWindowMode(null), SCROLL_WINDOW_SETTLE_MS);
-        }}
-        onScrollPageChange={number => {
-          if (seeking() || closing()) return;
-          turnTarget = null;
-          batch(() => { setNotifyIntent(true); setPage(number); });
-        }}
-        onToggleToolbar={() => setToolbarOpen(value => !value)}
-        onHideToolbar={() => setToolbarOpen(false)} />
+      <Show when={props.fullscreenActive ? "fullscreen" : "normal"} keyed>{(_mode) => (
+        <ReaderViewport initPage={untrack(page)} retainScrollWindow={scrollWindowMode()}
+          onScrollActivity={(axis) => {
+            setScrollWindowMode(axis);
+            window.clearTimeout(windowSettleTimer);
+            windowSettleTimer = window.setTimeout(() => setScrollWindowMode(null), SCROLL_WINDOW_SETTLE_MS);
+          }}
+          onScrollPageChange={number => {
+            if (seeking() || closing()) return;
+            turnTarget = null;
+            batch(() => { setNotifyIntent(true); setPage(number); });
+          }}
+          onToggleToolbar={() => setToolbarOpen(value => !value)}
+          onHideToolbar={() => setToolbarOpen(false)} />
+      )}</Show>
       <ReaderScrollScaleControls />
     </div>
   </ReaderContextKey.Provider>;
