@@ -155,6 +155,16 @@ export function Reader(props: ReaderProps) {
     gotoPage,
     turnPage(step) {
       if (disabled()) return;
+      if (turnTarget === null) {
+        if (step > 0 && source.totalPages && page() > source.totalPages && props.chapter?.info().hasNext) {
+          ctx.finish();
+          return;
+        }
+        if (step < 0 && page() <= 1 && props.chapter?.info().hasPrev) {
+          props.chapter.goPrev();
+          return;
+        }
+      }
       if (controls().navigationMode !== "paged") { gotoPage(page() + step); return; }
       const base = turnTarget ?? page();
       const target = nextReadingPage(base, step, source.totalPages, controls().pageLayout, firstPageSeparate());
