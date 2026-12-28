@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         EhPeek
-// @version      261227.1800
+// @version      261227.2023
 // @description  A full-featured, touch-optimized E-H/ExH viewer. Adapted for desktop, Android, iOS. Features: a built-in reader, zoomable gallery previews, mobile UI adaptation, gesture navigation, reading history, and more.
 // @description:ja  タッチ操作向けの多機能 E-H/ExH ビューア。 デスクトップ、Android、iOS に対応。 内蔵リーダー、ズーム対応のギャラリープレビュー、モバイル向け UI、ジェスチャー操作、閲覧履歴など。
 // @description:zh-CN  针对触屏优化的 E-H/ExH 阅读器。 适配桌面端、安卓、iOS。 功能： 内置阅读器、可缩放画廊预览、移动端 UI 适配、手势导航、阅读历史等。
@@ -11061,7 +11061,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     }
   });
 
-  // ../reader/dist/chunk-PSCYUFSS.js
+  // ../reader/dist/chunk-OQ75JDK6.js
   function Reader(props) {
     let source = untrack(() => props.source), settings2 = untrack(() => props.settings), [orientation, setOrientation] = createSignal(currentReaderOrientation()), [firstPageSeparate, setFirstPageSeparate] = createSignal(!1), initial = untrack(() => {
       let controls2 = settings2[`${orientation()}Controls`];
@@ -11091,6 +11091,16 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       gotoPage,
       turnPage(step) {
         if (disabled()) return;
+        if (turnTarget === null) {
+          if (step > 0 && source.totalPages && page2() > source.totalPages && props.chapter?.info().hasNext) {
+            ctx.finish();
+            return;
+          }
+          if (step < 0 && page2() <= 1 && props.chapter?.info().hasPrev) {
+            props.chapter.goPrev();
+            return;
+          }
+        }
         if (controls().navigationMode !== "paged") {
           gotoPage(page2() + step);
           return;
@@ -11265,8 +11275,8 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
       }
     });
   }
-  var _tmpl$18, _tmpl$210, SCROLL_WINDOW_SETTLE_MS, init_chunk_PSCYUFSS = __esm({
-    "../reader/dist/chunk-PSCYUFSS.js"() {
+  var _tmpl$18, _tmpl$210, SCROLL_WINDOW_SETTLE_MS, init_chunk_OQ75JDK6 = __esm({
+    "../reader/dist/chunk-OQ75JDK6.js"() {
       "use strict";
       init_chunk_3VB6WIGD();
       init_chunk_PBZTMYEM();
@@ -13194,7 +13204,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     "../reader/dist/ReadingView.js"() {
       "use strict";
       init_chunk_JM34DFW3();
-      init_chunk_PSCYUFSS();
+      init_chunk_OQ75JDK6();
       init_chunk_3VB6WIGD();
       init_chunk_OA2ZFJ2O();
       init_chunk_VVL2PR7U();
@@ -14396,7 +14406,7 @@ html[data-reader-pointer="mouse"] .ehpeek-reader-page-reload:hover { background:
     let [helpOpen, setHelpOpen] = createSignal(!1), [licensesOpen, setLicensesOpen] = createSignal(!1);
     return [(() => {
       var _el$27 = _tmpl$113(), _el$28 = _el$27.firstChild, _el$29 = _el$28.nextSibling, _el$30 = _el$29.firstChild, _el$31 = _el$29.nextSibling, _el$32 = _el$31.firstChild, _el$33 = _el$31.nextSibling, _el$34 = _el$33.firstChild, _el$35 = _el$34.nextSibling;
-      return insert(_el$28, "EhPeek"), insert(_el$29, "261227.1800", null), _el$31.$$click = () => setHelpOpen(!0), insert(_el$32, () => activeTexts.help.title), _el$33.$$click = () => setLicensesOpen(!0), insert(_el$34, () => activeTexts.settings.licenses), insert(_el$35, createComponent(Icon2, {
+      return insert(_el$28, "EhPeek"), insert(_el$29, "261227.2023", null), _el$31.$$click = () => setHelpOpen(!0), insert(_el$32, () => activeTexts.help.title), _el$33.$$click = () => setLicensesOpen(!0), insert(_el$34, () => activeTexts.settings.licenses), insert(_el$35, createComponent(Icon2, {
         name: "chevron-right",
         size: "var(--ui-icon-size-sm)"
       })), createRenderEffect(() => _el$27.hidden = !props.active), _el$27;
